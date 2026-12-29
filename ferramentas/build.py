@@ -27,12 +27,17 @@ def esbuild():
         if e:=shutil.which('esbuild',path=str(d/'node_modules'/'.bin')): return e
     return shutil.which('esbuild')
 def reduz(pasta):
-    """Tira espaços e encurta nomes internos. Os nomes globais (BODY, Motor, EX, PV...) ficam como estão. Nada muda se o esbuild faltar ou reclamar."""
+    """Tira espaços e encurta nomes internos. Os nomes globais (BODY, Motor, EX, PV...) ficam como estão. Sem o esbuild a entrega sai sem reduzir; erro de sintaxe para tudo."""
     e=None if '--legivel' in sys.argv else esbuild()
-    if not e: return False
+    if not e:
+        if n:=shutil.which('node'):   # sem esbuild, ao menos confere a sintaxe
+            for f in JS:
+                r=subprocess.run([n,'--check',str(pasta/f)],capture_output=True,text=True,encoding='utf-8')
+                if r.returncode: sys.exit('FALHOU  a construção: erro de sintaxe em '+f+'\n'+r.stderr[:600])
+        return False
     m=ENTREGA/'mapas'; shutil.rmtree(m,ignore_errors=True); fs=[f for f in JS if f not in PRONTOS]+['style.css']
     r=subprocess.run([e,*fs,'--minify','--target=safari16','--charset=utf8','--sourcemap=external',f'--outdir={m}','--log-level=error'],cwd=pasta,capture_output=True,text=True,encoding='utf-8')
-    if r.returncode: print('AVISO: esbuild falhou; a entrega sai sem reduzir.\n'+r.stderr[:600]); return False
+    if r.returncode: sys.exit('FALHOU  a construção: o esbuild achou erro no código.\n'+r.stderr[:900])   # erro aqui é erro no iPhone também
     for f in fs: shutil.move(m/f,pasta/f)
     return True
 html=le(APP/'index.html')
