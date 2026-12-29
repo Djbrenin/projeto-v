@@ -19,7 +19,7 @@ function raiz(w){if(CAB[w])return CAB[w];let x=Object.prototype.hasOwnProperty.c
 function raizes(t){let q=norm(t);for(const[a,b]of EXPR)q=q.replace(a,b);const o=[];for(const w of q.split(' ')){if(!w||PARADA.has(w)||/^[%.]+$/.test(w)||w.length<2&&!/\d/.test(w))continue;const r=raiz(w);if(!o.includes(r))o.push(r)}return o}
 
 /* ---------- busca na base ---------- */
-let B=null;const CFG={a:.35,b:.65,certo:.5};
+let B=null;const CFG={a:.45,b:.55,c:.4,d:.88,certo:.5};
 function base(){if(B)return B;const D=window.IAB;if(!D)return null;const rz=Object.keys(D.idx),id=new Map(rz.map((r,i)=>[r,i])),n=D.trechos.length;
   const idf=rz.map(r=>Math.log(1+n/(D.idx[r].length/2)));B={D,rz,id,idf,max:Math.log(1+n),por:new Map(D.trechos.map((t,i)=>[t.id,i])),corr:{}};return B}
 /* palavra que não está na base: procura a mais parecida (um erro; dois nas compridas) */
@@ -27,7 +27,7 @@ function conserta(r){const b=base();if(b.id.has(r)||/\d/.test(r)||r.length<4)ret
 /* nota de 0 a 1: o quanto a pergunta parece com um dos jeitos de perguntar guardados, mais as palavras em comum */
 function busca(rs,k,filtro){const b=base();if(!b||!rs.length)return[];const q=[],idf=[];let tot=0;for(const r of rs){const x=conserta(r),i=b.id.has(x)?b.id.get(x):-1;if(i>=0&&q.includes(i))continue;const w=i<0?b.max*.62:b.idf[i];q.push(i);idf.push(w);tot+=w}
   const bag=new Map();q.forEach((i,j)=>{if(i<0)return;const l=b.D.idx[b.rz[i]];for(let z=0;z<l.length;z+=2)bag.set(l[z],(bag.get(l[z])||0)+idf[j]*Math.min(1,.45+l[z+1]*.14))});
-  const o=[];for(const[i,s]of bag){const t=b.D.trechos[i];if(filtro&&!filtro(t))continue;let v=0,cb=0;for(const p of t.v||[]){let c=0,u=0;for(const x of p){u+=b.idf[x];const j=q.indexOf(x);if(j>=0)c+=idf[j]}const d=c/(c+CFG.a*(tot-c)+CFG.b*(u-c));if(d>v){v=d;cb=c/tot}}o.push([t,(.8*v+.2*s/tot)*(cb<.5?.8:1)*(t.id.startsWith('e-')?.86:1)])}
+  const o=[];for(const[i,s]of bag){const t=b.D.trechos[i];if(filtro&&!filtro(t))continue;let v=0,cb=0,mv=[];for(const p of t.v||[]){let c=0,u=0;for(const x of p){u+=b.idf[x];const j=q.indexOf(x);if(j>=0)c+=idf[j]}const d=c/(c+CFG.a*(tot-c)+CFG.b*(u-c));if(d>v){v=d;cb=c/tot;mv=p}}o.push([t,(.8*v+.2*s/tot)*(cb<CFG.c?CFG.d:1)*(t.id.startsWith('e-')?.86:1),mv])}
   return o.sort((x,y)=>y[1]-x[1]).slice(0,k||5)}
 const trecho=id=>{const b=base();return b&&b.por.has(id)?b.D.trechos[b.por.get(id)]:null};
 const fontesDe=t=>{const b=base();return(t.f||[]).map(i=>b.D.fontes[i]).map(f=>({ref:f.ref,url:f.url,lido:f.lido}))};
@@ -263,7 +263,9 @@ function pessoal(id,q,X){const r=FN[id]?FN[id](X,q):SOL[id]?SOL[id](X,q):G.INT.s
   return{id,f:FI[id],regra:FN[id]||SOL[id]?0:1,...r}}
 
 /* ---------- resposta ---------- */
-const SOFRE=/ (?:dor|dores|doi|doendo|peito|coracao|respir\w+|ar|folego|ofegante|sangue|sangr\w+|tont\w+|desmai\w+|apaguei|vista|visao|enxerg\w+|formig\w+|dormente|paralis\w+|fraqueza|febre|inch\w+|vomit\w+|glicose|pressao|hospital|emergencia|socorro|samu|morrer|morte|morri|viver|existir|sumir|suic\w+|sofr\w+|desesper\w+|angusti\w+|chor\w+|vazi[oa]|sozinh[oa]|esperanca|panico|depress\w+|abus\w+|bateu em mim|machuc\w+|gravida|urina|remedios?|comprimidos?) /;
+/* palavras de alarme: quando a resposta escolhida não explica uma delas, ou quando nada foi entendido, vem o aviso de 192 e 188 */
+const FORTE=/ (?:dor|dores|doi|doendo|peito|coracao|respir\w+|ar|ofegante|sangue|sangr\w+|tont\w+|desmai\w+|apaguei|vista|visao|enxerg\w+|formig\w+|dormente|paralis\w+|fraqueza|febre|vomit\w+|glicose|hospital|emergencia|socorro|samu|morrer|morte|viver|existir|sumir|suic\w+|sofr\w+|desesper\w+|angusti\w+|vazi[oa]|sozinh[oa]|esperanca|panico|depress\w+|abus\w+|comprimidos?) /g,SOFRE=/ (?:inch\w+|pressao|morri|chor\w+|chao|caiu|cai|machuc\w+|gravida|urina|remedios?|do nada|de repente|braco|perna|rosto|boca|lingua|garganta|cabeca|corpo|lado|olho|olhos|pescoco|mao|maos|marido|esposa|filh[oa]|irma|irmao|pai|mae|amig[oa]|namorad[oa]|colega) /;
+const semExplicar=(q,mv)=>{const b=base(),ks=new Set((mv||[]).map(i=>b.rz[i]));return(q.match(FORTE)||[]).some(w=>!ks.has(raiz(w.trim())))};
 const NADA=['Essa eu não sei responder.','Isso está fora do que eu estudei.','Sobre isso eu não tenho nada confiável para te dizer.'];
 function responde(S,txt,agora,conv){
   agora=agora||Date.now();conv=conv||{};const p=S.perfil,md=N.modo(p);let cx=null;
@@ -302,9 +304,10 @@ function responde(S,txt,agora,conv){
   /* 5. continuação do assunto */
   const k=continua(q,rs,X);if(k)return fim(k,.8);
   /* 6 e 7. dados da pessoa e estudos */
-  const y=conhece(q,rs,X);if(y&&y[1]>=CFG.certo/* nota mínima para responder sem perguntar de novo */)return fim(y[0],y[1]);
+  const y=conhece(q,rs,X);const inexp=y&&y[2]&&y[2][0]&&y[1]<.78&&!/^(?:ex-|volume-meu|alimento)/.test((y[0]||{}).id||'')&&semExplicar(q,y[2][0][2]);
+  if(y&&y[0]&&y[1]>=CFG.certo/* nota mínima para responder sem perguntar de novo */&&!inexp)return fim(y[0],y[1]);
   /* não entendi, mas a frase fala de corpo ou de sofrimento: aviso antes de qualquer sugestão */
-  if(SOFRE.test(q))return fim({id:'nada-cuidado',t:'Não sei se entendi direito, e isso pode ser importante. Se você está passando mal agora, com dor no peito, falta de ar, desmaio, fraqueza de um lado ou algo que assusta, ligue 192. Se o que pesa é por dentro, o CVV ouve no 188, de graça, a qualquer hora. Quer me contar de outro jeito?',lig:['192','188'],ops:[]},0);
+  if(inexp||SOFRE.test(q)||q.match(FORTE))return fim({id:'nada-cuidado',t:'Não sei se entendi direito, e isso pode ser importante. Se você está passando mal agora, com dor no peito, falta de ar, desmaio, fraqueza de um lado ou algo que assusta, ligue 192. Se o que pesa é por dentro, o CVV ouve no 188, de graça, a qualquer hora. Quer me contar de outro jeito?',lig:['192','188'],ops:[]},0);
   /* quase entendi: pergunto em vez de chutar */
   const l=y&&y[2]?y[2].filter(x=>x[1]>.3&&!x[0].id.startsWith('e-')).slice(0,2):[];
   if(l.length)return fim({id:'nada',t:`Não tenho certeza se entendi. Você quer saber sobre ${l.map(x=>'"'+x[0].t+'"').join(' ou ')}?`,ops:l.map(x=>x[0].p)},l[0][1]);
