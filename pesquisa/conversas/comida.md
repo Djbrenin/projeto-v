@@ -44,7 +44,7 @@ V: jejum-treino, proteina-dividir
 
 ## jejum-treino
 T: Treinar em jejum
-P: treinar em jejum faz mal | posso treinar em jejum | aeróbico em jejum | aej funciona | malhar sem comer | treino em jejum perde musculo | cardio em jejum emagrece mais | treinar de manha sem comer
+P: treinar em jejum faz mal | treino em jejum queima gordura | posso treinar em jejum | aeróbico em jejum | aej funciona | malhar sem comer | treino em jejum perde musculo | cardio em jejum emagrece mais | treinar de manha sem comer
 R: Para músculo e força, tanto faz: 12 semanas em jejum da noite ou alimentado deram ganho parecido. Não é atalho para emagrecer. Se você se sente bem, siga. Se fica fraco ou tonto, coma algo leve antes.
 F: vieira-2025
 C: jejum

@@ -18,10 +18,10 @@ P: quanto falta pra bater a meta | falta quanta proteina | ainda posso comer qua
 P: o que ja comi hoje | quanto comi hoje | quantas calorias ja comi | resumo da comida de hoje | minhas refeiçoes de hoje | passei das calorias hoje
 
 ## kcal
-P: quantas calorias preciso por dia | qual minha meta de calorias | qual meu gasto calorico | quantas calorias eu gasto | quantas calorias eu gasto por dia | taxa metabolica | meu metabolismo | quanto devo comer por dia | meus macros | superavit calorico | deficit calorico | qual meu tdee
+P: quantas calorias preciso por dia | qual minha meta de calorias | qual meu gasto calorico | quantas calorias eu gasto | quantas calorias eu gasto por dia | taxa metabolica | meu metabolismo | quanto devo comer por dia | quantas calorias devo comer por dia | quantas calorias posso comer no dia | meus macros | superavit calorico | deficit calorico | qual meu tdee
 
 ## agua
-P: quanta agua preciso beber | quantos litros por dia | minha meta de agua | quanto de agua ja bebi | estou bebendo pouca agua | estou com sede | agua por dia | cor do xixi | urina amarela escura
+P: quanta agua preciso beber | quantos litros por dia | minha meta de agua | quanto de agua ja bebi | quanto eu bebi hoje | estou bebendo pouca agua | estou com sede | agua por dia | cor do xixi | urina amarela escura
 
 ## treino-hoje
 P: qual o treino de hoje | o que treino hoje | qual meu proximo treino | que musculo treino hoje | hoje é dia de que | quais exercicios de hoje | treino do dia
@@ -33,7 +33,7 @@ P: posso treinar hoje | devo treinar hoje | melhor treinar ou descansar | cansad
 P: em que semana eu estou | qual meu ciclo | como é meu plano | quantos dias treino por semana | qual minha divisao | quando acaba o ciclo | quando é a semana leve | explica meu plano de treino
 
 ## semana
-P: como foi minha semana | resumo da semana | quantos treinos fiz essa semana | como estou indo | relatorio semanal | revisao | estou indo bem | quanto treinei esse mes
+P: como foi minha semana | resumo da semana | quantos treinos fiz essa semana | como estou indo | relatorio semanal | revisao | estou indo bem | quanto treinei esse mes | quantas vezes treinei na semana | quantos dias eu treinei
 
 ## evolucao
 P: estou evoluindo | minha evolucao | estou ficando mais forte | quanto evolui | meu progresso | minhas cargas subiram | meus recordes | qual meu recorde | meus resultados
@@ -54,7 +54,7 @@ P: quanto devo pesar | qual meu peso ideal | quanto posso ganhar por mes | quant
 P: que horas devo dormir | quantas horas preciso dormir | hora de dormir | que horas eu durmo hoje | dormir 6 horas é suficiente | quanto sono eu preciso | 7 horas de sono bastam
 
 ## sono-meu
-P: como esta meu sono | quantas horas tenho dormido | media do meu sono | estou dormindo pouco | dormi bem essa semana
+P: como esta meu sono | meu sono esta bom | quantas horas tenho dormido | media do meu sono | estou dormindo pouco | dormi bem essa semana
 
 ## cafeina
 P: ate que horas posso tomar café | posso tomar café agora | café atrapalha o sono | quantos cafes por dia | muito café faz mal | café a noite | quanto de cafeina por dia | limite de cafe

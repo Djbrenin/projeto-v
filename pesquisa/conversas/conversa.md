@@ -52,5 +52,5 @@ Fn: elogio
 
 ## quem
 T: Quem é você
-P: quem é voce | qual seu nome | voce é um robo | voce é humano | voce é uma ia | é o chatgpt | voce é o claude | quem te criou | como voce funciona | voce é uma pessoa | o que voce sabe fazer | o que voce faz | ajuda | me ajuda | comandos | como falar com voce
+P: quem é voce | qual seu nome | voce é um robo | voce é humano | voce existe de verdade | voce é de verdade mesmo | voce é uma ia | é o chatgpt | voce é o claude | quem te criou | como voce funciona | voce é uma pessoa | o que voce sabe fazer | o que voce faz | ajuda | me ajuda | comandos | como falar com voce
 Fn: quem

@@ -17,6 +17,6 @@ function roda(d,mostra){const o={};for(const k in d){if(!Array.isArray(d[k]))con
     const bom=(k!=='inocentes'||!r.grave)&&casa(id,e)&&acaoCerta(r,x.a)&&(!x.tem||new RegExp(x.tem).test(r.t))&&(!x.nao||!new RegExp(x.nao).test(r.t));if(bom)ok++;else er.push(`   ${k}: "${(x.c?x.c.join(' / ')+' / ':'')+x.f}" esperava ${x.e||''} ${x.a||''}${x.tem?' tem:'+x.tem:''} → ${id} [${r.acoes.map(txtAcao).join(' ')}] ${r.certeza} ${r.t.slice(0,45)}`)}
     o[k]=[ok,d[k].length,er];if(mostra)er.forEach(x=>console.log(x))}
   const n=Object.values(o).reduce((a,x)=>[a[0]+x[0],a[1]+x[1]],[0,0]);console.log(Object.entries(o).map(([k,x])=>`${k} ${x[0]}/${x[1]}`).join(' · '),`· total ${n[0]}/${n[1]} (${(n[0]/n[1]*100).toFixed(1)}%)`);return{o,n}}
-const PROVA=require('./ia_frases.json'),DEV=require('./ia_dev.json'),arg=process.argv[2];
-if(arg==='dev'){roda(DEV,1);process.exit()}if(arg==='prova'){roda(PROVA,1);process.exit()}
+const PROVA=require('./ia_frases.json'),DEV=require('./ia_dev.json'),PROVA2=require('./ia_frases2.json'),arg=process.argv[2];
+if(arg==='dev'){roda(DEV,1);process.exit()}if(arg==='prova'){roda(PROVA,1);process.exit()}if(arg==='prova2'){roda(PROVA2,1);process.exit()}
 if(arg&&arg!=='rapido'){const S=pessoa(),cv={};for(const m of process.argv.slice(2)){const r=IA.responde(S,m,AG,cv);console.log('>',m,'\n',JSON.stringify({id:r.id,c:r.certeza,ac:r.acoes.map(txtAcao),ops:r.ops,f:r.fontes.map(f=>f.ref),regra:r.regra}),'\n',r.t)}process.exit()}

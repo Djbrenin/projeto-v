@@ -186,7 +186,7 @@
 {"f":"da pra ganhar massa e secar ao mesmo tempo","e":"recomp*"},
 {"f":"melhor horario pra malhar","e":"horario*"},
 {"f":"treinar a noite tira o sono?","e":"treino-sono*|horario*"},
-{"f":"dormir pouco atrapalha ganhar musculo","e":"sono*"},
+{"f":"dormir pouco atrapalha ganhar musculo","e":"sono*|noite-virada"},
 {"f":"mais peso ou mais repetição?","e":"carga-reps*|progress*"},
 {"f":"abc ou full body","e":"divisao*"},
 {"f":"faço biceps antes ou depois das costas","e":"ordem*"},

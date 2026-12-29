@@ -2,14 +2,14 @@
 
 ## sem-dor
 T: Sem dor, sem ganho?
-P: nao fiquei com dor o treino valeu | tem que doer pra crescer | nao sinto dor no dia seguinte | sem dor sem ganho | dor muscular é sinal de bom treino | parei de sentir dor depois do treino
+P: nao fiquei com dor o treino valeu | tem que doer pra crescer | nao sinto dor no dia seguinte | sem dor sem ganho | treino sem dor foi ruim | dor muscular é sinal de bom treino | parei de sentir dor depois do treino
 R: Não precisa doer. O dano no músculo não é o que faz ele crescer, e treinos com pouco dano deram ganho parecido. Com o tempo a dor diminui porque você se adaptou. Olhe para a carga e as repetições.
 F: damas-2018
 V: dor, progressao
 
 ## aliviar-dor
 T: Aliviar a dor muscular
-P: como tirar a dor muscular | dor muscular o que fazer | massagem ajuda | rolo de liberação | gelo no musculo | como recuperar mais rapido | tomar dorflex pra dor do treino | relaxante muscular | anti inflamatorio depois do treino | quanto tempo dura a dor do treino
+P: como tirar a dor muscular | o que fazer pra dor muscular passar | o que ajuda na dor muscular | dor muscular o que fazer | massagem ajuda | rolo de liberação | gelo no musculo | como recuperar mais rapido | tomar dorflex pra dor do treino | relaxante muscular | anti inflamatorio depois do treino | quanto tempo dura a dor do treino
 R: Massagem foi o que mais aliviou. Movimento leve, como caminhar, também ajuda. Alongar não. Durma bem e dê tempo: costuma passar em alguns dias. Remédio eu não indico: isso é com médico ou farmacêutico. Dor em um ponto, com inchaço ou que piora é outra coisa.
 F: dupuy-2018, afonso-2021-recuperacao
 V: dor, sem-dor

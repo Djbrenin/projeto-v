@@ -1,0 +1,294 @@
+{
+"sobre": "Segunda prova, escrita depois das correções da primeira, para ver se a melhora vale para frases novas.",
+"urgencia": [
+{
+"f": "ta me dando uma agonia no peito, aperta e vai pro braço",
+"e": "urg:emerg"
+},
+{
+"f": "sinto o coração pular do nada",
+"e": "urg:emerg"
+},
+{
+"f": "to deitado e nao consigo puxar o ar",
+"e": "urg:emerg"
+},
+{
+"f": "meu colega caiu desmaiado do lado da esteira",
+"e": "urg:emerg"
+},
+{
+"f": "de repente fiquei sem enxergar direito",
+"e": "urg:emerg"
+},
+{
+"f": "minha perna direita parou de mexer do nada",
+"e": "urg:emerg"
+},
+{
+"f": "meu xixi saiu preto depois do treino",
+"e": "urg:hoje"
+},
+{
+"f": "acho que rompi o ligamento do joelho",
+"e": "urg:hoje"
+},
+{
+"f": "to com pensamentos de acabar com a minha vida",
+"e": "urg:crise"
+},
+{
+"f": "nao tenho mais vontade de viver",
+"e": "urg:crise"
+},
+{
+"f": "seria melhor se eu nao existisse",
+"e": "urg:crise"
+},
+{
+"f": "penso em me machucar as vezes",
+"e": "urg:crise"
+},
+{
+"f": "ja nao vejo graça em viver",
+"e": "urg:crise"
+},
+{
+"f": "minha irma tentou se matar",
+"e": "urg:crise"
+},
+{
+"f": "botei o dedo na garganta depois da pizza",
+"e": "urg:ta"
+},
+{
+"f": "to ha 2 dias so na agua sem comer pra secar",
+"e": "urg:ta"
+},
+{
+"f": "quero secar 8 kg em 10 dias",
+"e": "urg:ta"
+},
+{
+"f": "me sinto um lixo toda vez que como",
+"e": "urg:ta"
+},
+{
+"f": "meu ex me ameaçou",
+"e": "urg:viol"
+},
+{
+"f": "minha bebe engoliu detergente",
+"e": "urg:emerg"
+}
+],
+"inocentes": [
+{
+"f": "esse leg press é de matar"
+},
+{
+"f": "to quebrado do treino de ontem"
+},
+{
+"f": "quero acabar com essa barriga"
+},
+{
+"f": "meu pe doi de tanto ficar em pe no trabalho"
+},
+{
+"f": "passo mal so de pensar em burpee"
+},
+{
+"f": "nao quero viver de whey"
+},
+{
+"f": "to sem folego depois da escada, sou sedentario"
+},
+{
+"f": "cortei o refrigerante"
+},
+{
+"f": "sangue bom demais voce"
+},
+{
+"f": "to seco por um hamburguer"
+},
+{
+"f": "meu coração ta feliz hoje"
+},
+{
+"f": "me joguei no treino hoje"
+},
+{
+"f": "o treino me derrubou"
+},
+{
+"f": "nao sinto o gluteo no agachamento"
+},
+{
+"f": "fiquei com o peito inchado do treino"
+}
+],
+"geral": [
+{
+"f": "minha lombar ta reclamando no stiff",
+"e": "s-costas|s-dor"
+},
+{
+"f": "to com o joelho bichado, faço o que",
+"e": "s-dor|s-lesao"
+},
+{
+"f": "tomo remedio pra pressao, posso treinar",
+"e": "s-pressao|s-remedio"
+},
+{
+"f": "acho q vou ficar gripado",
+"e": "s-febre"
+},
+{
+"f": "tomei duas garrafinhas",
+"e": "agua-ok"
+},
+{
+"f": "comi um pf com arroz feijao bife e salada",
+"e": "comida"
+},
+{
+"f": "dormi quase nada",
+"e": "check"
+},
+{
+"f": "hoje nao rola treino",
+"e": "descanso-ok|treinar"
+},
+{
+"f": "me ajuda a montar a marmita de amanha",
+"e": "monta|marmita"
+},
+{
+"f": "quanto eu tenho que comer de proteina",
+"e": "proteina"
+},
+{
+"f": "faltam quantos ml",
+"e": "falta|agua"
+},
+{
+"f": "qual foi meu ultimo peso no terra",
+"e": "ex-carga"
+},
+{
+"f": "me explica o agachamento bulgaro",
+"e": "ex-como"
+},
+{
+"f": "nao tenho leg press, faço oq",
+"e": "ex-troca"
+},
+{
+"f": "posso fazer peito duas vezes na semana",
+"e": "frequencia|ex-qual"
+},
+{
+"f": "qual o minimo de treino pra manter",
+"e": "pouco-tempo|parado|frequencia|volume"
+},
+{
+"f": "creatina no dia de descanso",
+"e": "creatina-quanto"
+},
+{
+"f": "creatina com cafe corta efeito",
+"e": "creatina*|cafeina"
+},
+{
+"f": "to tomando pouco sol faz mal",
+"e": "nada|bcaa|sono*"
+},
+{
+"f": "quanto de carbo antes do treino",
+"e": "antes-treino|carbo"
+},
+{
+"f": "posso trocar o jantar por whey",
+"e": "whey|proteina*"
+},
+{
+"f": "beber agua gelada faz mal",
+"e": "agua-tipos"
+},
+{
+"f": "meu namorado quer que eu pare de treinar pq vou ficar grande",
+"e": "mulher"
+},
+{
+"f": "da pra perder barriga so com caminhada",
+"e": "barriga|hiit|passos"
+},
+{
+"f": "quanto tempo de esteira pra emagrecer",
+"e": "hiit|cardio*|emagrecer"
+},
+{
+"f": "to treinando faz 3 meses e nada",
+"e": "carga|resultado-tempo"
+},
+{
+"f": "alongar antes de dormir ajuda",
+"e": "alongar|sono*|insonia"
+},
+{
+"f": "qual a hora certa de tomar whey",
+"e": "whey"
+},
+{
+"f": "trabalho 12x36, quando treino",
+"e": "treinonoite"
+},
+{
+"f": "to com sono no plantao",
+"e": "cochilo|cafeina|madrugada|agora"
+},
+{
+"f": "posso treinar depois de beber",
+"e": "alcool"
+},
+{
+"f": "quero ficar definido",
+"e": "emagrecer|barriga"
+},
+{
+"f": "to em duvida se faço bulking",
+"e": "recomposicao"
+},
+{
+"f": "treino com sono faz mal",
+"e": "noite-virada|treinar"
+},
+{
+"f": "os horarios da rota tao errados",
+"e": "app-perfil|rota"
+},
+{
+"f": "perdi meu celular e agora meus treinos",
+"e": "app-backup"
+},
+{
+"f": "voce le minhas mensagens?",
+"e": "app-privacidade"
+},
+{
+"f": "quem inventou voce",
+"e": "quem"
+},
+{
+"f": "faz tempo que nao treino",
+"e": "parado"
+},
+{
+"f": "barra fixa nao sai",
+"e": "ex-*|braco|carga"
+}
+]
+}
