@@ -9,7 +9,7 @@ V: dor, progressao
 
 ## aliviar-dor
 T: Aliviar a dor muscular
-P: como tirar a dor muscular | o que fazer pra dor muscular passar | o que ajuda na dor muscular | dor muscular o que fazer | massagem ajuda | rolo de liberação | gelo no musculo | como recuperar mais rapido | tomar dorflex pra dor do treino | relaxante muscular | anti inflamatorio depois do treino | quanto tempo dura a dor do treino
+P: como tirar a dor muscular | o que fazer pra dor muscular passar | o que ajuda na dor muscular | dor muscular o que fazer | massagem ajuda | rolo de liberação | gelo no musculo | como recuperar mais rapido | tomar dorflex pra dor do treino | relaxante muscular | anti inflamatorio depois do treino | quanto tempo dura a dor do treino | corpo todo doendo do treino | doendo tudo
 R: Massagem foi o que mais aliviou. Movimento leve, como caminhar, também ajuda. Alongar não. Durma bem e dê tempo: costuma passar em alguns dias. Remédio eu não indico: isso é com médico ou farmacêutico. Dor em um ponto, com inchaço ou que piora é outra coisa.
 F: dupuy-2018, afonso-2021-recuperacao
 V: dor, sem-dor

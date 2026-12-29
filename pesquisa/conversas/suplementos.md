@@ -45,7 +45,7 @@ V: creatina
 
 ## whey
 T: Preciso de whey?
-P: whey é necessario | preciso tomar whey | whey ou comida | qual whey comprar | whey funciona | posso trocar whey por ovo | sem whey da pra crescer | quando tomar whey | whey antes ou depois | whey isolado ou concentrado | hipercalorico vale a pena | trocar refeição por whey | whey no lugar da janta | whey engorda | tomar whey sem treinar
+P: whey é necessario | preciso tomar whey | whey ou comida | qual whey comprar | whey funciona | posso trocar whey por ovo | sem whey da pra crescer | quando tomar whey | whey antes ou depois | whey isolado ou concentrado | hipercalorico vale a pena | trocar refeição por whey | whey no lugar da janta | whey engorda | tomar whey sem treinar | qual o melhor suplemento pra comprar | diferença do whey pra creatina | whey ou creatina
 R: Não precisa. Whey é só um jeito prático de completar a proteína do dia. Se a comida já dá conta, ele não acrescenta nada. A hora exata em volta do treino pesa pouco.
 F: issn-2017, morton-2018
 H: prot

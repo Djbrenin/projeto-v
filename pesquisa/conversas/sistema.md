@@ -12,7 +12,7 @@ P: minha rota de hoje | como fica meu dia | qual minha agenda | meus horarios de
 P: o que eu como agora | o que comer | sugestao de comida | estou com fome o que como | o que eu janto | o que almoçar | o que comer no cafe da manha | me da uma receita | ideia de lanche | cardapio de hoje | o que tem pra comer
 
 ## falta
-P: quanto falta pra bater a meta | falta quanta proteina | ainda posso comer quantas calorias | quanto falta de caloria | bati a proteina hoje | bati minha proteina | bati minha meta de proteina | como estou de proteina | quantas calorias sobram | falta muita coisa pra bater os macros | quanto falta de agua | faltam quantos ml | quantos ml faltam | o que falta comer hoje
+P: quanto falta pra bater a meta | falta quanta proteina | ainda posso comer quantas calorias | quanto falta de caloria | bati a proteina hoje | bati minha proteina | bati minha meta de proteina | como estou de proteina | quantas calorias sobram | falta muita coisa pra bater os macros | quanto falta de agua | faltam quantos ml | quantos ml faltam | o que falta comer hoje | minhas metas de hoje
 
 ## comi
 P: o que ja comi hoje | quanto comi hoje | quantas calorias ja comi | resumo da comida de hoje | minhas refeiçoes de hoje | passei das calorias hoje
@@ -27,7 +27,7 @@ P: quanta agua preciso beber | quantos litros por dia | minha meta de agua | qua
 P: qual o treino de hoje | o que treino hoje | qual meu proximo treino | que musculo treino hoje | hoje é dia de que | quais exercicios de hoje | treino do dia
 
 ## treinar
-P: posso treinar hoje | devo treinar hoje | melhor treinar ou descansar | cansado posso treinar | dormi mal devo treinar | hoje é dia de descanso | treino mesmo com dor muscular | sem energia treino mesmo assim | vale treinar assim | descanso hoje ou treino | acordei quebrado treino mesmo assim
+P: posso treinar hoje | devo treinar hoje | melhor treinar ou descansar | cansado posso treinar | dormi mal devo treinar | hoje é dia de descanso | treino mesmo com dor muscular | sem energia treino mesmo assim | vale treinar assim | descanso hoje ou treino | acordei quebrado treino mesmo assim | hoje eu nao treinei
 
 ## plano
 P: em que semana eu estou | qual meu ciclo | como é meu plano | quantos dias treino por semana | qual minha divisao | quando acaba o ciclo | quando é a semana leve | explica meu plano de treino

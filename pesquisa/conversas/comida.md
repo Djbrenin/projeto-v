@@ -35,7 +35,7 @@ V: emagrecer, noite-engorda
 
 ## antes-treino
 T: O que comer antes do treino
-P: o que comer antes do treino | comida pre treino | quanto tempo antes do treino comer | posso treinar de barriga cheia | comer banana antes do treino | lanche antes de treinar | treinar logo depois de comer | treino as 6 da manha o que como | o que comer no pre treino
+P: o que comer antes do treino | comida pre treino | quanto tempo antes do treino comer | posso treinar de barriga cheia | comer banana antes do treino | lanche antes de treinar | treinar logo depois de comer | treino as 6 da manha o que como | o que comer no pre treino | hora de tomar café da manha
 R: Uma refeição leve uma ou duas horas antes basta: fruta com aveia, pão com ovo, iogurte. Se já almoçou bem, não precisa de mais nada. Carregar no carboidrato não melhorou treinos de até 10 séries por músculo. De barriga cheia, espere um pouco mais.
 F: henselmans-2022
 X: regra
