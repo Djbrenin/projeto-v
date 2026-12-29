@@ -150,6 +150,7 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 - **Onde:** `telas.js:153` e `app.js:213` usam `dkey`; o resto do app usa `N.diaDe`. **Teste:** `bugs_web.py 12`.
 
 ### 13. Atualização troca os arquivos com o app aberto, sem perguntar
+- **Corrigido** no ramo ios (29/12/2026).
 - **Passos:** abra a versão 1. Publique a versão 2. O navegador procura a atualização.
 - **Esperado:** a versão nova espera a pessoa tocar.
 - **Obtido:** em 1,5 s a página aberta na versão 1 passa a receber arquivos da versão 2, sem recarregar e sem aviso. O cache antigo é apagado na hora.
@@ -157,12 +158,14 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 - **Onde:** `sw.js:4–5`. **Teste:** `bugs_web.py 13`.
 
 ### 14. Som agendado com o áudio parado toca atrasado
+- **Corrigido** no ramo ios (29/12/2026).
 - **Passos:** conclua uma série com o som ligado. Durante o descanso, o áudio é interrompido (ligação, Siri). O descanso acaba.
 - **Esperado:** sem áudio, o som é descartado.
 - **Obtido:** os 3 sons do fim do descanso são agendados com o relógio do áudio parado e tocam quando ele volta. Testado com um áudio de mentira; falta ouvir em um iPhone.
 - **Onde:** `app.js:40` (`bip` não olha `ac.state`). **Teste:** `bugs_web.py 14`.
 
 ### 15. Pulseira: cada conexão soma ouvintes e a leitura conta repetida
+- **Corrigido** no ramo ios (29/12/2026).
 - **Passos:** conecte, desconecte e conecte a mesma pulseira 3 vezes. Depois: ela cai, a pessoa desliga e liga de novo na mão em menos de 1,5 s.
 - **Esperado:** um ouvinte e uma leitura por batimento.
 - **Obtido:** 3 ouvintes de desconexão. No segundo caso, a tentativa automática ainda pendente assina outra vez e cada batimento entra 2 vezes. A média não muda; o gráfico e a contagem, sim. Testado com pulseira simulada.
@@ -206,6 +209,7 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 - **Onde:** `app.js:158` (`x.cr` fica no estado) e `123` (`recusa` não limpa `cT`). **Teste:** `bugs_web.py 25`.
 
 ### 26. Pulseira desligada durante a reconexão volta a ligar sozinha
+- **Corrigido** no ramo ios (29/12/2026).
 - **Passos:** a pulseira sai de alcance ("Reconectando…"). Toque em Desconectar.
 - **Esperado:** fica desligada.
 - **Obtido:** 1,5 s depois o app conecta de novo: `refaz` só confere o estado ao agendar, não ao disparar. E, sem mexer em nada, depois de 7 tentativas o app desiste, mas o botão diz "Reconectando…" para sempre.
