@@ -16,7 +16,7 @@ function turno(p){const e=p.escala;let i=hm(e.ini),f=hm(e.fim);if(i<300)i+=1440;
 /* turno que cruza a madrugada; fora disso o caminho comum já serve */
 const valido=p=>{const T=turno(p);return T.dur>=240&&T.dur<=1440&&T.fim>=1440+180};
 const estr=(p,T)=>p.escala.folga==='meio'&&T.ini>=840&&T.dur<1200?'meio':'dia';
-const usual=p=>{const a=hm(p.acorda)==null?420:hm(p.acorda);let b=hm(p.dorme)==null?1380:hm(p.dorme);if(b<=a)b+=1440;return[a,b]};
+const usual=p=>{const a=hm(p.acorda)==null?420:hm(p.acorda);let b=hm(p.dorme)==null?1380:hm(p.dorme);if(b<=a)b+=1440;if(b-a<480||b-a>1320)b=a+960;return[a,b]};
 /* a que horas começa o sono principal que fecha o dia k */
 function deita(p,k,T,f){const[,D]=usual(p);if(noite(p,k))return T.cama;const s=noite(p,mais(k,-1));return f==='meio'?1620:s?Math.max(D-60,1230):D}
 /* o retrato do dia k: que tipo de dia é, quando acorda, quando dorme */

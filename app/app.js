@@ -44,7 +44,7 @@ function junta(d){
   const pl=mapa(d.plano);o.plano={...pl,ciclo:int(pl.ciclo,1,9999,1),semana:int(pl.semana,1,L.SEMANAS,1),idx:int(pl.idx,0,(o.perfil?o.perfil.dias:3)-1,0)};
   /* treino em andamento. O cronômetro (cr) não sobrevive ao fechamento: contaria o tempo com o app fechado */
   o.atual=null;if(ehObj(d.atual)){const s=d.atual,ex=lista(s.ex,x=>{const e=tem(EXI,x.id)&&EXI[x.id],y=e&&exerc(x);return y?{...y,n:int(x.n,1,30,3),n0:nr(x.n0),lo:nr(x.lo,e.r[0]),hi:nr(x.hi,e.r[1]),rir:lim(x.rir,0,9,2),d:lim(x.d,1,3600,e.d),kg:nr(x.kg,null),r:nr(x.r,e.r[0]),rv:nr(x.rv,null),dica:String(x.dica||''),aj:String(x.aj||''),cr:null}:null});
-    if(ex.length)o.atual={...s,ex,nome:String(s.nome||'Treino'),ini:nr(s.ini,Date.now()),i:int(s.i,0,ex.length-1,0),semana:nr(s.semana),ciclo:nr(s.ciclo),rest:ehObj(s.rest)&&['t0','d','ate'].every(k=>ehNum(s.rest[k]))?s.rest:null,fc:ehObj(s.fc)&&['s','n','max'].every(k=>ehNum(s.fc[k]))?s.fc:undefined};else perdeu++}else if(d.atual!=null)perdeu++;
+    if(ex.length)o.atual={...s,ex,nome:String(s.nome||'Treino'),ini:nr(s.ini,Date.now()),i:int(s.i,0,ex.length-1,0),ult:nr(s.ult),semana:nr(s.semana),ciclo:nr(s.ciclo),rest:ehObj(s.rest)&&['t0','d','ate'].every(k=>ehNum(s.rest[k]))?s.rest:null,fc:ehObj(s.fc)&&['s','n','max'].every(k=>ehNum(s.fc[k]))?s.fc:undefined};else perdeu++}else if(d.atual!=null)perdeu++;
   return o}
 /* grava na hora: o iPhone pode fechar o app a qualquer momento */
 let semGravar=false,gravado=null;/* semGravar: a última gravação falhou. gravado: o texto que esta aba leu ou gravou por último */
@@ -66,7 +66,7 @@ function faixa(){let f=$('.faixa');if(!semGravar){if(f)f.remove();document.docum
   if(!f){f=document.createElement('aside');f.className='faixa';f.setAttribute('role','alert');f.innerHTML='<p>Seus registros não estão sendo guardados. Se fechar o app, eles somem.</p><button data-a="nao-grava">O que fazer</button>';document.body.append(f)}
   document.documentElement.style.setProperty('--fx',f.firstChild.offsetHeight+20+'px')}
 addEventListener('resize',()=>{if(semGravar)faixa()});
-const hoje=()=>N.diaDe(S.perfil,Date.now()),dia=()=>S.diario[hoje()]||(S.diario[hoje()]={});
+const hoje=()=>N.diaDe(S.perfil,Date.now()),dia=()=>S.diario[hoje()]||(S.diario[hoje()]={}),diaLe=()=>S.diario[hoje()]||{};/* diaLe: só para ler, não cria o dia */
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:null};
 /* une */
 /* junta o que duas cópias dos dados mudaram a partir da mesma base: b = como estava, m = daqui, d = de lá. Mudança de um lado só vale;
@@ -163,11 +163,11 @@ let modoAv=0;
 /*TELAS*/
 /* ---------- check-in ---------- */
 function checkin(depois){
-  const c=(dia().check)||{sono:7,dor:0,energia:4},f=S.fcr.filter(x=>N.diaDe(S.perfil,x.ts)===hoje()).pop(),nt=G.noturno(S.perfil);
+  const c=diaLe().check||{sono:7,dor:0,energia:4},f=S.fcr.filter(x=>N.diaDe(S.perfil,x.ts)===hoje()).pop(),nt=G.noturno(S.perfil);
   const w=abre(`<h2>Como você está hoje?</h2><form class="col"><div class="f"><span>${nt?'Sono nas últimas 24 horas, somando cochilos':'Sono desta noite'}</span>${opc('sono',c.sono,[[4,'Menos de 5 h'],[5,'5 h'],[6,'6 h'],[7,'7 h'],[8,'8 h ou mais']])}</div>${nt&&TN.plano(S.perfil,hoje()).tipo==='S'?'<p class="mut sm">Na saída do plantão é normal ter dormido pouco. Hoje à noite você completa.</p>':''}
    <div class="f"><span>Dor muscular</span>${opc('dor',c.dor,[[0,'Nenhuma'],[1,'Leve'],[2,'Média'],[3,'Forte']])}</div><div class="f"><span>Energia</span>${opc('energia',c.energia,[[1,'Zerada'],[2,'Baixa'],[3,'Normal'],[4,'Boa'],[5,'Cheia']])}</div>
    <div class="f"><label for="fcrep">FC de repouso ao acordar (opcional)</label><input id="fcrep" name="fcr" inputmode="numeric" placeholder="A Huawei Band mostra no app Saúde" value="${f?f.bpm:''}"></div><button class="btn">Salvar check-in</button></form>`);segs(w);
-  $('form',w).onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));dia().check={sono:+d.sono,dor:+d.dor,energia:+d.energia};const b=num(d.fcr);if(b&&b>=30&&b<=120){S.fcr=S.fcr.filter(x=>N.diaDe(S.perfil,x.ts)!==hoje());S.fcr.push({ts:Date.now(),bpm:Math.round(b)})}salva();fecha();if(depois)depois();else{redesenha();if(+d.sono>=7&&+d.energia>=3)reage('espreguica')}};
+  $('form',w).onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),b=num(d.fcr);if(d.fcr.trim()&&!(b>=30&&b<=120)){toast('Confira a FC de repouso: de 30 a 120 batimentos por minuto.');$('#fcrep',w).focus();return}dia().check={sono:+d.sono,dor:+d.dor,energia:+d.energia};if(b){S.fcr=S.fcr.filter(x=>N.diaDe(S.perfil,x.ts)!==hoje());S.fcr.push({ts:Date.now(),bpm:Math.round(b)})}salva();fecha();if(depois)depois();else{redesenha();if(+d.sono>=7&&+d.energia>=3)reage('espreguica')}};
 }
 /* ---------- TREINO ---------- */
 const alvoTxt=(x,e)=>`${x.n} × ${e.tipo==='tempo'?x.lo+'–'+x.hi+' s':x.lo+'–'+x.hi}`;
@@ -200,7 +200,7 @@ function comeca(){
   if(!podeEsforco('treino',comeca))return;if(S.atual)return corre();som();
   const ini=()=>{const v=L.vida(S,hoje()),rec=v&&v.v<55;const go=r=>{const s=L.sessao(S,S.plano.idx,{recupera:r});s.ini=Date.now();s.i=0;s.ex.forEach(x=>{x.leveSem=s.leve;x.sets=[];const g=L.sugere(S,x);x.kg=g.kg;x.r=g.r;x.dica=g.txt;x.sg=g.tipo});S.atual=s;salva();fecha();corre()};
     if(rec){abre(`<h2>Vida baixa: ${v.v} de 100</h2><p>${v.alta?'Sua FC de repouso está acima do seu normal e o':'O'} check-in pede calma. O modo recuperação tira uma série de cada exercício e deixa mais uma repetição na reserva.</p><button class="btn" data-r="1">Treinar em modo recuperação</button><button class="btn sec" data-r="0">Treinar normal</button><p class="mut sm">Se estiver com febre, dor no peito ou tontura, não treine.</p>`).addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)go(b.dataset.r==='1')})}else go(false)};
-  dia().check?ini():checkin(ini);
+  diaLe().check?ini():checkin(ini);
 }
 const recusa=()=>{clearInterval(rT);rT=null;acesa(false);if(S.atual){paraCrono();salva()}sai();vai(aba,true)};
 function corre(){if(!$('#pn')&&!podeEsforco('treino',corre))return;acesa(true);const s=S.atual;if(!s)return;const x=s.ex[s.i],e=EXI[x.id];
@@ -233,9 +233,9 @@ function tique(){const s=S.atual,o=$('#rt');if(!s||!s.rest||!o){clearInterval(rT
   if(HR.vivo()&&Date.now()-s.rest.t0<15000)s.rest.pico=Math.max(s.rest.pico||0,HR.bpm);
   if(g&&!s.rest.b){s.rest.b=1;bip([[660,.12],[880,.12],[1180,.22]]);if(document.hidden===false)salva()}}
 const leCampos=()=>{const x=S.atual.ex[S.atual.i],k=$('#kg'),r=$('#rp');if(k){const v=num(k.value);x.kg=v==null?null:Math.max(0,Math.min(600,v))}if(r){const v=num(r.value);if(v!=null)x.r=Math.max(0,Math.min(999,Math.round(v)))}return x};
-function conclui(){const s=S.atual,x=leCampos(),e=EXI[x.id];if(x.kg==null&&e.inc&&e.tipo!=='corpo'){toast('Diga a carga que você usou.');$('#kg').focus();return}if(!x.r){toast('Diga quantas repetições você fez.');return}som();
+function conclui(){const s=S.atual,vazio=!$('#rp')||num($('#rp').value)==null,x=leCampos(),e=EXI[x.id];if(x.kg==null&&e.inc&&e.tipo!=='corpo'){toast('Diga a carga que você usou.');$('#kg').focus();return}if(!x.r||vazio){toast(e.tipo==='tempo'?'Diga quantos segundos você segurou.':'Diga quantas repetições você fez.');$('#rp').focus();return}som();
   if(x.cr){x.cr=null;clearInterval(cT)}const q={kg:x.kg||0,r:x.r,rir:e.tipo==='tempo'?x.rir:x.rv==null?x.rir:x.rv};x.sets.push(q);x.rv=null;x.aj='';const a=x.sets.length<x.n&&L.ajuste(x,q);x.r=Math.max(x.lo,Math.min(x.hi,x.r));if(a){x.kg=a.kg;x.aj=a.txt+(a.kg?' Sugestão: '+fmt(a.kg)+' kg.':'')}
-  const ult=s.ex.every(y=>y.sets.length>=y.n);s.rest=ult?null:{t0:Date.now(),d:x.d,ate:Date.now()+x.d*1000};salva();
+  const ult=s.ex.every(y=>y.sets.length>=y.n);s.rest=ult?null:{t0:Date.now(),d:x.d,ate:Date.now()+x.d*1000};s.ult=Date.now();salva();
   if(x.sets.length>=x.n)$$('.pips button')[s.i].className='a f';painel();const pn=$('#pn');if(pn&&innerWidth<820)pn.scrollIntoView({block:'nearest',behavior:parado?'auto':'smooth'})}
 /* toque duplo no treino: o painel muda entre os dois toques, e o segundo cairia no botão que ocupou o mesmo lugar (pular o descanso, apagar série) */
 {let u=null;addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a]'),a=b&&b.dataset.a;if(!a||!e.detail)return;
@@ -252,13 +252,13 @@ function trocar(){const s=S.atual,x=s.ex[s.i],e=EXI[x.id],casa=S.perfil.local===
 function termina(){
   const s=S.atual,fe=s.ex.reduce((a,x)=>a+x.sets.length,0);clearInterval(rT);rT=null;clearInterval(cT);
   if(!fe){S.atual=null;salva();recusa();toast('Treino descartado, sem séries registradas.');return}
-  const t={ts:Date.now(),ini:s.ini,nome:s.nome,semana:s.semana,ciclo:s.ciclo,leve:s.leve,recupera:s.recupera,ex:s.ex.filter(x=>x.sets.length).map(x=>({id:x.id,n:x.n0||x.n,rir:x.rir,sets:x.sets}))};if(s.fc&&s.fc.n)t.fc={med:Math.round(s.fc.s/s.fc.n),max:s.fc.max};
+  const t={ts:s.ult&&Date.now()-s.ult>36e5?s.ult:Date.now(),/* pausado e terminado bem depois: vale a hora da última série */ini:s.ini,nome:s.nome,semana:s.semana,ciclo:s.ciclo,leve:s.leve,recupera:s.recupera,ex:s.ex.filter(x=>x.sets.length).map(x=>({id:x.id,n:x.n0||x.n,rir:x.rir,sets:x.sets}))};if(s.fc&&s.fc.n)t.fc={med:Math.round(s.fc.s/s.fc.n),max:s.fc.max};
   const plan=s.ex.reduce((a,x)=>a+(x.n0||x.n),0),pr=L.recordes(S,t),n0=L.nivelDe(L.xpTotal(S)).n;t.xp=Math.round(L.xpTreino({ex:s.ex.map(x=>({n:x.n0||x.n,sets:x.sets}))},pr.length));S.treinos.push(t);S.atual=null;
   const pl=S.plano,fim6=pl.semana===6&&pl.idx+1>=S.perfil.dias;pl.idx++;if(pl.idx>=S.perfil.dias){pl.idx=0;pl.semana++;if(pl.semana>6){pl.semana=1;pl.ciclo++}}salva();const n1=L.nivelDe(L.xpTotal(S)).n;acesa(false);
   const min=Math.round((t.ts-t.ini)/6e4);bip([[523,.12],[659,.12],[784,.12],[1046,.3]]);
   const T=tela(`<div class="two col"><div class="av fim"></div><div class="win col"><div class="lvlup">${n1>n0?`<h2>Você subiu de nível</h2>${brasao(n1,L.nivelDe(L.xpTotal(S)).xp/L.nivelDe(L.xpTotal(S)).de*100)}${L.titulo(n1)!==L.titulo(n0)?`<p>Nova classe: <b>${L.titulo(n1)}</b>.</p>`:''}`:'<h2>Missão concluída</h2>'}<p class="n" style="font-size:31px;color:var(--mint)">+${t.xp} de experiência</p></div>
    <table><tr><th>Exercício</th><th>Séries</th><th>Melhor</th></tr>${t.ex.map(x=>{const e=EXI[x.id],q=[...x.sets].sort((a,b)=>L.e1rm(e,b,S.perfil.peso)-L.e1rm(e,a,S.perfil.peso))[0];return`<tr><td>${e.nome}${pr.some(r=>r.id===x.id)?' <b style="color:var(--mint)">recorde</b>':''}</td><td>${x.sets.length}</td><td>${q.kg?fmt(q.kg)+' kg × ':''}${q.r}${e.tipo==='tempo'?' s':''}</td></tr>`}).join('')}</table>
-   <p>${min} min, ${fe} de ${plan} séries${t.fc?`, média de ${t.fc.med} bpm e pico de ${t.fc.max}`:''}.</p>
+   <p>${min<=240?min+' min, ':''}${fe} de ${plan} séries${t.fc?`, média de ${t.fc.med} bpm e pico de ${t.fc.max}`:''}.</p>
    ${fim6?`<div class="tip"><b>Ciclo ${pl.ciclo-1} completo.</b> O próximo começa com as cargas que você conquistou.${S.perfil.nivel==='ini'&&pl.ciclo>=4?' Você já tem base para o nível intermediário: mude em Ajustes quando quiser.':''}</div>`:''}
    <div class="fala so">${orbe()}<div><h2>E agora?</h2><p class="tx">${N.modo(S.perfil).num?`Coma nas próximas horas, com uns ${N.comida(S.perfil,S.guia.kcalAj).porRef} g de proteína.`:'Coma nas próximas horas, com uma fonte de proteína.'} Se quiser ganhar flexibilidade, alongue agora, com o corpo quente.</p></div></div><div class="duo"><button class="btn sec" data-a="along-depois">Alongar ${Z.minutos(rotDepois())} min</button><button class="btn" data-a="fim">Concluir</button></div>${t.fc?'':`<button class="lk" data-a="importa">Importar batimentos deste treino</button>`}</div></div>`,true);palco($('.av',T),'vitoria');
 }
@@ -373,7 +373,7 @@ const A={
   destroca(b){delete S.trocas[b.dataset.id];salva();ajustes();redesenha()},
   copia:()=>leva(JSON.stringify(S),'Backup copiado. Cole em Notas ou envie para você.'),'copia-velha':()=>folhaCopia(),'nao-grava':()=>folhaGrava(),
   baixa:()=>entrega(`projeto-v-${hoje()}.json`,JSON.stringify(S),'application/json'),
-  restaura(){let d;try{d=JSON.parse($('#rb_').value)}catch(e){}if(!valida(d))return toast('Esse texto não é um backup do Projeto V.');conf('Restaurar este backup?','Ele substitui o que está neste aparelho.','Restaurar',()=>{perdeu=0;const n=limpa(junta(d));if(!n.perfil)return toast('Esse texto não é um backup do Projeto V.');S=n;salva();casca();vai('hoje');toast(perdeu?`Backup restaurado. ${perdeu===1?'Um registro com defeito ficou':perdeu+' registros com defeito ficaram'} de fora.`:'Backup restaurado.')})},
+  restaura(){let d;try{d=JSON.parse($('#rb_').value)}catch(e){}if(!valida(d)||!junta(d).perfil)return toast('Esse texto não é um backup do Projeto V.');conf('Restaurar este backup?','Ele substitui o que está neste aparelho.','Restaurar',()=>{perdeu=0;S=limpa(junta(d));salva();casca();vai('hoje');toast(perdeu?`Backup restaurado. ${perdeu===1?'Um registro com defeito ficou':perdeu+' registros com defeito ficaram'} de fora.`:'Backup restaurado.')})},
   zera(){conf('Apagar todos os dados?','Treinos, cardio e perfil serão apagados deste aparelho. Não dá para desfazer.','Apagar tudo',()=>{S=L.novo();semCopia=null;try{[CH,CH0,...copias()].forEach(k=>localStorage.removeItem(k))}catch(e){}falou='';fecha();criar()})}
 };
 /* é um backup do Projeto V? Registro com defeito não recusa o resto: junta() tira só ele e a tela diz quantos saíram */
