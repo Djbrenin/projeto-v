@@ -1,0 +1,32 @@
+"""Dados que não podem se perder: texto cortado (cópia e recuperação), cópia sem espaço, avisos de gravação e duas abas.
+
+    python3 testes/bugs_dados.py"""
+from comum import *
+from playwright.sync_api import sync_playwright
+from bugs_web import CHEIO
+TR=lambda d:dict(ts=ms(d),ini=ms(d)-36*10**5,nome='A',xp=90,ex=[dict(id='supino',n=1,rir=2,sets=[dict(kg=40,r=8,rir=2)])])
+DI={**CK,'2026-12-28':{'check':{'sono':7,'dor':1,'energia':4}}}
+copia="Object.keys(localStorage).filter(k=>k.startsWith('projetov.copia.')).map(k=>localStorage.getItem(k))"
+fica="JSON.parse(localStorage.getItem('projetov.v1'))"
+with servidor() as sv,sync_playwright() as pw:
+    b=pw.chromium.launch(args=GL)
+    # texto cortado: guarda, oferece, recupera
+    raw=json.dumps(st(dict(nome='Rita'),treinos=[TR(25),TR(27)],diario=DI)); raw=raw[:raw.index('"corpo"')+14]
+    with app(b,sv,raw) as p:
+        t=p.inner_text('.sheet'); confere('Rita' in t and '2 treinos' in t and '2 dias' in t,'a oferta de recuperar não mostra o que foi lido: '+t[:200]); confere(p.evaluate(copia)==[raw],'a cópia não é o texto original')
+        p.click('.sheet [data-x=r]'); p.clock.run_for(400); confere(p.inner_text('.nome h2')=='Rita' and p.evaluate('PV.S.treinos.length')==2,'recuperar não trouxe os dados'); confere(p.evaluate(fica+'.treinos.length')==2 and p.evaluate(copia)==[raw],'recuperado não foi gravado, ou a cópia sumiu')
+        p.reload(); p.wait_for_function('window.PV'); p.clock.run_for(300); confere(not p.query_selector('.sheet'),'a oferta voltou depois de recuperar')
+        p.click('[data-a=ajustes]'); p.click('[data-a=copia-velha]'); p.click('.sheet [data-x=a]'); p.click('.sheet .btn[data-x]'); confere(p.evaluate(copia)==[],'apagar a cópia não apagou'); confere(not p.er,'erros: '+str(p.er))
+    # sem espaço para a cópia: não grava por cima do original
+    with app(b,sv,raw,js=[CHEIO.replace('__cheio=0','__cheio=1').replace('if(window.__cheio)',"if(window.__cheio&&k.startsWith('projetov.copia'))")]) as p:
+        p.evaluate('PV.S=PV.S'); confere(p.evaluate("localStorage.getItem('projetov.v1')")==raw and p.evaluate(copia)==[],'sem espaço para a cópia, o original foi coberto'); confere('Não coube uma cópia' in p.inner_text('.sheet'),'faltou avisar que não coube a cópia')
+        p.evaluate('window.__cheio=0;PV.S=PV.S'); confere(p.evaluate(copia)==[raw],'com espaço de volta, a cópia não foi feita antes de gravar')
+    # registro com defeito no meio: o resto abre e a cópia fica
+    s=st(treinos=[TR(25),None,dict(ts='x')],diario=DI)
+    with app(b,sv,s) as p:
+        t=p.inner_text('.sheet'); confere('1 treino' in t and not p.query_selector('.sheet [data-x=r]') and len(p.evaluate(copia))==1,'registro com defeito saiu sem cópia ou sem aviso: '+t[:200])
+    # lixo puro
+    with app(b,sv,'nada disso é json') as p: confere('Não consegui ler nada' in p.inner_text('.sheet') and p.evaluate(copia)==['nada disso é json'],'texto ilegível sem cópia ou aviso'); p.click('.sheet [data-fecha]:not(.pega)'); confere(p.query_selector('#fp') is not None,'o cadastro não abriu depois do aviso')
+    #MAIS
+    b.close()
+fim()

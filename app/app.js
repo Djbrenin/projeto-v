@@ -8,12 +8,20 @@ const EMBUTIDO=(()=>{try{return self!==top}catch(e){return true}})();
 /* ---------- estado ---------- */
 const CH='projetov.v1',CH0='forja.v1';/* CH0: dados da versão antiga, chamada Forja */
 const ehNum=x=>typeof x==='number'&&isFinite(x),ehObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),tem=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
-let S=L.novo(),podeSalvar=true,perdeu=0;
-try{const t=localStorage.getItem(CH)||localStorage.getItem(CH0);if(t)S=junta(JSON.parse(t))}catch(e){podeSalvar=false}
+const CHC='projetov.copia.';/* CHC + horário: texto original, guardado antes de qualquer gravação quando não deu para ler tudo */
+let S=L.novo(),perdeu=0,semCopia=null;
+{let t=null,d=null;try{t=localStorage.getItem(CH)||localStorage.getItem(CH0)}catch(e){}
+if(t){try{d=JSON.parse(t);S=junta(d)}catch(e){d=null;S=L.novo()}if(!ehObj(d)||perdeu){guarda(t);setTimeout(()=>folhaCopia())}}}
+/* cópias do texto original: no máximo três, a mais antiga sai. Sem espaço para a cópia, salva() não grava por cima */
+function copias(){const o=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(CHC))o.push(k)}}catch(e){}return o.sort()}
+function guarda(t){try{const l=copias();semCopia=null;if(l.some(k=>localStorage.getItem(k)===t))return true;while(l.length>2)localStorage.removeItem(l.shift());localStorage.setItem(CHC+Date.now(),t);return true}catch(e){semCopia=t;return false}}
+/* texto cortado no meio: volta até o último pedaço inteiro e fecha o que ficou aberto */
+function conserta(t){try{return JSON.parse(t)}catch(e){}const p=[],c=[];let s=false;for(let i=0;i<t.length;i++){const x=t[i];if(s){if(x==='\\')i++;else if(x==='"')s=false;continue}if(x==='"')s=true;else if(x==='{'||x==='[')p.push(x==='{'?'}':']');else if(x==='}'||x===']'){p.pop();c.push([i+1,p.slice()])}else if(x===',')c.push([i,p.slice()]);if(c.length>40)c.shift()}
+  while(c.length){const[i,f]=c.pop();try{return JSON.parse(t.slice(0,i)+f.reverse().join(''))}catch(e){}}return null}
 /* deixa qualquer estado com o formato que as telas esperam: campo ausente ou nulo vira o padrão, texto com número vira número e
    registro sem conserto fica de fora ("perdeu" conta quantos). Campo desconhecido passa: pode ser de uma versão mais nova */
 function junta(d){
-  const n=L.novo(),o={...n,...d},nr=(x,p)=>ehNum(x)?x:typeof x==='string'&&x.trim()&&isFinite(x)?+x:p,lim=(x,a,b,p)=>{const v=nr(x);return v>=a&&v<=b?v:p},int=(x,a,b,p)=>Math.floor(lim(x,a,b,p)),
+  d=ehObj(d)?d:{};const n=L.novo(),o={...n,...d},nr=(x,p)=>ehNum(x)?x:typeof x==='string'&&x.trim()&&isFinite(x)?+x:p,lim=(x,a,b,p)=>{const v=nr(x);return v>=a&&v<=b?v:p},int=(x,a,b,p)=>Math.floor(lim(x,a,b,p)),
     mapa=x=>{if(ehObj(x))return x;if(x!=null)perdeu++;return{}},lista=(x,f)=>{if(!Array.isArray(x)){if(x!=null)perdeu++;return[]}const r=[];for(const i of x){const v=ehObj(i)?f(i):null;v?r.push(v):perdeu++}return r},
     serie=q=>nr(q.r)==null?null:{...q,kg:nr(q.kg,0),r:nr(q.r),rir:nr(q.rir)},exerc=x=>typeof x.id!=='string'?null:{...x,n:nr(x.n),rir:nr(x.rir),sets:lista(x.sets,serie)};
   o.prefs={...n.prefs,...mapa(d.prefs)};o.trocas=Object.fromEntries(Object.entries(mapa(d.trocas)).filter(e=>typeof e[1]==='string'));
@@ -36,9 +44,25 @@ function junta(d){
   o.atual=null;if(ehObj(d.atual)){const s=d.atual,ex=lista(s.ex,x=>{const e=tem(EXI,x.id)&&EXI[x.id],y=e&&exerc(x);return y?{...y,n:int(x.n,1,30,3),n0:nr(x.n0),lo:nr(x.lo,e.r[0]),hi:nr(x.hi,e.r[1]),rir:lim(x.rir,0,9,2),d:lim(x.d,1,3600,e.d),kg:nr(x.kg,null),r:nr(x.r,e.r[0]),rv:nr(x.rv,null),dica:String(x.dica||''),aj:String(x.aj||''),cr:null}:null});
     if(ex.length)o.atual={...s,ex,nome:String(s.nome||'Treino'),ini:nr(s.ini,Date.now()),i:int(s.i,0,ex.length-1,0),semana:nr(s.semana),ciclo:nr(s.ciclo),rest:ehObj(s.rest)&&['t0','d','ate'].every(k=>ehNum(s.rest[k]))?s.rest:null,fc:ehObj(s.fc)&&['s','n','max'].every(k=>ehNum(s.fc[k]))?s.fc:undefined};else perdeu++}else if(d.atual!=null)perdeu++;
   return o}
-const salva=()=>{try{localStorage.setItem(CH,JSON.stringify(S))}catch(e){if(podeSalvar){podeSalvar=false;toast('Este navegador não está guardando dados. Copie um backup antes de fechar.')}}};
+/* grava na hora: o iPhone pode fechar o app a qualquer momento */
+let podeSalvar=true;
+function salva(){try{if(semCopia!=null&&!guarda(semCopia))throw 0;localStorage.setItem(CH,JSON.stringify(S))}catch(e){if(podeSalvar){podeSalvar=false;toast('Este navegador não está guardando dados. Copie um backup antes de fechar.')}}}
 const hoje=()=>N.diaDe(S.perfil,Date.now()),dia=()=>S.diario[hoje()]||(S.diario[hoje()]={});
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:null};
+/* une */
+/* junta o que duas cópias dos dados mudaram a partir da mesma base: b = como estava, m = daqui, d = de lá. Mudança de um lado só vale;
+   nos dois, vale a daqui. Altera m no lugar, porque telas abertas guardam pedaços dele */
+const igual=(a,b)=>JSON.stringify(a)===JSON.stringify(b),marca=x=>ehObj(x)?x.ts??x.id??x.t:Array.isArray(x)?x[0]:x;
+function une(b,m,d){
+  if(!m||!d||typeof m!=='object'||typeof d!=='object'||Array.isArray(m)!==Array.isArray(d))return igual(m,b)?d:m;
+  if(!Array.isArray(m)){const B=ehObj(b)?b:{};for(const k of new Set([...Object.keys(m),...Object.keys(d)])){
+      if(tem(m,k)&&tem(d,k))m[k]=une(B[k],m[k],d[k]);else if(tem(d,k)){if(!tem(B,k)||!igual(B[k],d[k]))m[k]=d[k]}else if(tem(B,k)&&igual(B[k],m[k]))delete m[k]}return m}
+  if(igual(m,d))return m;const B=Array.isArray(b)?b:[],mapa=l=>new Map(l.map(x=>[marca(x),x])),mb=mapa(B),mm=mapa(m),md=mapa(d),soLa=igual(m,B);
+  if(mm.has(undefined)||md.has(undefined)||mm.size<m.length||md.size<d.length)return soLa?d:m;/* sem marca própria (séries de um exercício): vale a lista inteira */
+  const l=[];for(const k of new Set(soLa?[...md.keys()]:[...mm.keys(),...md.keys()])){const x=mm.get(k),y=md.get(k),z=mb.get(k);
+    if(mm.has(k)&&md.has(k))l.push(Array.isArray(x)?igual(x,z)?y:x:une(z,x,y));else if(!mb.has(k)||!igual(z,mm.has(k)?x:y))l.push(mm.has(k)?x:y)}
+  if(l.every(x=>ehObj(x)&&ehNum(marca(x))))l.sort((x,y)=>marca(x)-marca(y));m.length=0;for(const x of l)m.push(x);return m}
+/* fim une */
 /* ---------- ícones ---------- */
 const I=(p,f)=>`<svg viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="${f?'none':'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const IC={status:I('<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2.4"/><path d="M5.5 17c.6-2.4 2-3.6 3.5-3.6s2.9 1.2 3.5 3.6M15 8h3M15 12h3M15 16h3"/>'),treino:I('<path d="M2 12h2M20 12h2M7 12h10M4 8.5v7M7 6v12M17 6v12M20 8.5v7"/>'),livro:I('<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3M8 7h8M8 11h5"/>'),cardio:I('<path d="M3 12h4l2-5 4 11 2.5-6H21"/>'),graf:I('<path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/>'),
@@ -264,11 +288,17 @@ function ajustes(){const inst=navigator.standalone||matchMedia('(display-mode: s
    <label class="chk"><input type="checkbox" id="som" ${S.prefs.som?'checked':''}>Sons do app</label>${vozOk?`<label class="chk"><input type="checkbox" id="voz" ${S.prefs.voz?'checked':''}>V fala em voz alta</label>`:''}
    <details class="d"><summary>Instalar no iPhone e usar sem internet</summary>${inst?'<p>O app já está instalado e funciona sem internet.</p>':EMBUTIDO?'<p>Esta é a versão de teste dentro do Claude: precisa de internet para abrir. Para instalar, publique a pasta do app em um endereço seu (o arquivo LEIA-ME explica) e siga os passos por lá.</p>':`<ol class="steps"><li><span>Abra este endereço no Safari.</span></li><li><span>Toque em Compartilhar e em <b>Adicionar à Tela de Início</b>.</span></li><li><span>Abra o app pelo ícone uma vez com internet. Depois ele funciona no modo avião.</span></li></ol><p class="mut sm">${swOk?'O conteúdo já está guardado neste aparelho.':'O conteúdo ainda não foi guardado neste aparelho.'}</p>`}</details>
    <details class="d"><summary>Backup</summary><div class="col"><p>Seus dados ficam só neste aparelho. Copie um backup de vez em quando, e sempre antes de trocar de navegador.</p><button class="btn sec" data-a="copia">Copiar backup</button>${EMBUTIDO?'':'<button class="btn sec" data-a="baixa">Salvar arquivo de backup</button>'}<div class="f"><label for="rb_">Restaurar</label><textarea id="rb_" placeholder="Cole aqui o texto do backup"></textarea></div><button class="btn sec" data-a="restaura">Restaurar backup</button></div></details>
-   ${S.perfil.idade>=18?`<button class="btn sec" data-a="escala">${G.noturno(S.perfil)?'Minha escala':'Trabalho à noite'}</button>`:''}${EMBUTIDO?'':'<button class="btn sec" data-a="lembretes">Lembretes no Calendário</button>'}<button class="btn sec" data-a="ciencia">Base científica</button>
+   ${copias().length?'<button class="btn sec" data-a="copia-velha">Cópia dos dados com defeito</button>':''}${S.perfil.idade>=18?`<button class="btn sec" data-a="escala">${G.noturno(S.perfil)?'Minha escala':'Trabalho à noite'}</button>`:''}${EMBUTIDO?'':'<button class="btn sec" data-a="lembretes">Lembretes no Calendário</button>'}<button class="btn sec" data-a="ciencia">Base científica</button>
    <p class="mut sm">${AVISO} Pare e procure ajuda se sentir dor no peito, desmaio ou falta de ar fora do normal.</p>
    <button class="lk hotc" data-a="zera">Apagar todos os dados</button><button class="btn" data-fecha>Fechar</button>`);
   if($('#voz'))$('#voz').onchange=e=>{S.prefs.voz=e.target.checked;salva();falaAlto('Voz ligada.')};$('#som').onchange=e=>{S.prefs.som=e.target.checked;som();salva();bip([[880,.15]])}}
 const conf=(t,p,bt,f)=>{const w=abre(`<h2>${t}</h2><p>${p}</p><button class="btn hot" data-x>${bt}</button><button class="btn sec" data-fecha>Cancelar</button>`);$('[data-x]',w).onclick=()=>{fecha();f()}};
+/* põe um texto na área de transferência; se o navegador recusar, mostra selecionado para a pessoa copiar */
+async function leva(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){let r=$('#rb_');if(!r)r=$('textarea',abre('<h2>Copie o texto</h2><div class="f"><textarea readonly aria-label="Texto para copiar"></textarea></div><button class="btn" data-fecha>Fechar</button>'));r.value=t;r.select();toast('Copie o texto selecionado.')}}
+/* o texto original que não deu para ler inteiro: recuperar junta o que se salvou ao que já existe, sem apagar nada */
+function folhaCopia(){const k=copias().pop(),t=k?localStorage.getItem(k):semCopia;if(t==null)return;const d=conserta(t),r=ehObj(d)?junta(d):null,n=r?r.treinos.length:0,dd=r?Object.keys(r.diario).length:0,ficou=`${n} ${n===1?'treino':'treinos'} e ${dd} ${dd===1?'dia':'dias'} de registros`,falta=r&&(!S.perfil||n>S.treinos.length||dd>Object.keys(S.diario).length);
+  const w=abre(`<h2>Parte dos seus dados não abriu</h2><p>O que estava guardado neste aparelho tem um defeito. ${k?'Guardei uma cópia do texto original, sem mexer em nada.':'Não coube uma cópia, então não vou gravar nada por cima. Copie o texto original antes de continuar.'}</p>${r&&(r.perfil||n||dd)?`<p>Consegui ler: ${r.perfil?`perfil de <b>${esc(r.perfil.nome)}</b>, `:''}${ficou}.${falta?'':' Isso já está no app; o que falta só existe na cópia.'}</p>${falta?'<button class="btn" data-x="r">Recuperar o que deu para ler</button>':''}`:'<p>Não consegui ler nada dele. Se você tem um backup, restaure em Ajustes.</p>'}<button class="btn sec" data-x="c">Copiar o texto original</button><button class="btn sec" data-fecha>Agora não</button>${k?'<p class="mut sm">A cópia continua em Ajustes, até você apagar.</p><button class="lk hotc" data-x="a">Apagar esta cópia</button>':''}`);
+  w.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;if(x==='c')leva(t,'Texto original copiado.');else if(x==='a')conf('Apagar esta cópia?','O texto original com defeito sai deste aparelho. O que o app já mostra continua como está.','Apagar',()=>{localStorage.removeItem(k);toast('Cópia apagada.')});else{S=une(L.novo(),S,r);salva();fecha();sai();if(S.perfil){casca();vai('hoje')}else criar();toast(`Recuperado: ${ficou}.`)}})}
 /* ---------- ações ---------- */
 const A={
   pulseira,ajustes,volta(){sai();vai(aba,true)},ex:b=>{if(folha)return;ficha(b.dataset.id)},'ir-treino':()=>vai('treino'),'ir-cardio':()=>vai('cardio'),checkin:()=>checkin(),comeca,retoma:corre,
@@ -299,10 +329,10 @@ const A={
   ble:()=>ligaBLE(false),ble2:()=>ligaBLE(true),desliga(){HR.est='off';try{HR.dev.gatt.disconnect()}catch(e){}HR.bpm=null;HR.avisa();fecha()},'le-cola'(){importa($('#cola').value)},
   pulso(){const n=Date.now();if(tq.length&&n-tq[tq.length-1]>3000)tq=[];tq.push(n);if(tq.length>15)tq.shift();const k=tq.length;if(k>=5){const b=Math.round(6e4*(k-1)/(n-tq[0]));$('#pl').textContent=k<9?`${b} bpm até agora. Continue.`:`${b} bpm`;if(k>=9)HR.poe(b,'manual')}else $('#pl').textContent=`${k} de 9 batidas`},
   destroca(b){delete S.trocas[b.dataset.id];salva();ajustes();redesenha()},
-  async copia(){const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);toast('Backup copiado. Cole em Notas ou envie para você.')}catch(e){const r=$('#rb_');r.value=t;r.select();toast('Copie o texto selecionado.')}},
+  copia:()=>leva(JSON.stringify(S),'Backup copiado. Cole em Notas ou envie para você.'),'copia-velha':()=>folhaCopia(),
   baixa:()=>entrega(`projeto-v-${hoje()}.json`,JSON.stringify(S),'application/json'),
   restaura(){let d;try{d=JSON.parse($('#rb_').value)}catch(e){}if(!valida(d))return toast('Esse texto não é um backup do Projeto V.');conf('Restaurar este backup?','Ele substitui o que está neste aparelho.','Restaurar',()=>{perdeu=0;const n=limpa(junta(d));if(!n.perfil)return toast('Esse texto não é um backup do Projeto V.');S=n;salva();casca();vai('hoje');toast(perdeu?`Backup restaurado. ${perdeu===1?'Um registro com defeito ficou':perdeu+' registros com defeito ficaram'} de fora.`:'Backup restaurado.')})},
-  zera(){conf('Apagar todos os dados?','Treinos, cardio e perfil serão apagados deste aparelho. Não dá para desfazer.','Apagar tudo',()=>{S=L.novo();try{localStorage.removeItem(CH);localStorage.removeItem(CH0)}catch(e){}falou='';fecha();criar()})}
+  zera(){conf('Apagar todos os dados?','Treinos, cardio e perfil serão apagados deste aparelho. Não dá para desfazer.','Apagar tudo',()=>{S=L.novo();semCopia=null;try{[CH,CH0,...copias()].forEach(k=>localStorage.removeItem(k))}catch(e){}falou='';fecha();criar()})}
 };
 /* é um backup do Projeto V? Registro com defeito não recusa o resto: junta() tira só ele e a tela diz quantos saíram */
 const valida=d=>ehObj(d)&&d.v===1&&ehObj(d.perfil)&&ehNum(d.perfil.idade)&&ehNum(d.perfil.peso)&&tem(L.NIVEL,d.perfil.nivel)&&tem(ROTINAS,d.perfil.local)&&tem(ROTINAS[d.perfil.local],d.perfil.dias)&&['treinos','cardio','corpo','fcr'].every(k=>Array.isArray(d[k]));
