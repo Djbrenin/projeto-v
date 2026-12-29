@@ -14,5 +14,4 @@
 15 | B | Pulseira: cada conexão soma ouvintes e a leitura conta repetida
 16 | B | Plantão de 24 h com 90 min de trajeto: mais de 28 h acordado, sem aviso
 26 | B | Pulseira desligada durante a reconexão volta a ligar sozinha
-27 | B | Editar a idade para menos de 18 mantém o caminho da noite
 28 | B | "1,5" ou "1.500" na água registra 2 ml
