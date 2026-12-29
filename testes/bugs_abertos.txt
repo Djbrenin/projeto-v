@@ -11,5 +11,4 @@
 13 | B | Atualização troca os arquivos com o app aberto, sem perguntar
 14 | B | Sinal sonoro agendado com o áudio parado toca atrasado
 15 | B | Pulseira: cada conexão soma ouvintes e a leitura conta repetida
-16 | B | Plantão de 24 h com 90 min de trajeto: mais de 28 h acordado, sem aviso
 26 | B | Pulseira desligada durante a reconexão volta a ligar sozinha

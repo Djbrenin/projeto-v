@@ -142,7 +142,7 @@ const FOCO={treino:['Aparecer','Marque os treinos em horário fixo. Se faltar te
 const FOCON={sono:['Proteger o sono','Combine em casa um horário em que ninguém te chama, e deixe o quarto escuro. Some cochilos até chegar em 7 horas.'],treino:['Treinar ao acordar','Coloque o treino logo depois de acordar, antes do plantão. Se o tempo for curto, faça só os dois primeiros exercícios.'],agua:['Água no começo do plantão','Leve uma garrafa e beba mais na primeira metade da noite. Perto da cama, só goles.']};
 const foco=(k,p)=>noturno(p)&&FOCON[k]||FOCO[k];
 const passada=agora=>{const s=segunda(agora);return[segunda(s-3*DIA),s]};
-function revisaoPendente(S,agora){const[de,ate]=passada(agora);if((S.guia&&S.guia.rev)===dkey(ate))return false;const n=S.treinos.filter(t=>t.ts>=de&&t.ts<ate).length+Object.keys(S.diario).filter(k=>{const t=+new Date(k+'T12:00');return t>=de&&t<ate}).length;return n>=3}
+function revisaoPendente(S,agora){const[de,ate]=passada(agora);if((S.guia&&S.guia.rev)===dkey(ate))return false;const n=S.treinos.filter(t=>t.ts>=de&&t.ts<ate).length+Object.keys(S.diario).filter(k=>{const d=S.diario[k];if(!(d.check||d.descanso||(d.agua||[]).length||Object.keys(d.com||{}).length||Object.keys(d.nt||{}).length))return false;/* dia só aberto, sem registro, não conta */const t=+new Date(k+'T12:00');return t>=de&&t<ate}).length;return n>=3}
 
 /* ---- perguntas ---- */
 const sa=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
