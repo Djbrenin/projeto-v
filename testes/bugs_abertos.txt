@@ -12,3 +12,8 @@
 14 | B | Sinal sonoro agendado com o áudio parado toca atrasado
 15 | B | Pulseira: cada conexão soma ouvintes e a leitura conta repetida
 26 | B | Pulseira desligada durante a reconexão volta a ligar sozinha
+31 | C | Nome com sinais de HTML vira HTML no painel do V
+36 | C | Cardio pausado: botão "Continuar" com o tempo correndo
+37 | C | A qualidade do 3D cai e nunca volta
+39 | D | O arquivo de backup salvo fica na memória
+45 | C | Botões menores que 44 px

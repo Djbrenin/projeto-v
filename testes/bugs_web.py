@@ -198,6 +198,99 @@ def _(b,sv):
             p.evaluate("PV.S.diario['2026-12-29'].agua=[]"); p.click('[data-a=agua-outro]'); p.fill('#mlx',v); p.click('#fag button'); g=p.evaluate("PV.S.diario['2026-12-29'].agua.map(x=>x.ml)"); p.keyboard.press('Escape'); p.clock.run_for(300)
             if g and g[0]<50: e.append(f'"{v}" registra {g[0]} ml sem estranhar')
     return e
+def restaura(p,tx):
+    """Cola um backup e confirma. Devolve True se o app aceitou."""
+    p.click('[data-a=ajustes]'); p.evaluate(abre_tudo); p.fill('#rb_',tx); p.click('[data-a=restaura]'); p.clock.run_for(100); q=p.query_selector('.sheet .btn:has-text("Restaurar"):not([data-a])')
+    if q: q.click(); p.clock.run_for(300)
+    return bool(q)
+@bugs(29)
+def _(b,sv):
+    e=[]
+    for n,t in(('um treino nulo',[None]),('um exercício sem séries',[dict(ts=1,xp=1,ex=[dict(id='supino')])])):
+        with app(b,sv,st(diario=CK)) as p:
+            if not restaura(p,json.dumps(st(treinos=t))) and not p.evaluate(AVISOS): e.append(f'backup com {n}: o botão não faz nada e não diz nada ({(p.er or ["sem erro"])[0]})')
+    return e
+@bugs(30)
+def _(b,sv):
+    e=[]
+    for n,x in(('idade 5',dict(px=dict(idade=5))),('peso 0',dict(px=dict(peso=0))),('peso -70',dict(px=dict(peso=-70)))):
+        with app(b,sv,st(diario=CK)) as p:
+            if restaura(p,json.dumps(st(**x))) and not(p.evaluate('PV.S.perfil.idade>=13&&PV.S.perfil.peso>=30')): e.append(f'aceita {n}')
+    with app(b,sv,st(diario=CK)) as p:
+        if restaura(p,json.dumps(st(plano=dict(ciclo=1,semana=9,idx=0)))):
+            p.evaluate("PV.vai('treino')"); m=re.search(r'.{0,25}undefined.{0,20}',p.inner_text('main'))
+            if m: e.append(f'aceita semana 9 e a tela Treino diz "{m[0]}"')
+    return e
+@bugs(31)
+def _(b,sv):
+    with app(b,sv,st(dict(nome='<i>Zé</i>')),quando=em(29,7,30)) as p:
+        p.click('nav .bv')
+        if p.evaluate("[...document.querySelectorAll('.sheet i')].some(x=>x.textContent.includes('Zé'))"): return 'nome "<i>Zé</i>" vira HTML no painel do V (limite de 18 letras impede código, mas o nome aparece errado)'
+@bugs(32)
+def _(b,sv):
+    with app(b,sv,st(diario=CK)) as p:
+        treino(p); serie(p,50,'')
+        if p.evaluate('PV.S.atual.ex[0].sets.length'): return f'campo de repetições vazio: grava {p.evaluate("PV.S.atual.ex[0].sets[0].r")}, que era a sugestão'
+@bugs(33)
+def _(b,sv):
+    with app(b,sv,st()) as p:
+        p.click('.slot.v'); p.fill('#fcrep','150'); p.click('.sheet form .btn'); p.clock.run_for(100)
+        if not p.evaluate('PV.S.fcr.length') and not p.evaluate(AVISOS): return 'FC de repouso 150: o check-in é salvo e o número some sem aviso'
+@bugs(34)
+def _(b,sv):
+    e=[]
+    with app(b,sv,st()) as p:
+        p.click('.slot.v'); p.keyboard.press('Escape'); p.evaluate('PV.S=PV.S')
+        if '2026-12-29' in p.evaluate('PV.S.diario'): e.append('abrir e fechar o check-in cria um dia vazio no diário')
+    with app(b,sv,st(diario={f'2026-12-{k}':{} for k in(21,22,23)})) as p:
+        if 'Revisão' in p.inner_text('#fala h2'): e.append('3 dias vazios na semana passada e o V anuncia: "Fechei a conta da sua semana"')
+    return e
+@bugs(35)
+def _(b,sv):
+    with app(b,sv,st(diario=CK)) as p:
+        p.evaluate("PV.vai('alongar')"); p.click('[data-a=along-flex]')
+        for _ in range(4): p.click('[data-a=al-prox]')
+        n=p.evaluate("document.querySelectorAll('.av.al > p').length")
+        if n>1: return f'aparelho sem 3D, no 5º alongamento: o aviso "não conseguiu abrir o avatar" aparece {n} vezes, por cima do cronômetro'
+@bugs(36)
+def _(b,sv):
+    with app(b,sv,st(diario=CK)) as p:
+        p.evaluate("PV.vai('cardio')"); p.click('[data-a=cardio][data-v=livre]'); p.clock.run_for(20000); p.click('[data-a=pausa-cardio]'); p.click('.full .duo [data-a=para-cardio]'); p.click('.sheet .btn[data-fecha]'); p.clock.run_for(1000); a=p.inner_text('#ct'); p.clock.run_for(5000)
+        if p.inner_text('[data-a=pausa-cardio]')=='Continuar' and p.inner_text('#ct')!=a: return 'pausa, Terminar, Continuar: o tempo volta a correr e o botão segue dizendo "Continuar"; tocar nele pausa'
+@bugs(37)
+def _(b,sv):
+    with app(b,sv,st(),tresd=True,relogio=False,W=390,H=300) as p:
+        q=p.evaluate("(()=>{const a=PV.av;if(!a)return null;cancelAnimationFrame(a.raf);a.draw=()=>{};window.requestAnimationFrame=()=>0;const q0=a.q;let t=a.last=1e3;for(let i=0;i<400;i++)a.loop(t+=60);const q1=a.q;for(let i=0;i<20000;i++)a.loop(t+=16);return[q0,q1,a.q]})()")
+        if q and q[1]<q[0] and q[2]<=q[1]: return f'24 s lentos baixam a qualidade de {q[0]} para {q[1]}; 5 min a 60 quadros por segundo depois, continua em {q[2]}'
+@bugs(38)
+def _(b,sv):
+    with app(b,sv,st(diario=CK)) as p:
+        ex=lambda i:dict(id=i,n=1,rir=2,sets=[dict(kg=40,r=8,rir=2)]); t=lambda i:dict(ts=ms(28),ini=ms(28)-36e5,xp=1,nome='a',semana=1,ciclo=1,ex=[ex('supino'),ex(i)])
+        if not restaura(p,json.dumps(st(treinos=[t('exercicio_que_mudou_de_nome')]))): return 'um exercício desconhecido em um treino e o backup inteiro é recusado: "Esse texto não é um backup do Projeto V."'
+@bugs(39)
+def _(b,sv):
+    with app(b,sv,st(diario=CK),js=["window.__c=0;const r=URL.revokeObjectURL,c=URL.createObjectURL;URL.createObjectURL=function(x){__c++;return c.call(URL,x)};URL.revokeObjectURL=function(x){__c--;return r.call(URL,x)}"]) as p:
+        p.click('[data-a=ajustes]'); p.evaluate(abre_tudo); p.click('[data-a=baixa]'); p.clock.run_for(120000); p.wait_for_timeout(100)
+        if p.evaluate('__c')>0: return 'dois minutos depois de salvar o arquivo de backup, a cópia dele segue na memória'
+@bugs(41)
+def _(b,sv):
+    with app(b,sv,st(diario=CK)) as p:
+        treino(p); serie(p,40); p.clock.fast_forward(24*36*10**5); p.reload(); p.wait_for_function('window.PV'); p.evaluate("PV.vai('treino')"); treino(p); p.click('.full [data-a=pausa-treino]'); p.click('.sheet [data-x=t]'); m=re.search(r'(\d+) min,',p.inner_text('.full'))
+        if m and int(m[1])>300: return f'treino pausado e terminado no dia seguinte: a tela final diz "{m[0]}"'
+@bugs(42)
+def _(b,sv):
+    with app(b,sv,st(dict(evita=['ovo']),diario=CK)) as p:
+        p.evaluate("PV.vai('nutri')"); p.click('[data-a=refeicao][data-v=cafe]'); p.fill('#aq','pão de queijo'); t=p.inner_text('#al')
+        if 'Pão de queijo' in t and 'Fora das suas escolhas' not in t: return 'quem marcou alergia a ovo vê Pão de queijo na lista sem "Fora das suas escolhas" (a receita comum leva ovo)'
+@bugs(45)
+def _(b,sv):
+    from telas import AUDITA
+    v={}
+    with app(b,sv,st(diario=CK)) as p:
+        for f in(lambda:p.evaluate("PV.vai('hoje')"),lambda:p.evaluate("PV.vai('treino')"),lambda:p.click('[data-a=ex] >> nth=0'),lambda:p.click('.full [data-a=volta]'),lambda:(p.evaluate("PV.vai('nutri')"),p.click('[data-a=bebi] >> nth=0')),lambda:p.click('header [data-a=ajustes]'),lambda:(p.keyboard.press('Escape'),p.clock.run_for(300),p.evaluate("PV.vai('treino')"),treino(p))):
+            f(); p.clock.run_for(300)
+            for x in p.evaluate(AUDITA)['toque']: n,t=x.rsplit(' ',1); v[n]=t
+    return ['menores que 44 px: '+'; '.join(f'{n} {t}' for n,t in v.items())] if v else []
 if __name__=='__main__':
     with servidor() as sv,sync_playwright() as pw:
         b=pw.chromium.launch(args=GL); bugs.roda(b,sv); b.close()
