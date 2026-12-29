@@ -28,10 +28,11 @@ async function inteira(){if(!await caches.has(V))return false;const t=new Set((a
 async function assume(){await marca();quem=V;for(const k of await caches.keys())if(nosso(k)&&k!==V)await caches.delete(k)}
 const avisa=async t=>{for(const c of await self.clients.matchAll({includeUncontrolled:true}))c.postMessage({t})};
 
-self.addEventListener('install',e=>e.waitUntil((async()=>{const u=await emUso();
+self.addEventListener('install',e=>e.waitUntil((async()=>{const u=await emUso(),solto=(await caches.keys()).some(nosso);
   try{await guarda()}catch(x){if(!u||u.k!==V)await caches.delete(V);throw x}
-  /* com uma versão já marcada em uso, assumir o posto é seguro: ela continua sendo servida até a pessoa trocar */
-  if(u)await self.skipWaiting()})()));
+  /* com uma versão marcada em uso, assumir o posto é seguro: ela continua sendo servida até a pessoa trocar.
+     Sem marca e com cache antigo, é o app de antes desta regra: espera fechar */
+  if(u||(self.registration.active&&!solto))await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const u=await emUso();
   if(!u||u.k===V)await assume();
   else for(const k of await caches.keys())if(nosso(k)&&k!==V&&k!==u.k)await caches.delete(k);
@@ -45,12 +46,12 @@ self.addEventListener('message',e=>{const p=e.ports&&e.ports[0],t=e.data&&e.data
 const direto=new Set();/* janelas que estão abrindo tudo pela internet, para não misturar versões */
 const SEM=`<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Projeto V</title><body style="margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;padding:28px;background:#04090b;color:#dff6fb;font:500 18px/1.45 system-ui,sans-serif"><h1 style="font-size:24px;margin:0">O app precisa baixar de novo</h1><p style="margin:0">O aparelho apagou os arquivos do app para liberar espaço. Conecte à internet uma vez e abra de novo. Isso não apaga os seus registros.</p><button onclick="location.reload()" style="font:600 18px system-ui;padding:14px;border:0;border-radius:14px;background:#45dcf2;color:#021318">Tentar de novo</button>`;
 async function pagina(e){const id=e.resultingClientId;let u=await emUso();
-  if(!u||u.falta.length){/* sumiu algo: a versão nova já guardada serve; senão, baixa tudo */
-    try{if(!await inteira())await guarda();await assume();u=await emUso()}
-    catch(x){/* o endereço já tem outra versão, ou não há internet */
-      const r=await fetch(e.request).catch(()=>null);if(r&&r.ok){if(id)direto.add(id);self.registration.update().catch(()=>{});return r}}}
-  const h=u&&!u.falta.length&&await u.c.match(url('index.html'));
-  return h||new Response(SEM,{status:503,headers:{'Content-Type':'text/html; charset=utf-8'}})}
+  if((!u||u.falta.length)&&await inteira()){await assume();u=await emUso()}
+  if(u&&!u.falta.length){const h=await u.c.match(url('index.html'));if(h)return h}
+  /* sumiu algum arquivo: abre tudo pela internet, sem esperar baixar de novo, e a página pede o conserto depois.
+     A sobra sai do caminho para nenhum arquivo velho entrar no meio */
+  const r=await fetch(e.request).catch(()=>null);if(!r||!r.ok)return new Response(SEM,{status:503,headers:{'Content-Type':'text/html; charset=utf-8'}});
+  if(id)direto.add(id);if(u){quem='';await caches.delete(u.k)}return r}
 async function arquivo(e){if(direto.has(e.clientId))return fetch(e.request);if(!quem)await emUso();const h=quem&&await(await caches.open(quem)).match(e.request,{ignoreSearch:true});return h||fetch(e.request).catch(()=>Response.error())}
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||!r.url.startsWith(self.registration.scope))return;
   const c=url(new URL(r.url).pathname).slice(url('./').length);
