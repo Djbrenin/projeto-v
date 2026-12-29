@@ -189,7 +189,7 @@ let rT=null;
    Com dor no peito, tontura ou falta de ar com esforço, nem o cardio leve começa. */
 const SINAL={s1:'dor no peito, tontura ou falta de ar com esforço',clin:'doença do coração, dos rins, pressão alta ou diabetes',s3:'lesão ou dor que piora com exercício'};
 const pendentes=()=>SINAIS.filter(k=>S.perfil[k]&&!(S.perfil.liberado||[]).includes(k));
-function podeEsforco(tipo,segue){const p=S.perfil;if(!p||!p.alerta)return true;const l=pendentes(),s1=l.includes('s1');if(tipo==='base'&&!s1)return true;
+function podeEsforco(tipo,segue){if(typeof tipo==='function'){segue=tipo;tipo=''}/* só com segue: trata como esforço forte */const p=S.perfil;if(!p||!p.alerta)return true;const l=pendentes(),s1=l.includes('s1');if(tipo==='base'&&!s1)return true;
   const w=abre(`<h2>${s1?'Procure um médico antes de treinar':'Fale com um médico antes'}</h2><p>Você marcou no perfil: <b>${l.map(k=>SINAL[k]).join('; ')||'um sinal de alerta'}</b>.</p>${s1?'<p>Esses sinais podem vir do coração. Não treine nem faça cardio até um médico avaliar você.</p><div class="tip w">Está sentindo isso agora? Pare o que está fazendo e ligue 192.</div>':'<p>Antes de musculação ou cardio forte, peça a liberação de quem acompanha você.</p>'}<button class="btn" data-fecha>Entendi, vou esperar</button><button class="btn sec" data-lib>Já fui liberado por um médico</button><button class="lk" data-a="perfil">Marquei errado: rever o perfil</button><p class="mut sm">Enquanto isso, eu te ajudo com água, comida e sono.</p>`);
   $('[data-lib]',w).onclick=()=>libera(segue);return false}
 /* a liberação vale só para os sinais marcados agora: sinal novo pede liberação nova */
