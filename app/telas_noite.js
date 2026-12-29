@@ -1,7 +1,7 @@
 /* ---------- CAMINHO DA NOITE ---------- */
 IC.lua=I('<path d="M20 14.300A8.200 8.200 0 0 1 9.700 4a8.200 8.200 0 1 0 10.300 10.300z"/>');IC.sol=I('<circle cx="12" cy="12" r="3.800"/><path d="M12 3v2.200M12 18.800V21M3 12h2.200M18.800 12H21M5.600 5.600l1.600 1.600M16.800 16.800l1.600 1.600M5.600 18.400l1.600-1.600M16.800 7.200l1.600-1.600"/>');IC.meia=I('<path d="M4 17h16M7 20.500h10M7.500 17a4.500 4.500 0 0 1 9 0M12 6v3M5.500 9.500l1.500 1.500M18.500 9.500L17 11"/>');IC.cafe=I('<path d="M5 9h11v5.500a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10.500h1.500a2.200 2.200 0 0 1 0 4.400H16M8.500 3.500c-.8 1 .8 1.800 0 3M12 3.500c-.8 1 .8 1.800 0 3"/>');
 /* o avatar reage ao que a pessoa registra */
-const reage=(id,ms)=>{if(av&&!parado)setTimeout(()=>{if(av.ex===POSES.idle||av.ex===POSES.cansado||av.volta)av.reage(POSES[id])},ms||420)};
+const reage=(id,ms)=>{if(av&&!parado)setTimeout(()=>{if(!av)return;/* sem 3D: descobre só depois */if(av.ex===POSES.idle||av.ex===POSES.cansado||av.volta)av.reage(POSES[id])},ms||420)};
 const noturno=()=>G.noturno(S.perfil),diaSem=(k,t)=>new Date(k+'T12:00').toLocaleDateString('pt-BR',{weekday:t||'short'}).replace('.',''),dataBr=k=>{const h=hoje();return k===h?'hoje':k===TN.mais(h,1)?'amanhã':diaSem(k,'long')+', '+(+k.slice(8))};
 const icDia=(p,k)=>{const t=TN.plano(p,k).tipo;return t==='S'?IC.meia:t==='F'?IC.sol:IC.lua};
 const durT=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60);return h?`${h} h${m%60?' '+String(m%60).padStart(2,'0'):''}`:m+' min'};
