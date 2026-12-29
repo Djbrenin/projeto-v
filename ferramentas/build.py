@@ -8,7 +8,7 @@
 """
 import base64,shutil,os,re,hashlib,zipfile
 from caminhos import APP,FONTES,ICONES,ENTREGA,le,grava
-import arte
+import arte,abertura
 b=lambda p:base64.b64encode(p.read_bytes()).decode()
 ff=''.join(f"@font-face{{font-family:'{n}';font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{b(FONTES/(f+'.woff2'))}) format('woff2')}}\n" for n,w,f in(('Barlow',500,'b500'),('Barlow',600,'b600'),('Saira Condensed',500,'s500'),('Saira Condensed',600,'s600')))
 css=le(APP/'style.css').replace('/*FONTES*/',ff).replace('/*ARTE*/',arte.css)
@@ -20,7 +20,7 @@ html=le(APP/'index.html')
 assert re.findall(r'<script src="([^"]+)"',html)==JS,'a lista de scripts de app/index.html não bate com JS'
 _arq=set(re.findall(r"'([^']+)'",re.search(r'const ARQ=\[(.*?)\]',le(APP/'sw.js'),re.S)[1]))
 assert not (f:=set(JS)-_arq),f'faltam no ARQ de app/sw.js (o app abriria sem eles no modo avião): {f}'
-pwa='<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="icon" href="icon-192.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="Projeto V">'
+pwa='<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="icon" href="icon-192.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="Projeto V">\n<meta name="versao" content="VERSAO">\n'+abertura.links()
 for d,is_pwa in(('artifact',0),('projeto-v',1)):
     o=ENTREGA/d; shutil.rmtree(o,ignore_errors=True); os.makedirs(o,exist_ok=True)
     for j in JS: shutil.copyfile(APP/j,o/j)
@@ -32,10 +32,16 @@ for d,is_pwa in(('artifact',0),('projeto-v',1)):
     if is_pwa:
         shutil.copyfile(APP/'manifest.webmanifest',o/'manifest.webmanifest')
         for s in(180,192,512): shutil.copyfile(ICONES/f'icon-{s}.png',o/f'icon-{s}.png')
-        # a versão do cache muda sozinha quando qualquer arquivo muda
-        v=hashlib.sha1(b''.join((o/f).read_bytes() for f in sorted(os.listdir(o)))).hexdigest()[:8]
-        grava(o/'sw.js',le(APP/'sw.js').replace('VERSAO',v))
+        # a versão muda sozinha quando qualquer arquivo muda, inclusive o próprio sw.js
+        sw=le(APP/'sw.js'); nomes=sorted(os.listdir(o)); v=hashlib.sha1(b''.join((o/f).read_bytes() for f in nomes)+sw.encode()).hexdigest()[:8]
+        grava(o/'index.html',h.replace('content="VERSAO"',f'content="{v}"'))
+        # soma de cada arquivo: o sw.js só aceita uma versão nova se todos chegarem certos
+        somas=','.join(f"'{f}':'{hashlib.sha256((o/f).read_bytes()).hexdigest()[:16]}'" for f in nomes)
+        assert sw.count("'projetov-VERSAO'")==1 and sw.count('/*SOMAS*/')==1,'app/sw.js perdeu as marcas que a construção preenche'
+        grava(o/'sw.js',sw.replace("'projetov-VERSAO'",f"'projetov-{v}'").replace('/*SOMAS*/',somas))
+        # telas de abertura: o iPhone baixa só a do tamanho dele, ao instalar. Ficam fora do modo avião
+        for f in abertura.arquivos(): os.makedirs(o/'abertura',exist_ok=True); shutil.copyfile(f,o/'abertura'/f.name)
 P=ENTREGA/'projeto-v'; shutil.copyfile(APP/'LEIA-ME.txt',P/'LEIA-ME.txt')
 with zipfile.ZipFile(ENTREGA/'projeto-v-app.zip','w',zipfile.ZIP_DEFLATED) as z:
-    for f in sorted(os.listdir(P)): z.write(P/f,'projeto-v/'+f)
-print({d:sum(f.stat().st_size for f in (ENTREGA/d).iterdir())//1024 for d in('artifact','projeto-v')},'KB em',ENTREGA)
+    for f in sorted(x for x in P.rglob('*') if x.is_file()): z.write(f,'projeto-v/'+f.relative_to(P).as_posix())
+print({d:sum(f.stat().st_size for f in (ENTREGA/d).rglob('*') if f.is_file())//1024 for d in('artifact','projeto-v')},'KB em',ENTREGA)
