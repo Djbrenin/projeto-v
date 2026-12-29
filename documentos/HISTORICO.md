@@ -1,0 +1,50 @@
+# Histórico
+
+## 29/12/2026, organização
+
+Raiz nova criada a partir de `/projeto/app`, que ficou intacta.
+
+**Para onde foi**
+
+| Antes | Agora |
+|---|---|
+| `src/` | `app/` |
+| `build/build.py`, `icon.py`, `thumbs.py`, `alim.py`, `arte.py`, `sheet.html` | `ferramentas/` |
+| `build/f/` | `ferramentas/fontes/` |
+| `build/icon-*.png`; `icon.html` e `cena.svg` (desenhos antigos, sem uso) | `ferramentas/icones/`; `ferramentas/icones/antigos/` |
+| `build/shot.py`, `/tmp/big.py`, `/tmp/seq.py`, `/tmp/filme.py` | `ferramentas/conferencia/` |
+| `build/mh_*.py`, `gen_body.py` | `ferramentas/avatar/` |
+| `build/test_*.js`, `movimento.js`, `mov_ex.js` e os testes `.py` | `testes/` |
+| `build/vol.js` | `testes/test_volume.js` |
+| `build/mh/` | `dados/avatar/` |
+| arquivos usados de `/projeto/mh/repo` | `dados/avatar/makehuman/` |
+| `/tmp/taco/references/csv` e a planilha original | `dados/taco/` |
+| `dist/` | `entrega/` |
+
+**Ficou de fora** (continua na pasta antiga)
+
+- `build/src_v1/`: a Forja, primeira versão do app; `dist/forja/` e `dist/forja-app.zip`, a construção dela.
+- `build/build/`: 13 imagens de teste repetidas.
+- 94 imagens de teste e ícones em `build/*.png` e os registros `build/*.log`.
+- `build/body.npz`: malha da Forja; `gen_body.py` gera de novo (não rodei).
+- `node_modules/`, `package.json` e `package-lock.json`: só serviram para baixar as fontes. `three` e `esbuild` não são usados.
+- Fontes sem uso: `a500`, `a700`, `b700`, `j` e `m`.
+- De `/tmp`: `ab.py`, `ov.py`, `blend.py`, `tune.py`, `tune2.py`, `build_engine_NAO_RODAR.py`, `ed_guia.py`, `ed_telas.py`, `gl.js`, `*_v2.js`, `nutri_x.js`, `pv_base.js` e `src_antes/`: rascunhos e versões intermediárias, anteriores ao código atual. `ta.js`, `tg.js`, `tn.js` e `nt.js`: consultas soltas; o que `nt.js` conferia está em `test_guia.js`.
+- `bpy-5.3.1` (428 MB): vem de `pip install bpy`.
+- Resto do MakeHuman (106 MB de alvos sem uso) e do projeto taco-api, inclusive o PDF da TACO.
+
+**Conferido**
+
+- A construção nova saiu igual byte a byte a `dist/artifact` e `dist/projeto-v` (commit `a6e5cf0`). O zip tem os mesmos arquivos; só as datas internas mudam.
+- `alim.js`, `body.js`, os três ícones e todos os dados do avatar foram refeitos dos originais e saíram iguais.
+
+**Achados que ficaram para os donos**
+
+- 17 das 49 miniaturas de `thumbs.js` estão velhas: foram feitas antes da última mudança de poses e do motor. `python3 ferramentas/thumbs.py` refaz (dono: desempenho). As outras 32 saem iguais.
+- `test_escala.js`: 83 casos raros conhecidos, em três tipos (dono: bugs).
+- Yamada 2022: o app diz 26 países, como o texto completo; o resumo no PubMed diz 23. A equação do código bate com a do artigo.
+- Quatro artigos têm correção publicada que ninguém leu: Morton 2018, Thomas 2016, Reynolds 2019 e Hall 2019 (duas).
+
+## Antes
+
+O app nasceu como Forja, só treino. Virou Projeto V com o guia, água, comida, alongamento e, depois, o caminho de quem trabalha à noite. Os dados da Forja ainda são lidos.
