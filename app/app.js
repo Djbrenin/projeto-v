@@ -223,6 +223,10 @@ function conclui(){const s=S.atual,x=leCampos(),e=EXI[x.id];if(x.kg==null&&e.inc
   if(x.cr){x.cr=null;clearInterval(cT)}const q={kg:x.kg||0,r:x.r,rir:e.tipo==='tempo'?x.rir:x.rv==null?x.rir:x.rv};x.sets.push(q);x.rv=null;x.aj='';const a=x.sets.length<x.n&&L.ajuste(x,q);x.r=Math.max(x.lo,Math.min(x.hi,x.r));if(a){x.kg=a.kg;x.aj=a.txt+' Sugestão: '+fmt(a.kg)+' kg.'}
   const ult=s.ex.every(y=>y.sets.length>=y.n);s.rest=ult?null:{t0:Date.now(),d:x.d,ate:Date.now()+x.d*1000};salva();
   if(x.sets.length>=x.n)$$('.pips button')[s.i].className='a f';painel();const pn=$('#pn');if(pn&&innerWidth<820)pn.scrollIntoView({block:'nearest',behavior:parado?'auto':'smooth'})}
+/* toque duplo no treino: o painel muda entre os dois toques, e o segundo cairia no botão que ocupou o mesmo lugar (pular o descanso, apagar série) */
+{let u=null;addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a]'),a=b&&b.dataset.a;if(!a||!e.detail)return;
+  if(u&&e.timeStamp-u.t<500&&Math.abs(e.clientX-u.x)<24&&Math.abs(e.clientY-u.y)<24&&(a!==u.a||a==='refaz'||a==='conclui')){e.preventDefault();e.stopPropagation();return}
+  u=b.closest('#pn')?{t:e.timeStamp,x:e.clientX,y:e.clientY,a}:null},true)}
 /* o cronômetro é do exercício que o ligou: sair dele, pausar ou trocar para a contagem e guarda os segundos */
 function paraCrono(){clearInterval(cT);cT=null;if(S.atual)for(const y of S.atual.ex)if(y.cr){y.r=Math.max(1,Math.round((Date.now()-y.cr)/1000));y.cr=null}}
 let cT=null;function crono(){const x=S.atual.ex[S.atual.i];som();if(x.cr){clearInterval(cT);x.r=Math.max(1,Math.round((Date.now()-x.cr)/1000));x.cr=null;painel()}else{x.cr=Date.now();painel();cT=setInterval(()=>{const i=$('#rp');if(!i){clearInterval(cT);return}const v=Math.floor((Date.now()-x.cr)/1000);i.value=v;if(v===x.hi)bip([[880,.15],[1180,.25]])},200)}}
