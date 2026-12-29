@@ -297,7 +297,7 @@ button,summary,nav,header,.chip,.seg,.cart,.pega,canvas,img,.chk{-webkit-touch-c
 .sheet{touch-action:none}.sheet .dentro{touch-action:pan-y pinch-zoom}.sheet .tags,.sheet .vq{touch-action:pan-x pan-y}
 @media(hover:none){html:not(.tecla) :focus-visible:not(input,select,textarea){outline:0}}
 [tabindex="-1"]:focus{outline:0}
-.so{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sovoz{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .f input,.f select,.f textarea,.step input{font-size:max(16px,1em)}.f input,.f select{font-size:17px}.step input{font-size:38px}
 .btn.arq{cursor:pointer}.arq:focus-within{outline:2px solid #fff;outline-offset:2px}
 .cria-ios{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center;margin-top:18px}

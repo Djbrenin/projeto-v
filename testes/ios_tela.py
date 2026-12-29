@@ -10,7 +10,7 @@ quais=[x for x in sys.argv[1:] if x in AP] or list(AP)
 FORA='''([c,d,b,e])=>{const W=innerWidth,H=innerHeight,r=[],v=x=>{const q=x.getBoundingClientRect();return q.width&&q.height&&getComputedStyle(x).visibility!=='hidden'?q:null};
  const camada=document.querySelector('body>.sheet:not(.vai)')||document.querySelector('body>.full')||document.body;
  for(const s of['header>*','nav button','.top>*','.pe>*','.avi','.sheet>.win'])for(const x of camada.querySelectorAll(s)){const q=v(x);if(!q)continue;const l=x.matches('.win')?0:1;if(q.left<e-1||q.right>W-d+1||q.top<c-1||(x.closest('nav,.pe,.avi')&&q.bottom>H-b+1)||(!l&&q.bottom>H+1))r.push(s+' '+[q.left,q.top,q.right,q.bottom].map(Math.round))}
- for(const x of camada.querySelectorAll('button,input,select,textarea,h2,p,b,small,label,span')){const q=v(x);if(!q||x.closest('.tags,.fita,.vq,.so,.arq,nav')||x.closest('[aria-hidden=true]'))continue;if(q.left<e-1.5||q.right>W-d+1.5)r.push('lado: '+x.tagName+'.'+x.className+' "'+x.textContent.trim().slice(0,24)+'" '+[q.left,q.right].map(Math.round))}
+ for(const x of camada.querySelectorAll('button,input,select,textarea,h2,p,b,small,label,span')){const q=v(x);if(!q||x.closest('.tags,.fita,.vq,.sovoz,.arq,nav')||x.closest('[aria-hidden=true]'))continue;if(q.left<e-1.5||q.right>W-d+1.5)r.push('lado: '+x.tagName+'.'+x.className+' "'+x.textContent.trim().slice(0,24)+'" '+[q.left,q.right].map(Math.round))}
  /* texto cortado: caixa que esconde o que passa */
  for(const x of camada.querySelectorAll('.btn,.chip,.seg button,nav button,.sub button,.cart button,h2'))if(v(x)&&(x.scrollWidth>x.clientWidth+2&&x.clientWidth))r.push('cortado: '+x.tagName+'.'+x.className+' "'+x.textContent.trim().slice(0,24)+'" '+x.scrollWidth+'>'+x.clientWidth);
  if(document.documentElement.scrollWidth>W)r.push('sobra '+(document.documentElement.scrollWidth-W));return[...new Set(r)].slice(0,9)}'''
@@ -32,6 +32,7 @@ with segura(errs),servidor() as sv,sync_playwright() as p:
         def poe(x): pg.evaluate("a=>{const b=document.createElement('button');Object.assign(b.dataset,a);document.body.append(b);b.click();b.remove()}",x)
         ve('hoje'); poe(dict(a='v')); ve('v'); pg.click('.pega'); pg.wait_for_timeout(300)
         pg.evaluate("PV.vai('nutri')"); ve('nutri'); pg.click('[data-a=refeicao] >> nth=0'); ve('refeicao'); pg.click('.full .top .ico >> nth=0')
+        pg.evaluate("PV.vai('evolucao')"); ve('evolucao'); m=pg.evaluate("Math.min(...[...document.querySelectorAll('.fala')].map(x=>x.offsetWidth))"); confere(m>200,f'{n}: a fala do V encolheu para {m}px')
         pg.evaluate("PV.vai('treino')"); ve('treino'); poe(dict(a='comeca')); ve('em treino'); pg.click('.full .top .ico >> nth=0'); ve('sair'); pg.click('.sheet [data-x=p]'); pg.wait_for_timeout(300)
         pg.evaluate("PV.vai('cardio')"); poe(dict(a='cardio',v='tiro')); ve('em cardio'); pg.click('.full .top .ico >> nth=0'); pg.click('.sheet [data-x]'); pg.wait_for_timeout(300); pg.click('header [data-a=ajustes]'); pg.evaluate("document.querySelectorAll('.sheet details').forEach(x=>x.open=true)"); ve('ajustes')
         F.sheet([x for x,_ in F.l],f'ios_t_{n}.png',3 if W>500 else 9); cx.close()

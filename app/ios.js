@@ -24,7 +24,7 @@ const poe=x=>{try{const o=Object.assign(le(),x);if(localStorage.getItem('projeto
 
 /* ---------- leitor de tela ---------- */
 let voz_=null;
-function anuncia(t){if(!t)return;if(!voz_||!voz_.isConnected){voz_=doc.createElement('div');voz_.className='so';voz_.setAttribute('role','status');voz_.setAttribute('aria-live','polite');R.append(voz_)}voz_.textContent='';setTimeout(()=>{voz_.textContent=t},60)}
+function anuncia(t){if(!t)return;if(!voz_||!voz_.isConnected){voz_=doc.createElement('div');voz_.className='sovoz';voz_.setAttribute('role','status');voz_.setAttribute('aria-live','polite');R.append(voz_)}voz_.textContent='';setTimeout(()=>{voz_.textContent=t},60)}
 
 /* ---------- letra do sistema (Ajustes > Tela e Brilho > Tamanho do Texto) ---------- */
 function letra(){if(!maca()||!window.CSS||!CSS.supports('font','-apple-system-body'))return 1;const x=doc.createElement('i');x.style.cssText='position:absolute;visibility:hidden;font:-apple-system-body';R.append(x);const px=parseFloat(getComputedStyle(x).fontSize);x.remove();const k=px>0?Math.max(1,Math.min(2,px/17)):1;aplicaLetra(k);return k}
@@ -58,7 +58,7 @@ function camadas(){const n=abertas(),raiz=$('#raiz');
   ant=n;sinc();setTimeout(arruma,n.f||n.s?0:400)}
 /* extras em folhas de outras telas, sem mexer nelas */
 function enfeita(s){const a=$('#iosb',s);if(a)pintaAjuda(a);const r=$('#rb_',s);if(r&&!$('.arq',s))r.insertAdjacentElement('afterend',escolhe(r))}
-function escolhe(alvo){const l=doc.createElement('label');l.className='btn sec arq';l.textContent='Escolher arquivo de backup';const i=doc.createElement('input');i.type='file';i.accept='.json,.txt,application/json,text/plain';i.className='so';i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;if(f.size>2e7)return A.toast('Esse arquivo é grande demais para ser um backup.');try{alvo.value=await f.text();A.toast('Arquivo lido. Toque em Restaurar backup.')}catch(e){A.toast('Não consegui ler esse arquivo.')}};l.append(i);return l}
+function escolhe(alvo){const l=doc.createElement('label');l.className='btn sec arq';l.textContent='Escolher arquivo de backup';const i=doc.createElement('input');i.type='file';i.accept='.json,.txt,application/json,text/plain';i.className='sovoz';i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;if(f.size>2e7)return A.toast('Esse arquivo é grande demais para ser um backup.');try{alvo.value=await f.text();A.toast('Arquivo lido. Toque em Restaurar backup.')}catch(e){A.toast('Não consegui ler esse arquivo.')}};l.append(i);return l}
 
 /* gesto de voltar (borda do iPhone, botão do Android): fecha a camada de cima em vez de sair do app */
 const temHist=!EMB&&!nativo()&&!!history.pushState;let guarda=false,pend=0;
