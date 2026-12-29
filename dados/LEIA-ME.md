@@ -9,7 +9,7 @@ O corpo do avatar nasce da malha do MakeHuman (licença CC0, domínio público) 
 | 1 | `python3 ferramentas/avatar/mh_build.py` | `makehuman/` | `low.npz` |
 | 2, Blender | `python3 ferramentas/avatar/mh_sub.py` | `low.npz` | `hi.npz`, `maps.npz` |
 | 3, Blender | `python3 ferramentas/avatar/mh_bake.py` | `hi.npz`, `maps.npz` | `cor.png`, `nor.png`, `id.png`, `ao.png`, `lowdisp.npz`, `tex.npz` |
-| 4 | `python3 ferramentas/avatar/mh_pack.py` | `low.npz`, `lowdisp.npz` e os quatro PNG | `app/body.js` |
+| 4 | `python3 ferramentas/avatar/mh_pack.py` | `low.npz`, `lowdisp.npz` e os quatro PNG | `app/body.js` (medidas) e `app/malha.js` (malha compactada e texturas) |
 
 **Insubstituível:** `avatar/makehuman/` (14 arquivos do MakeHuman, versão do commit a8bc2d5, mais as licenças) e os scripts `mh_*.py`. Com isso refaz-se todo o resto. Conferido em 29/12/2026: os passos 1 a 3 foram rodados do zero, com Python 3.13 e bpy 5.3.1, e os valores saíram iguais aos guardados; o passo 4 gerou o `app/body.js` igual byte a byte.
 
