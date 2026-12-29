@@ -1,0 +1,46 @@
+FORJA: treino progressivo para naturais
+
+COMO INSTALAR NO IPHONE (funciona sem internet depois)
+
+O iPhone só instala um app da web que esteja em um endereço https. Esta pasta
+é o app pronto: basta colocar os arquivos em uma hospedagem gratuita.
+
+Opção A, GitHub Pages
+ 1. Crie um repositório público no GitHub.
+ 2. Envie todos os arquivos desta pasta, soltos na raiz do repositório.
+ 3. Em Settings > Pages, escolha a branch main e salve.
+ 4. Em alguns minutos o endereço aparece nessa mesma página.
+
+Opção B, Netlify
+ 1. Entre em app.netlify.com/drop e arraste esta pasta.
+ 2. Crie a conta gratuita quando pedirem, para o endereço não expirar.
+
+No iPhone
+ 1. Abra o endereço no Safari.
+ 2. Toque em Compartilhar > Adicionar à Tela de Início.
+ 3. Abra pelo ícone uma vez com internet. A partir daí funciona no modo avião.
+
+HUAWEI BAND
+
+Ao vivo: o Safari não dá acesso ao Bluetooth para sites. Para ver os batimentos
+ao vivo, abra o mesmo endereço no navegador Bluefy (App Store, grátis), ligue
+"Transmissões de dados de FC" nos ajustes da pulseira e toque em Pulseira > Conectar.
+Se essa opção não existir na pulseira, o modelo não transmite.
+
+Depois do treino: Pulseira > Pelo app Saúde do iPhone mostra como montar um
+Atalho que copia os batimentos do app Saúde para cá.
+
+O Bluefy e o app da Tela de Início guardam dados separados. Escolha um deles
+para treinar, ou leve os dados de um para o outro em Ajustes > Backup.
+
+DADOS
+
+Tudo fica só no aparelho. Nada é enviado para servidor. Apagar o app da Tela de
+Início apaga os treinos: copie um backup antes.
+
+ATUALIZAR O APP
+
+Ao trocar qualquer arquivo, mude também a versão na primeira linha do sw.js.
+Sem isso, o iPhone continua abrindo a versão antiga.
+
+Este app não substitui médico nem profissional de educação física.
