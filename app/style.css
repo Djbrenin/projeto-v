@@ -307,6 +307,8 @@ button,summary,nav,header,.chip,.seg,.cart,.pega,canvas,img,.chk{-webkit-touch-c
 html.tec .avi,html.tec nav{visibility:hidden}
 /* letra do sistema aumentada: menos colunas, nada cortado. A barra de abas não cresce, como nos apps do iPhone */
 nav button{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* nem os números que ficam por cima do avatar: cresceriam uns sobre os outros */
+.salao,.av{-webkit-text-size-adjust:105%;text-size-adjust:105%}html.letra header{flex-wrap:wrap}html.letra header h1{white-space:nowrap}
 html.letra .sub{grid-template-columns:repeat(2,minmax(0,1fr))}html.letra .sub i{display:none}html.letra .sub button[aria-pressed=true]{background:linear-gradient(#b9f8ff,#45dcf2);border-radius:13px}
 html.letra .seg{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(5.2em,1fr))}html.letra .duo:not(.step *){grid-template-columns:minmax(0,1fr)}
 html.letra .top h2,html.letra .btn{overflow-wrap:anywhere;hyphens:auto}html.letra .top{grid-template-columns:auto minmax(0,1fr)}html.letra .top .fc{grid-column:1/-1;justify-self:end}

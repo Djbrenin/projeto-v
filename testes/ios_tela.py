@@ -22,7 +22,7 @@ with segura(errs),servidor() as sv,sync_playwright() as p:
         if n=='pe': confere(pg.evaluate("getComputedStyle(document.querySelector('#app')).paddingTop")=='67px','a área segura de mentira não pegou; o resto deste teste não vale')
         if k>1:
             # o Chromium não aumenta a letra como o iPhone: aqui o teste multiplica cada tamanho
-            pg.add_script_tag(content="window.__letra=k=>{for(const x of document.body.querySelectorAll('*:not(svg *,nav *)')){const f=parseFloat(getComputedStyle(x).fontSize);x.dataset.f0=x.dataset.f0||f}for(const x of document.body.querySelectorAll('[data-f0]'))x.style.fontSize=x.dataset.f0*k+'px'}"); pg.evaluate("document.documentElement.classList.add('letra')")
+            pg.add_script_tag(content="window.__letra=k=>{for(const x of document.body.querySelectorAll('*:not(svg *,nav *,.salao *,.av *)')){if(x.dataset.f0)continue;const s=x.style.fontSize,a=[...document.querySelectorAll('[data-f0]')].filter(y=>y.contains(x)).map(y=>[y,y.style.fontSize]);a.forEach(y=>y[0].style.fontSize='');x.dataset.n=parseFloat(getComputedStyle(x).fontSize);a.forEach(y=>y[0].style.fontSize=y[1])}for(const x of document.body.querySelectorAll('[data-n]')){x.dataset.f0=x.dataset.n;delete x.dataset.n}for(const x of document.body.querySelectorAll('[data-f0]'))x.style.fontSize=x.dataset.f0*k+'px'}"); pg.evaluate("document.documentElement.classList.add('letra')")
         def ve(t):
             pg.wait_for_timeout(950)
             if k>1: pg.evaluate('k=>__letra(k)',k); pg.wait_for_timeout(60)

@@ -1,0 +1,27 @@
+{
+  "name": "projeto-v-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Projeto V como app nativo do iPhone (Capacitor)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "copia": "node copia.mjs",
+    "sincroniza": "node copia.mjs && cap sync ios && node ajusta.mjs",
+    "refaz": "node copia.mjs && node refaz.mjs && cap add ios && node ajusta.mjs",
+    "abre": "cap open ios",
+    "confere": "node confere.mjs"
+  },
+  "dependencies": {
+    "@capacitor-community/bluetooth-le": "9.0.0",
+    "@capacitor-community/keep-awake": "9.0.0",
+    "@capacitor/core": "9.2.1",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/ios": "9.2.1",
+    "@capacitor/local-notifications": "9.0.1",
+    "@capacitor/share": "9.0.3",
+    "@capgo/capacitor-health": "9.0.1"
+  },
+  "devDependencies": { "@capacitor/cli": "9.2.1" }
+}

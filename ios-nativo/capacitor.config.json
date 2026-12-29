@@ -1,0 +1,8 @@
+{
+  "appId": "app.projetov.guia",
+  "appName": "Projeto V",
+  "webDir": "www",
+  "backgroundColor": "#04090b",
+  "ios": { "contentInset": "never", "backgroundColor": "#04090b" },
+  "plugins": { "LocalNotifications": { "sound": "default" } }
+}
