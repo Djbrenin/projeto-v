@@ -82,7 +82,7 @@ V: parado, dor
 
 ## ordem
 T: Ordem dos exercícios
-P: qual exercicio fazer primeiro | ordem dos exercicios | comecar pelo maior musculo | biceps antes das costas | triceps antes do peito | isolado antes do composto | pre exaustao
+P: qual exercicio fazer primeiro | ordem dos exercicios | comecar pelo maior musculo | biceps antes das costas | triceps antes do peito | isolado antes do composto | pre exaustao | o braço cansa antes das costas | antebraço cansa antes na remada
 R: Comece pelo que você mais quer melhorar em força: ele sobe mais quando vem primeiro. Para músculo, a ordem não fez diferença clara. Na prática eu ponho os pesados no começo, quando a técnica está melhor.
 F: nunes-2021
 X: regra

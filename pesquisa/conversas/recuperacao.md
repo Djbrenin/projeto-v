@@ -39,7 +39,7 @@ V: agua
 
 ## overtraining
 T: Cansaço que não passa
-P: overtraining | to sempre cansado | treinei demais | cansaço cronico | nao recupero | perdi rendimento | fadiga | corpo pesado todo dia | sem energia pra nada | meu corpo nao aguenta | acordo cansado todo dia do treino | to esgotado
+P: overtraining | to sempre cansado | treinei demais | cansaço cronico | nao recupero | perdi rendimento | fadiga | corpo pesado todo dia | sem energia pra nada | meu corpo nao aguenta | acordo cansado todo dia do treino | to esgotado | morto de cansaço depois do treino | acabado depois do leg
 R: Primeiro o simples: some seu sono, veja se está comendo o suficiente e tire uma semana mais leve. Comer muito menos do que o corpo gasta, por muito tempo, prejudica saúde e desempenho. Se o cansaço passa de duas ou três semanas mesmo descansando, marque um médico.
 F: mountjoy-2023
 X: regra

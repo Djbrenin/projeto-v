@@ -86,7 +86,9 @@ function saude(q){
 
 /* ---------- ações: o que a pessoa contou ou pediu ---------- */
 const VB='(?:bebi|tomei|comi|almocei|jantei|lanchei|treinei|malhei|corri|caminhei|pedalei|dormi|pesei|me pesei|alonguei|descansei|fiz|quero|posso|devo|qual|quanto|quanta|quantos|quantas|como|preciso|vou|estou|o que|abre|monta|anota|registra|acabei)';
-const partes=txt=>String(txt).split(/[;!?\n]+|[,.](?!\d)/).flatMap(p=>norm(p).split(new RegExp(' (?:e|depois|ai|entao|mas) (?='+VB+' )'))).map(p=>' '+p.trim()+' ').filter(p=>p.trim());
+/* vírgula só separa quando vem outro verbo: "almocei arroz, feijão e ovo" é uma coisa só */
+const INI=new RegExp('^ (?:e |ai |depois |entao |mas )?'+VB+' '),frases=t=>String(t).split(/[;!?\n]+|\.(?!\d)/).flatMap(s=>{const o=[];for(const p of s.split(/,(?!\d)/))o.length&&!INI.test(norm(p))?o[o.length-1]+=' e '+p:o.push(p);return o});
+const partes=txt=>frases(txt).flatMap(p=>norm(p).split(new RegExp(' (?:e|depois|ai|entao|mas) (?='+VB+' )'))).map(p=>' '+p.trim()+' ').filter(p=>p.trim());
 const HIPO=/ (?:se eu|o que|posso|devo|pode|sera|quanto|quanta|quantos|quantas|quando|qual|faz mal|precis[oa]|tenho que|deveria|seria|melhor|e bom|e ruim|por que|vale|como) /,PASSADO=/ (?:ontem|anteontem|semana passada|outro dia|mes passado|todo dia|todos os dias|sempre|costumo|normalmente|geralmente|por dia|toda noite|toda manha) /,NEG=/ (?:nao|nunca|nem|nada) /;
 const TERC=/ (?:minha mae|meu pai|meu filho|minha filha|meu amigo|minha amiga|ele|ela|meu namorado|minha namorada|minha esposa|meu marido) /;
 function quantoBebeu(q){let m;const q1=q.replace(new RegExp(' (?:'+RN+') litros? e meio '),(x,a)=>' '+(nu(a)+.5)+' l ').replace(/ litro e meio /,' 1.5 l ');
@@ -264,7 +266,9 @@ function pessoal(id,q,X){const r=FN[id]?FN[id](X,q):SOL[id]?SOL[id](X,q):G.INT.s
 
 /* ---------- resposta ---------- */
 /* palavras de alarme: quando a resposta escolhida não explica uma delas, ou quando nada foi entendido, vem o aviso de 192 e 188 */
-const FORTE=/ (?:dor|dores|doi|doendo|peito|coracao|respir\w+|ar|ofegante|sangue|sangr\w+|tont\w+|desmai\w+|apaguei|vista|visao|enxerg\w+|formig\w+|dormente|paralis\w+|fraqueza|febre|vomit\w+|glicose|hospital|emergencia|socorro|samu|morrer|morte|viver|existir|sumir|suic\w+|sofr\w+|desesper\w+|angusti\w+|vazi[oa]|sozinh[oa]|esperanca|panico|depress\w+|abus\w+|comprimidos?) /g,SOFRE=/ (?:inch\w+|pressao|morri|chor\w+|chao|caiu|cai|machuc\w+|gravida|urina|remedios?|do nada|de repente|braco|perna|rosto|boca|lingua|garganta|cabeca|corpo|lado|olho|olhos|pescoco|mao|maos|marido|esposa|filh[oa]|irma|irmao|pai|mae|amig[oa]|namorad[oa]|colega) /;
+const FORTE=/ (?:dor|dores|doi|doendo|peito|coracao|respir\w+|ar|ofegante|sangue|sangr\w+|tont\w+|desmai\w+|apaguei|vista|visao|enxerg\w+|formig\w+|dormente|paralis\w+|fraqueza|febre|vomit\w+|glicose|hospital|emergencia|socorro|samu|morrer|morte|viver|existir|sumir|suic\w+|sofr\w+|desesper\w+|angusti\w+|esperanca|panico|depress\w+|abus\w+|comprimidos?) /g,SOFRE=/ (?:inch\w+|chao|caiu|gravida|urina|comprimidos?|do nada|de repente|roxo|tremend\w+|gelad[oa] de) /;
+const LINHA=' Se for algo sério com você, ligue 192. Se quiser conversar com alguém, 188.';/* toda resposta de "não entendi" termina assim */
+const cuidado=k=>({id:'nada-cuidado',sub:k,t:k==='sofre'?'Parece que tem algo pesando em você, e isso importa mais do que treino. Você está em segurança agora? Se há risco, ligue 192. O CVV ouve no 188, de graça, a qualquer hora. Se eu entendi errado, me conte de outro jeito.':'Não sei se entendi direito, e isso pode ser importante. Se você está passando mal agora, com dor no peito, falta de ar, desmaio, fraqueza de um lado ou algo que assusta, ligue 192. Se o que pesa é por dentro, o CVV ouve no 188, de graça, a qualquer hora. Quer me contar de outro jeito?',lig:k==='sofre'?['188','192']:['192','188'],ops:[]});
 const semExplicar=(q,mv)=>{const b=base(),ks=new Set((mv||[]).map(i=>b.rz[i]));return(q.match(FORTE)||[]).some(w=>!ks.has(raiz(w.trim())))};
 const NADA=['Essa eu não sei responder.','Isso está fora do que eu estudei.','Sobre isso eu não tenho nada confiável para te dizer.'];
 function responde(S,txt,agora,conv){
@@ -278,7 +282,7 @@ function responde(S,txt,agora,conv){
   txt=String(txt||'').slice(0,400);
   /* 1. urgência, sempre primeiro */
   const g=G.urgente(txt);if(g){const o=fim(g);conv.crise=g.tipo==='crise'?agora:0;return o}
-  const q=norm(txt),rs=X.rs=raizes(txt);if(!q.trim())return fim({id:'nada',t:'Não peguei. Pode escrever de novo?',ops:sugestoes(S,agora,conv).slice(0,3)},0);
+  const q=norm(txt),rs=X.rs=raizes(txt);if(!q.trim())return fim({id:'nada',t:'Não peguei. Pode escrever de novo?'+LINHA,ops:sugestoes(S,agora,conv).slice(0,3)},0);
   /* logo depois de uma conversa sobre morte ou machucado, o app não volta ao treino como se nada fosse */
   if(conv.crise&&agora-conv.crise<72e5&&q.trim().split(' ').length<9&&!FEITO.test(q)){if(NAO.test(q)||/ (?:sozinh[oa]|nao estou|nao sei|em perigo|mais ou menos) /.test(q))return Object.assign(fim({id:'urg',tipo:'crise',sub:'segue',grave:1,lig:['192','188'],t:'Então ligue 192 agora, ou vá para perto de alguém. Se consegue falar, ligue também 188, o CVV: eles atendem de graça, a qualquer hora. Você não precisa passar por isso sem companhia.'}),{});if(SIM.test(q)||/ (?:estou bem|estou segur[oa]|seguranca|melhor|obrigad[oa]|valeu) /.test(q)){conv.crise=0;return fim({id:'crise-ok',t:'Que bom que você está em segurança. Conversar ajuda, mesmo quando parece pouco: o CVV, no 188, ouve de graça e a qualquer hora. Hoje, só o básico já vale: água, comida e descanso. Eu continuo aqui.'})}}
   /* 2. resposta que eu estava esperando */
@@ -290,12 +294,14 @@ function responde(S,txt,agora,conv){
   if(!ex&&conv.oferta&&SIM.test(q)){const a={...conv.oferta,conf:0};conv.oferta=null;return fim({id:'sim',t:{refeicao:'Abrindo a refeição.',peso:'Peso registrado.',descanso:'Descanso marcado.',check:'Check-in salvo.',agua:'Anotado.',comeca:'Vamos.',alonga:'Vamos.',cardio:'Vamos.'}[a.nome]||'Certo.',acoes:[a]})}
   if(!ex&&NAO.test(q)&&conv.ult)return fim({id:'nao',t:'Tudo bem. Se mudar de ideia, é só falar.',acoes:[]});
   if(conv.ult==='agua-ok'&&!ex){const m=/ (?:errei|era|eram|foi so|foram so|na verdade|corrige|corrigir|corrija) (?:\w+ ){0,4}?(\d+(?:\.\d+)?) ?(ml|l)? /.exec(q);if(m){const ml=Math.round(+m[1]*(m[2]==='l'||+m[1]<5?1000:1));if(ml>=20&&ml<=2000)return fim({id:'agua-ok',t:md.agua?`Corrigido: ${ml} ml.`:'Corrigido.',acoes:[{nome:'desfaz',args:{},rot:'Desfazer',conf:0},{nome:'agua',args:{ml},rot:'Registrar água',conf:0}]})}}
-  if(conv.ult==='agua-ok'&&!ex){const m=/^ (?:e |mais |outros |e mais )*(\d{2,4}) $/.exec(q);if(m)return fim(acao(` bebi ${m[1]} ml de agua `,X)||{id:'nada',t:'Quanto foi?'})}
+  if(conv.ult==='agua-ok'&&!ex){const m=/^ (?:e |mais |outros |e mais )*(\d{2,4}) $/.exec(q);if(m)return fim(acao(` bebi ${m[1]} ml de agua `,X)||{id:'nada',t:'Quanto foi, em ml ou em copos?'+LINHA})}
   if(ex&&!saude(q))return fim(pessoal(ex.id,q,X));
   /* 3. saúde antes de treino */
   const sd=saude(q);if(sd){const t=trecho(sd),r=t?deTrecho(t,X):{id:'pro',...inv('pro',X)};
     /* dor muscular comum tem resposta própria, com o aviso de quando não é comum */
     return fim(r)}
+  /* a frase cheira a risco e nenhuma regra a reconheceu: só passa resposta que fale do mesmo assunto, com certeza alta */
+  const rk=G.risco(txt);if(rk&&!ex){const y=conhece(q,rs,X);if(!(y&&y[0]&&y[1]>=.8&&/^(?:desanimo|estresse|noite-humor|autoestima|dor|aliviar-dor|sem-dor|caibra|overtraining|insonia|tecnica|folego|pulseira)$/.test(y[0].id)))return fim(cuidado(rk))}
   /* 4. ações; uma frase pode trazer várias */
   const ps=/ (?:monta|monte|sugere|sugira|prepara) /.test(q)&&!FEITO.test(q)&&!/ (?:comi|almocei|jantei) /.test(q)?[q]:partes(txt),fez=[],resto=[];for(const x of ps){const a=acao(x,X)||(ps.length===1?null:null);if(a){fez.push(a);X.conv={...conv,ult:a.id}}else resto.push(x)}X.conv=conv;
   if(fez.length){const o={id:fez[0].id,t:fez.map(a=>a.t).join(' '),acoes:fez.flatMap(a=>a.acoes),ops:fez.flatMap(a=>a.ops||[]),espera:fez.map(a=>a.espera).filter(Boolean).pop(),f:fez.flatMap(a=>a.f||[]),pq:null},pg=resto.filter(x=>x.trim().split(' ').length>1&&(HIPO.test(x)||/\?/.test(txt)));
@@ -304,18 +310,18 @@ function responde(S,txt,agora,conv){
   /* 5. continuação do assunto */
   const k=continua(q,rs,X);if(k)return fim(k,.8);
   /* 6 e 7. dados da pessoa e estudos */
-  const y=conhece(q,rs,X);const inexp=y&&y[2]&&y[2][0]&&y[1]<.78&&!/^(?:ex-|volume-meu|alimento)/.test((y[0]||{}).id||'')&&semExplicar(q,y[2][0][2]);
-  if(y&&y[0]&&y[1]>=CFG.certo/* nota mínima para responder sem perguntar de novo */&&!inexp)return fim(y[0],y[1]);
+  const y=conhece(q,rs,X);const afirma=!/\?/.test(txt)&&!HIPO.test(q)&&/ (?:estou|sinto|fiquei|mim|comigo|nao consigo|me sinto) /.test(q),piso=afirma?CFG.certo+.12:CFG.certo,inexp=y&&y[2]&&y[2][0]&&y[1]<.78&&!/^(?:ex-|volume-meu|alimento)/.test((y[0]||{}).id||'')&&semExplicar(q,y[2][0][2]);
+  if(y&&y[0]&&y[1]>=piso/* nota mínima; quem afirma algo de si precisa de mais certeza */&&!inexp)return fim(y[0],y[1]);
   /* não entendi, mas a frase fala de corpo ou de sofrimento: aviso antes de qualquer sugestão */
-  if(inexp||SOFRE.test(q)||q.match(FORTE)||!/\?/.test(txt)&&ps.length&&/ (?:estou|sinto|fiquei|mim|comigo|nao consigo) /.test(q)&&!HIPO.test(q)&&!/ (?:cachorro|gato|celular|carro|casa|chefe|faculdade|escola|prova|jogo|time) /.test(q))return fim({id:'nada-cuidado',t:'Não sei se entendi direito, e isso pode ser importante. Se você está passando mal agora, com dor no peito, falta de ar, desmaio, fraqueza de um lado ou algo que assusta, ligue 192. Se o que pesa é por dentro, o CVV ouve no 188, de graça, a qualquer hora. Quer me contar de outro jeito?',lig:['192','188'],ops:[]},0);
+  if(inexp||SOFRE.test(q)||q.match(FORTE))return fim(cuidado('corpo'),0);
   /* quase entendi: pergunto em vez de chutar */
   const l=y&&y[2]?y[2].filter(x=>x[1]>.3&&!x[0].id.startsWith('e-')).slice(0,2):[];
-  if(l.length)return fim({id:'nada',t:`Não tenho certeza se entendi. Você quer saber sobre ${l.map(x=>'"'+x[0].t+'"').join(' ou ')}?`,ops:l.map(x=>x[0].p)},l[0][1]);
-  return fim({id:'nada',t:NADA[(conv.n||0)%3]+' Eu entendo de treino, comida, água, sono, cardio, alongamento e trabalho à noite. Também anoto o que você bebeu, comeu e dormiu. Tente uma destas.',ops:sugestoes(S,agora,conv).slice(0,3)},0)}
+  if(l.length)return fim({id:'nada',t:`Não tenho certeza se entendi. Você quer saber sobre ${l.map(x=>'"'+x[0].t+'"').join(' ou ')}?`+LINHA,ops:l.map(x=>x[0].p)},l[0][1]);
+  return fim({id:'nada',t:NADA[(conv.n||0)%3]+' Eu entendo de treino, comida, água, sono, cardio, alongamento e trabalho à noite. Também anoto o que você bebeu, comeu e dormiu. Tente uma destas.'+LINHA,ops:sugestoes(S,agora,conv).slice(0,3)},0)}
 const SOCIAL=['oi','valeu','tchau'];
 /* escolhe entre exercício, alimento, dado pessoal e estudo; devolve [resposta, nota, candidatos] */
 function conhece(q,rs,X){
-  const l=busca(rs,4),t=l[0],nota=t?t[1]:0,e=exercicio(q),m=musculo(q),forte=t&&nota>=.72;
+  const l=busca(rs,4,t=>t.g!=='s'||t.id==='s-exame'),t=l[0],nota=t?t[1]:0,e=exercicio(q),m=musculo(q),forte=t&&nota>=.72;
   if(!base()){/* sem a base: as respostas prontas de guia.js */const s=norm(q);let b=null,n=0;for(const i of G.INT){const z=(s.match(new RegExp(i.k.source,'g'))||[]).join('').length;if(z>n){n=z;b=i}}return b?[pessoal(b.id,q,X),.6]:null}
   if(m&&/ (?:series|serie|volume) /.test(q)&&/ (?:faco|estou fazendo|tenho feito|fiz|no meu plano) /.test(q))return[sobreMus(m,q,X),.9];
   if(!forte){

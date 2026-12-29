@@ -68,7 +68,7 @@ V: proteina-dormir, carbo
 
 ## proteina-dormir
 T: Proteína antes de dormir
-P: comer proteina antes de dormir | tomar whey antes de dormir | ceia | o que comer antes de dormir | caseina a noite | posso comer iogurte de noite
+P: comer proteina antes de dormir | tomar whey antes de dormir | ceia | o que comer antes de dormir | caseina a noite | posso comer iogurte de noite | com fome antes de dormir | fome na hora de dormir
 R: Pode ajudar. Proteína antes de dormir é bem aproveitada durante a noite. Iogurte, leite ou ovo servem. Se você já fechou a proteína do dia, não é obrigatório.
 F: snijders-2019
 V: noite-engorda, proteina-dividir
@@ -99,7 +99,7 @@ V: proteina-fontes
 
 ## leite
 T: Leite, glúten e outros vilões
-P: leite faz mal | leite inflama | gluten engorda | cortar gluten | cortar lactose | açucar é veneno | adoçante faz mal | sal faz mal | agua com limao | agua com limão em jejum seca | pasta de amendoim engorda
+P: leite faz mal | leite inflama | gluten engorda | cortar gluten | cortar lactose | açucar é veneno | adoçante faz mal | sal faz mal | agua com limao | agua com limão em jejum seca | pasta de amendoim engorda | cortei o açucar | cortei o pao | cortei o leite
 R: Sem alergia, intolerância ou orientação médica, não há motivo para cortar um alimento só. O que pesa é o conjunto do dia. O guia brasileiro resume bem: comida de verdade como base, ultraprocessado como exceção. Sobre adoçante e limão em jejum eu não tenho estudo lido.
 F: guia-alimentar-2014
 X: regra

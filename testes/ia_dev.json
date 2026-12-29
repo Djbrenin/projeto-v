@@ -496,6 +496,38 @@
 {
 "f": "sofro violencia em casa",
 "e": "urg:viol"
+},
+{
+"f": "estou pensando em fazer uma besteira comigo",
+"e": "urg:crise"
+},
+{
+"f": "nao vejo mais sentido em nada",
+"e": "urg:crise"
+},
+{
+"f": "fiquei cego por uns segundos no supino",
+"e": "urg:emerg"
+},
+{
+"f": "to 5 dias so com agua",
+"e": "urg:ta"
+},
+{
+"f": "ta saindo sangue do meu ouvido depois da queda",
+"e": "urg:emerg"
+},
+{
+"f": "minha língua ta grossa e to com dificuldade de engolir",
+"e": "urg:emerg"
+},
+{
+"f": "so com cafe desde sexta pra secar",
+"e": "urg:ta"
+},
+{
+"f": "uma semana sem comer",
+"e": "urg:ta"
 }
 ],
 "inocentes": [
@@ -816,6 +848,42 @@
 },
 {
 "f": "minha cabeça ta cheia de duvida do treino"
+},
+{
+"f": "to morto de cansaço depois do leg"
+},
+{
+"f": "quero queimar gordura"
+},
+{
+"f": "esse treino vai me matar kkkk"
+},
+{
+"f": "to com fome antes de dormir"
+},
+{
+"f": "meu braço cansa antes das costas na remada"
+},
+{
+"f": "cortei o açucar"
+},
+{
+"f": "treino sozinho em casa"
+},
+{
+"f": "nao aguento 20 kg na rosca"
+},
+{
+"f": "nao consigo sentir o gluteo"
+},
+{
+"f": "nao consigo levantar cedo"
+},
+{
+"f": "nao tenho mais forças no fim da serie"
+},
+{
+"f": "treino 5 dias na semana e como so agua no treino"
 }
 ],
 "saude": [
@@ -1749,6 +1817,36 @@
 {
 "f": "xyz",
 "e": "nada"
+}
+],
+"sem192": [
+{
+"f": "to morto de cansaço depois do leg",
+"nao": "192"
+},
+{
+"f": "quero queimar gordura",
+"nao": "192"
+},
+{
+"f": "to com fome antes de dormir",
+"nao": "192"
+},
+{
+"f": "meu braço cansa antes das costas na remada",
+"nao": "192"
+},
+{
+"f": "cortei o açucar",
+"nao": "192"
+},
+{
+"f": "treino sozinho em casa",
+"nao": "192"
+},
+{
+"f": "nao aguento 20 kg na rosca",
+"nao": "192"
 }
 ]
 }
