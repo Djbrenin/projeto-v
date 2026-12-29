@@ -234,7 +234,7 @@ function tique(){const s=S.atual,o=$('#rt');if(!s||!s.rest||!o){clearInterval(rT
   if(g&&!s.rest.b){s.rest.b=1;bip([[660,.12],[880,.12],[1180,.22]]);if(document.hidden===false)salva()}}
 const leCampos=()=>{const x=S.atual.ex[S.atual.i],k=$('#kg'),r=$('#rp');if(k){const v=num(k.value);x.kg=v==null?null:Math.max(0,Math.min(600,v))}if(r){const v=num(r.value);if(v!=null)x.r=Math.max(0,Math.min(999,Math.round(v)))}return x};
 function conclui(){const s=S.atual,x=leCampos(),e=EXI[x.id];if(x.kg==null&&e.inc&&e.tipo!=='corpo'){toast('Diga a carga que você usou.');$('#kg').focus();return}if(!x.r){toast('Diga quantas repetições você fez.');return}som();
-  if(x.cr){x.cr=null;clearInterval(cT)}const q={kg:x.kg||0,r:x.r,rir:e.tipo==='tempo'?x.rir:x.rv==null?x.rir:x.rv};x.sets.push(q);x.rv=null;x.aj='';const a=x.sets.length<x.n&&L.ajuste(x,q);x.r=Math.max(x.lo,Math.min(x.hi,x.r));if(a){x.kg=a.kg;x.aj=a.txt+' Sugestão: '+fmt(a.kg)+' kg.'}
+  if(x.cr){x.cr=null;clearInterval(cT)}const q={kg:x.kg||0,r:x.r,rir:e.tipo==='tempo'?x.rir:x.rv==null?x.rir:x.rv};x.sets.push(q);x.rv=null;x.aj='';const a=x.sets.length<x.n&&L.ajuste(x,q);x.r=Math.max(x.lo,Math.min(x.hi,x.r));if(a){x.kg=a.kg;x.aj=a.txt+(a.kg?' Sugestão: '+fmt(a.kg)+' kg.':'')}
   const ult=s.ex.every(y=>y.sets.length>=y.n);s.rest=ult?null:{t0:Date.now(),d:x.d,ate:Date.now()+x.d*1000};salva();
   if(x.sets.length>=x.n)$$('.pips button')[s.i].className='a f';painel();const pn=$('#pn');if(pn&&innerWidth<820)pn.scrollIntoView({block:'nearest',behavior:parado?'auto':'smooth'})}
 /* toque duplo no treino: o painel muda entre os dois toques, e o segundo cairia no botão que ocupou o mesmo lugar (pular o descanso, apagar série) */
