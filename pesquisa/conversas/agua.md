@@ -31,6 +31,6 @@ V: agua, agua-demais
 ## agua-emagrece
 T: Água emagrece?
 P: beber agua emagrece | agua acelera o metabolismo | agua morna em jejum | agua desincha | retenção de liquido | como desinchar | to inchado
-R: Água não queima gordura. Ela só tira espaço de bebidas com açúcar. Inchaço de um dia para o outro costuma ser sal, ciclo menstrual ou pouco movimento. Inchaço que não passa, em uma perna só ou com falta de ar, precisa de médico.
+R: Não conte com isso: eu não tenho estudo lido que mostre que água emagrece. Ela ajuda quando entra no lugar de refrigerante e suco adoçado. Inchaço e peso variam de um dia para o outro, então olhe a tendência. Inchaço que não passa, em uma perna só ou com falta de ar, precisa de médico.
 X: regra
 V: agua, platô-peso
