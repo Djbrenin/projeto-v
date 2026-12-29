@@ -60,3 +60,7 @@
 | Treino logo depois de acordar | craven-2022 |
 | Não dirigir com sono depois do plantão | lee-2015 |
 | Contar ao médico que trabalha à noite | torquati-2018, torquati-2019 |
+
+## Fichas que sustentam texto, não número
+
+schumann-2022 (cardio não rouba músculo), henselmans-2022 (carboidrato antes do treino), hall-2019 e guia-alimentar-2014 (comida de verdade), taco-2011 (valores dos alimentos), afonso-2021-forca (musculação e flexibilidade), slanger-2016 (provas fracas sobre cochilo e luz), algharbi-2026 (exercício para quem faz turno), efsa-2015 (400 mg de cafeína por dia, citado só na tela de estudos).
