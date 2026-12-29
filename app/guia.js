@@ -21,12 +21,15 @@ function comum(p){
 /* ---- retrato do momento ---- */
 function ctx(S,agora){
   const p=S.perfil,dk=t=>N.diaDe(p,t),k=dk(agora),d=S.diario[k]||{},md=N.modo(p),aj=(S.guia&&S.guia.kcalAj)||0,seg=segunda(agora);
-  const nSem=S.treinos.filter(t=>t.ts>=seg&&t.ts<=agora).length,treinou=S.treinos.some(t=>dk(t.ts)===k),des=L.descansar(S,agora);
+  /* achar o dia de um horário é caro à noite: antes, uma peneira barata. O dia k só pode ir da meia-noite dele até o fim do dia seguinte (com folga de 2 h) */
+  const k0=+new Date(k+'T00:00')-72e5,ehHoje=t=>t>=k0&&t<k0+2*DIA+144e5&&dk(t)===k,trH=S.treinos.filter(t=>ehHoje(t.ts));
+  /* para sugerir descanso bastam os treinos dos últimos 6 dias */
+  const nSem=S.treinos.filter(t=>t.ts>=seg&&t.ts<=agora).length,treinou=trH.length>0,des=L.descansar({...S,treinos:S.treinos.filter(t=>t.ts>agora-6*DIA)},agora);
   const ag=agenda(p,k),es=noturno(p)?TN.plano(p,k):null;let tipo=treinou?'feito':(des==='intervalo'||des==='seguidos'||nSem>=p.dias)?'descanso':'treino',pq=des;
   /* com plantão: depois de uma noite acordado, ou com pouco tempo antes de sair, só treina se faltar dia melhor na semana */
   if(es&&tipo==='treino'&&(es.tipo==='S'||ag.apertado)){let bons=0,u=0;const gap=p.dias<=3?2:1;for(let i=1;i<7;i++){const q=TN.mais(k,i),t=+new Date(q+'T12:00');if(t>=seg+7*DIA)break;const y=TN.plano(p,q);if(y.tipo!=='S'&&!TN.agenda(p,q,{}).apertado&&i-u>=(u?gap:1)){bons++;u=i}}if(bons>=p.dias-nSem||ag.livre<110&&es.hj){tipo='descanso';pq=es.tipo==='S'?'saida':'plantao'}}
   return{S,p,k,d,md,agora,esc:es,refs:N.refs(p,k),des:pq,cafOk:p.idade>=18&&!p.gest&&!p.clin&&!p.med,min:N.minuto(p,agora),ag,ag_:md.agua?N.agua(p):null,co:md.num?N.comida(p,aj):null,ml:N.ml(d),tot:N.totalDia(S,d),treinou,tipo,nSem,
-    along:(S.along||[]).some(r=>dk(r.ts)===k),cardio:S.cardio.filter(c=>dk(c.ts)===k).reduce((a,c)=>a+c.min,0),prox:L.idsDaSessao(S,S.plano.idx),ult:S.treinos.filter(t=>dk(t.ts)===k).pop()};
+    along:(S.along||[]).some(r=>ehHoje(r.ts)),cardio:S.cardio.filter(c=>ehHoje(c.ts)).reduce((a,c)=>a+c.min,0),prox:L.idsDaSessao(S,S.plano.idx),ult:trH.pop()};
 }
 const fez=(c,r)=>{const x=N.refeicoes(c.d)[r];return!!(x&&((x.its&&x.its.length)||x.pr))};
 const NR={noite:'Lanche da madrugada',ceia:'Café leve antes de dormir'};

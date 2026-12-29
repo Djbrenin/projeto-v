@@ -5,7 +5,8 @@ O app é uma página só, sem framework. Os arquivos carregam nesta ordem e cada
 | Arquivo | Global | O que faz |
 |---|---|---|
 | `thumbs.js` | `THUMB` | miniaturas dos exercícios (gerado) |
-| `body.js` | `BODY` | malha, pesos e texturas do corpo (gerado) |
+| `body.js` | `BODY` | medidas e ossos do corpo (gerado; carrega antes da primeira tela) |
+| `malha.js` | `BODY.z`, `BODY.tex` | malha compactada e texturas (gerado; carrega depois da primeira tela, com `thumbs.js`) |
 | `engine.js` | `Motor` | esqueleto, cinemática inversa, WebGL2 e a classe `Avatar` |
 | `poses.js`, `poses_vida.js`, `poses_alo.js` | `POSES` | exercícios; gestos e reações; alongamentos |
 | `alim.js` | `ALIM`, `ALI` | alimentos da TACO (gerado) |

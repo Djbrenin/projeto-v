@@ -1,0 +1,17 @@
+{
+ "_leia": "Tetos com folga sobre o medido em 29/12/2026. Subir um teto só com motivo escrito no commit.",
+ "quadro": {
+  "parado respirando (Hoje)": {"quadros_por_s": 34, "desenhos": 12, "chamadas": 120, "kb": 90},
+  "agachamento": {"quadros_por_s": 61, "desenhos": 17, "chamadas": 155, "kb": 60},
+  "supino": {"quadros_por_s": 61, "desenhos": 20, "chamadas": 150, "kb": 65},
+  "caminhada": {"quadros_por_s": 61, "desenhos": 25, "chamadas": 185, "kb": 45},
+  "dormindo": {"quadros_por_s": 34, "desenhos": 22, "chamadas": 155, "kb": 45},
+  "exercício em pausa": {"quadros_por_s": 34, "desenhos": 16, "chamadas": 115, "kb": 140}
+ },
+ "contas": {"noite": {"ctx": 3, "rota": 8, "proximo": 15}, "dia": {"ctx": 2, "rota": 5, "proximo": 8}},
+ "navegador": {
+  "avatar_depois_da_tela": [5, 5], "desenhos_a_vista": [1, 100000], "desenhos_sob_folha": [0, 0], "desenhos_sob_tela": [0, 0], "desenhos_sem_avatar": [0, 0],
+  "volta_da_folha": [1, 1], "volta_da_tela": [1, 1], "contexto_parou": [1, 1], "contexto_voltou": [1, 1], "contexto_erro": [0, 0], "animacoes_svg_internas": [0, 0],
+  "pasta_kb": [500, 2650], "zip_kb": [400, 1750]
+ }
+}
