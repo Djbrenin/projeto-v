@@ -52,7 +52,7 @@ V: antes-treino, jejum
 
 ## jejum
 T: Jejum intermitente
-P: jejum intermitente emagrece | jejum intermitente perde musculo | jejum 16 8 | jejum faz mal | posso fazer jejum | ficar 16 horas sem comer | pular o cafe da manha | jejum de 24 horas | jejum e hipertrofia
+P: jejum | jejum intermitente | jejum intermitente emagrece | jejum intermitente perde musculo | jejum 16 8 | jejum faz mal | posso fazer jejum | ficar 16 horas sem comer | pular o cafe da manha | jejum de 24 horas | jejum e hipertrofia
 R: Emagrece igual a comer um pouco menos todo dia, sem vantagem clara. E tem custo para quem treina: em um teste, quem comia só em 8 horas teve menos energia e rendeu menos no agachamento. Eu não monto plano com jejum. Se já faz e se sente bem, garanta a proteína.
 F: semnani-azad-2025, blake-2025
 C: jejum

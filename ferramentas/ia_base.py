@@ -15,6 +15,7 @@ GRUPO={'treino':'t','recuperacao':'t','cardio':'c','comida':'n','suplementos':'n
 ACOES={'ir-nutri','ir-treino','ir-cardio','ir-alongar','ir-evolucao','ir-exercicios','refeicao','ajustes','perfil','pulseira','semnum','ver-rota','checkin','sono','escala','agua-folha','revisao','descanso','along-antes','along-pausa','along-flex'}
 RESTR={'supl','jejum','adulto','peso'}
 FONTE={'lido':'texto completo','parte':'texto completo, trechos principais','pre':'versão preliminar, texto completo','resumo':'só o resumo','guia':'documento oficial, consultado em parte'}
+PROTEGE={'supl':('creatina','suplemento','pré-treino','cafeína','whey'),'jejum':('jejum',),'adulto':('álcool','cerveja'),'peso':('emagrecer',)}
 er=[]
 def lido(d): c=ip.LIDO[d['quanto_lido']]; return c[1:] if c[0]=='=' else FONTE[c]
 def corta(t,n):
@@ -36,6 +37,9 @@ def estudos():
         if not u.startswith('https://'): er.append(f"{x['id']}: o link precisa começar com https://")
         _,c=ip.ficha(RAIZ/x['arquivo']); fo.append(dict(id=x['id'],ref=x.get('nome_no_app') or x['id'],ano=x.get('ano'),url=u,lido=lido(x),g=ip.TEMAS[x['tema']]))
         tr.append(dict(id='e-'+x['id'],g=ip.TEMAS[x['tema']],t='O estudo '+fo[-1]['ref'],x=corta(parte(c,'O que mostrou'),400),l=corta(parte(c,'Limites'),200),f=[len(fo)-1],regra=0,P=list(x['palavras']),bolsa=1))
+        # estudo de suplemento, jejum ou álcool segue a mesma restrição de idade e saúde das respostas
+        c=next((r for r,ps in PROTEGE.items() if any(p in ' '.join(x['palavras']).lower() for p in ps)),None)
+        if c: tr[-1]['cuidado']=c
     return fo,tr
 def conversas(fo):
     ids={f['id']:i for i,f in enumerate(fo)}; o=[]; vistos={}

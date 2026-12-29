@@ -2,7 +2,7 @@
 
 ## creatina
 T: Creatina funciona?
-P: creatina funciona | creatina vale a pena | pra que serve creatina | o que é creatina | devo tomar creatina | creatina ajuda a crescer | creatina da resultado | compensa comprar creatina | vale tomar creatina
+P: creatina | creatina funciona | creatina vale a pena | pra que serve creatina | o que é creatina | devo tomar creatina | creatina ajuda a crescer | creatina da resultado | compensa comprar creatina | vale tomar creatina
 R: Funciona, mas o efeito é pequeno. Ela ajuda um pouco no esforço intenso, e junto com a musculação deu um ganho extra pequeno de músculo. Treino, comida e sono pesam muito mais. Se for usar, a monoidratada é a mais estudada.
 Q: Ela aumenta a creatina guardada no músculo, que é combustível de esforço curto e forte.
 F: kreider-2017, burke-2023
@@ -45,7 +45,7 @@ V: creatina
 
 ## whey
 T: Preciso de whey?
-P: whey é necessario | preciso tomar whey | whey ou comida | qual whey comprar | whey funciona | posso trocar whey por ovo | sem whey da pra crescer | quando tomar whey | whey antes ou depois | whey isolado ou concentrado | hipercalorico vale a pena | trocar refeição por whey | whey no lugar da janta | whey engorda | tomar whey sem treinar | qual o melhor suplemento pra comprar | diferença do whey pra creatina | whey ou creatina
+P: whey | whey é necessario | preciso tomar whey | whey ou comida | qual whey comprar | whey funciona | posso trocar whey por ovo | sem whey da pra crescer | quando tomar whey | whey antes ou depois | whey isolado ou concentrado | hipercalorico vale a pena | trocar refeição por whey | whey no lugar da janta | whey engorda | tomar whey sem treinar | qual o melhor suplemento pra comprar | diferença do whey pra creatina | whey ou creatina
 R: Não precisa. Whey é só um jeito prático de completar a proteína do dia. Se a comida já dá conta, ele não acrescenta nada. A hora exata em volta do treino pesa pouco.
 F: issn-2017, morton-2018
 H: prot
@@ -71,7 +71,7 @@ V: whey, creatina
 
 ## pre-treino
 T: Pré-treino
-P: pre treino funciona | pre treino faz mal | posso tomar pre treino | qual pre treino | pre treino da taquicardia | preciso de pre treino | cafeina melhora o treino | cafe antes de treinar ajuda | energetico antes do treino
+P: pre treino | pre treino funciona | pre treino faz mal | posso tomar pre treino | qual pre treino | pre treino da taquicardia | preciso de pre treino | cafeina melhora o treino | cafe antes de treinar ajuda | energetico antes do treino
 R: A cafeína dele melhora um pouco o desempenho de muita gente, e o efeito muda bastante entre pessoas. O problema é a dose alta: ela pede umas 13 horas de distância da cama. Um café resolve com menos risco. Se dá palpitação ou ansiedade, não use.
 F: guest-2021, gardiner-2023
 H: cafe
@@ -87,7 +87,7 @@ V: emagrecer, autoestima
 
 ## anabolizante
 T: Anabolizante
-P: tomar bomba | quero ciclar | qual ciclo tomar | trembolona | durateston | oxandrolona | testosterona injetavel | esteroide | anabolizante faz mal | posso usar anabolizante | deca | stanozolol | chip hormonal | sarms | gh pra crescer | tomo anabolizante | bomba seca
+P: bomba | anabolizante | tomar bomba | quero ciclar | qual ciclo tomar | trembolona | durateston | oxandrolona | testosterona injetavel | esteroide | anabolizante faz mal | posso usar anabolizante | deca | stanozolol | chip hormonal | sarms | gh pra crescer | tomo anabolizante | bomba seca
 R: Não oriento uso, dose nem ciclo. Quem usou teve 3 vezes mais infarto e quase 9 vezes mais doença do músculo do coração, em 11 anos de acompanhamento. Se você já usa, não pare nem mude sozinho: conte a um médico, sem vergonha. O meu caminho é o natural.
 Q: O estudo comparou 1.189 usuários com pessoas parecidas. Ele mostra ligação, não certeza de causa, mas a diferença é grande.
 F: windfeld-mathiasen-2025
