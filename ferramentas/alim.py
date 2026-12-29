@@ -13,7 +13,7 @@ n=lambda i,k: float(N[str(i)][k] or 0)
 L=[
 ('arroz','Arroz branco','4 colheres de sopa',100,3,'carb','',''),
 ('arroz_int','Arroz integral','4 colheres de sopa',100,1,'carb','',''),
-('macarrao','Macarrão (peso cru)','1 prato raso',80,40,'carb','gluten',''),
+('macarrao','Macarrão (peso cru)','1 prato raso',80,40,'carb','gluten ovo',''),
 ('batata','Batata cozida','1 média',140,91,'carb','',''),
 ('batata_doce','Batata-doce cozida','1 média',150,88,'carb','',''),
 ('mandioca','Mandioca cozida','1 pedaço grande',100,129,'carb','',''),
@@ -23,7 +23,7 @@ L=[
 ('tapioca','Tapioca com manteiga','1 unidade',70,551,'carb','leite','l'),
 ('aveia','Aveia em flocos','3 colheres de sopa',30,7,'carb','gluten',''),
 ('milho','Milho em conserva','4 colheres de sopa',80,45,'carb','',''),
-('pao_queijo','Pão de queijo','1 médio',50,140,'carb','leite','l'),
+('pao_queijo','Pão de queijo','1 médio',50,140,'carb','leite ovo','l'),
 ('farinha','Farinha de mandioca','2 colheres de sopa',30,122,'carb','',''),
 ('feijao','Feijão carioca','1 concha',100,561,'leg','',''),
 ('feijao_preto','Feijão preto','1 concha',100,567,'leg','',''),
@@ -80,15 +80,15 @@ L=[
 ('amendoim','Amendoim torrado','1 punhado',30,558,'gord','nozes',''),
 ('manteiga','Manteiga','1 ponta de faca',5,261,'gord','leite','l'),
 ('mel','Mel','1 colher de sopa',15,507,'extra','','l'),
-('hamburguer','Hambúrguer industrializado','1 unidade',80,417,'ultra','boi','c'),
-('coxinha','Coxinha','1 unidade',100,386,'ultra','gluten','c'),
-('pastel','Pastel de carne frito','1 unidade',90,56,'ultra','gluten boi','c'),
-('lasanha_m','Massa de lasanha cozida','1 pedaço',150,37,'carb','gluten',''),
-('biscoito','Biscoito recheado','5 unidades',65,9,'ultra','gluten leite','l'),
-('cracker','Biscoito de água e sal','5 unidades',30,13,'ultra','gluten',''),
-('bolo','Bolo pronto','1 fatia',60,17,'ultra','gluten leite ovo','l'),
-('instantaneo','Macarrão instantâneo','1 pacote',80,39,'ultra','gluten',''),
-('chocolate','Chocolate ao leite','1 barrinha',25,495,'ultra','leite','l'),
+('hamburguer','Hambúrguer industrializado','1 unidade',80,417,'ultra','boi soja','c'),
+('coxinha','Coxinha','1 unidade',100,386,'ultra','gluten leite ovo','c'),
+('pastel','Pastel de carne frito','1 unidade',90,56,'ultra','gluten boi ovo','c'),
+('lasanha_m','Massa de lasanha cozida','1 pedaço',150,37,'carb','gluten ovo',''),
+('biscoito','Biscoito recheado','5 unidades',65,9,'ultra','gluten leite soja','l'),
+('cracker','Biscoito de água e sal','5 unidades',30,13,'ultra','gluten soja',''),
+('bolo','Bolo pronto','1 fatia',60,17,'ultra','gluten leite ovo soja','l'),
+('instantaneo','Macarrão instantâneo','1 pacote',80,39,'ultra','gluten soja',''),
+('chocolate','Chocolate ao leite','1 barrinha',25,495,'ultra','leite soja nozes','l'),
 ('refri','Refrigerante de cola','1 lata',350,480,'ultra','',''),
 ('cerveja','Cerveja','1 lata',350,474,'ultra','gluten',''),
 ]
@@ -99,6 +99,6 @@ for id,nome,med,g,t,gr,tem,an in L:
 k=.26; o.insert(33,dict(id='leite',n='Leite integral',m='1 copo',g=200,t=459,gr='lat',tem=['leite'],an='l',k=round(n(459,'kcal')*k),p=round(n(459,'protein')*k,1),c=round(n(459,'carbohydrates')*k,1),l=round(n(459,'lipids')*k,1),f=0))
 # fora da TACO: valores típicos de rótulo
 o.insert(33,dict(id='pts',n='Soja texturizada (peso seco)',m='1 xícara',g=40,t=0,gr='prot',tem=['soja'],an='',k=136,p=20.8,c=13.0,l=.4,f=6.0))
-o.insert(34,dict(id='whey',n='Whey protein',m='1 dose',g=30,t=0,gr='prot',tem=['leite'],an='l',k=120,p=24.0,c=3.0,l=1.5,f=0))
+o.insert(34,dict(id='whey',n='Whey protein',m='1 dose',g=30,t=0,gr='prot',tem=['leite','soja'],an='l',k=120,p=24.0,c=3.0,l=1.5,f=0))
 grava(sys.argv[1] if len(sys.argv)>1 else APP/'alim.js','/* Alimentos: Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição, NEPA/UNICAMP, 2011. Gerado por build/alim.py.\n   k = kcal, p = proteína, c = carboidrato, l = gordura, f = fibra, por medida caseira (aproximada). t = número na TACO; 0 = valor típico de rótulo. */\nwindow.ALIM='+json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('},{','},\n{')+';\nwindow.ALI={};ALIM.forEach(a=>ALI[a.id]=a);\n')
 for a in o: 0 and print(a['id'],a['m'],a['k'],a['p'],a['c'],a['l'],a['f'],'|',F.get(str(a['t']),'rótulo'))
