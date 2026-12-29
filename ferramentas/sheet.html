@@ -1,0 +1,5 @@
+<!doctype html><body style="margin:0;background:radial-gradient(circle at 50% 40%,#15323c,#071016 70%)"><canvas id=c style="width:400px;height:400px;display:block"></canvas>
+<script src="../app/body.js"></script><script src="../app/engine.js"></script><script src="../app/poses.js"></script><script src="../app/poses_vida.js"></script><script src="../app/poses_alo.js"></script>
+<script>Motor.fixa=2;const A=new Motor.Avatar(document.getElementById('c'));A.stop();A.start=()=>{};
+window.shot=(id,ph,az,prim,sec)=>{let cl=null;if(id.startsWith('f_')){cl=1;id=id.slice(2)}if(/^[012]_/.test(id)){window.MD=+id[0];id=id.slice(2)}else window.MD=2;const p=id==='bind'?{fn:()=>({A:{u:Motor.v3.norm(BODY.J.U),f:BODY.J.U,g:[0,0,1],curl:0,e:[0,0,-1]}}),cam:{az:az||30}}:POSES[id];A.setExercise(p,true);A.setMuscles(prim,sec);A.embers=1;A.modo=window.MD==null?2:window.MD;if(az!=null)A.cam.az=az;if(cl){A.cam.c=[0,1.62,0];A.cam.d=1.0;A.cam.el=4}if(p.t){const T=p.t.reduce((a,b)=>a+b,0);A.phase=ph==.5?(p.t[0]+p.t[1]*.5)/T:ph==0?0:ph}else A.phase=ph;A.time=0;A.draw();return A.gl.getError()}
+</script>

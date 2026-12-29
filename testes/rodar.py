@@ -1,0 +1,43 @@
+"""Roda os testes e diz o que passou.
+
+    python3 testes/rodar.py rapido           testes de node, sem navegador (menos de 2 min)
+    python3 testes/rodar.py tudo             constrói, roda os de node completos e os de navegador, um por vez
+    python3 testes/rodar.py frame noite2     só os que você disser
+    python3 testes/rodar.py lista            mostra os nomes
+
+Sai com código 0 se tudo passou e 1 se algo falhou. Cada teste grava o que imprimiu em testes/saida/<nome>.log."""
+import sys,os,subprocess,time,shutil
+from pathlib import Path
+T=Path(__file__).resolve().parent; sys.path.insert(0,str(T.parent/'ferramentas')); from caminhos import RAIZ,SAIDA
+# nome: (o que confere, argumentos no modo rápido, limite em segundos)
+NODE={'test_logic':('progressão de carga',[],60),'test_volume':('rotinas e nomes',[],60),'test_guia':('guia V e segurança',[],60),'test_escala':('escalas de plantão',[],180),
+ 'test_noite':('três semanas de trabalho noturno',['rapido'],900),'movimento':('reações do avatar',[],120),'mov_ex':('exercícios e alongamentos do avatar',[],120)}
+WEB={'frame':('versão dentro do Claude',[],240),'v1':('primeira vez no app',[],420),'flow':('um treino inteiro',[],420),'perfis':('perfis especiais',[],420),'noite':('trabalho noturno',[],600),
+ 'noite2':('lembretes, backup e modo offline',[],420),'desk':('quatro telas, migração, pulseira e backup',[],600),'vida':('avatar em movimento',[],600),'todos':('todos os exercícios desenham',[],900)}
+def roda(nome,rapido=False):
+    web=nome in WEB; q,arg,lim=(WEB if web else NODE)[nome]; cmd=[sys.executable,str(T/f'{nome}.py')] if web else [shutil.which('node') or 'node',str(T/f'{nome}.js')]
+    env={**os.environ,'PYTHONUTF8':'1','PYTHONUNBUFFERED':'1'}; env.setdefault('TZ','America/Sao_Paulo'); t=time.time(); log=SAIDA/f'{nome}.log'
+    with open(log,'w',encoding='utf-8') as f:
+        try: c=subprocess.run(cmd+(arg if rapido else []),cwd=RAIZ,env=env,stdout=f,stderr=subprocess.STDOUT,timeout=lim).returncode
+        except subprocess.TimeoutExpired: c='tempo'; f.write(f'\nFALHOU: passou de {lim} s\n')
+        except FileNotFoundError as e: c='falta'; f.write(f'FALHOU: programa não encontrado: {e}\n')
+    print(f"{'passou' if c==0 else 'FALHOU'}  {nome:12} {time.time()-t:6.1f} s  {q}",flush=True)
+    if c!=0:
+        l=log.read_text(encoding='utf-8',errors='replace').splitlines(); m=[x for x in l if 'FALH' in x or 'Error' in x][:8] or l[-8:]
+        for x in m: print('          '+x[:220])
+        print('          registro:',log.relative_to(RAIZ),flush=True)
+    return c==0
+def main(a):
+    SAIDA.mkdir(parents=True,exist_ok=True)
+    if not a or a[0] in('-h','--help','ajuda'): print(__doc__); return 2
+    if a[0]=='lista':
+        for n,(q,*_) in{**NODE,**WEB}.items(): print(f"{n:12} {'navegador' if n in WEB else 'node':10} {q}")
+        return 0
+    rap=a==['rapido']; nomes=[*NODE] if rap else [*NODE,*WEB] if a==['tudo'] else [Path(x).stem for x in a]
+    ruins=[n for n in nomes if n not in NODE and n not in WEB]
+    if ruins: print('Não conheço:',', '.join(ruins),'\nUse: python3 testes/rodar.py lista'); return 2
+    t=time.time()
+    if any(n in WEB for n in nomes) and subprocess.run([sys.executable,str(RAIZ/'ferramentas'/'build.py')],cwd=RAIZ).returncode: print('FALHOU  a construção; os testes de navegador não rodaram'); return 1
+    r={n:roda(n,rap) for n in nomes}; f=[n for n in r if not r[n]]
+    print(f"\n{len(r)-len(f)} de {len(r)} passaram em {time.time()-t:.0f} s."+(f" Falharam: {', '.join(f)}." if f else '')); return 1 if f else 0
+if __name__=='__main__': sys.exit(main(sys.argv[1:]))

@@ -1,4 +1,7 @@
-FORJA: treino progressivo para naturais
+PROJETO V: guia de treino, água, alimentação, alongamento e trabalho noturno
+
+Projeto sem fins lucrativos. É um guia: não substitui médico, nutricionista,
+fisioterapeuta nem profissional de educação física.
 
 COMO INSTALAR NO IPHONE (funciona sem internet depois)
 
@@ -20,12 +23,36 @@ No iPhone
  2. Toque em Compartilhar > Adicionar à Tela de Início.
  3. Abra pelo ícone uma vez com internet. A partir daí funciona no modo avião.
 
-HUAWEI BAND
+JÁ USAVA A FORJA?
+
+Publique esta pasta no mesmo endereço, no lugar da antiga. O app encontra os
+treinos guardados e pede só os dados novos (altura, objetivo, rotina).
+Em outro endereço, use Ajustes > Backup no app antigo e restaure aqui.
+
+TRABALHA À NOITE?
+
+O V pergunta na primeira vez; depois está em Ajustes > Trabalho à noite. Informe a
+escala (12x36, 5x2, 6x1, 4x2, 6x2, 24x48, 24x72 ou variável), os horários e o tempo
+de trajeto. O app refaz sono, cochilo, comida, café e treino para cada dia. Trocou
+plantão? Toque no dia, no calendário da escala.
+
+JÁ USAVA O PROJETO V?
+
+Publique esta pasta no mesmo endereço, no lugar da antiga. Seus dados continuam lá.
+
+LEMBRETES
+
+Um site instalado não toca alarme sozinho. Em Ajustes > Lembretes no Calendário,
+o app cria um arquivo .ics; abra e adicione ao Calendário do iPhone. Para quem
+trabalha em escala, o arquivo vale por 4 semanas: depois, crie outro.
+
+HUAWEI BAND 11 PRO
 
 Ao vivo: o Safari não dá acesso ao Bluetooth para sites. Para ver os batimentos
-ao vivo, abra o mesmo endereço no navegador Bluefy (App Store, grátis), ligue
-"Transmissões de dados de FC" nos ajustes da pulseira e toque em Pulseira > Conectar.
-Se essa opção não existir na pulseira, o modelo não transmite.
+ao vivo, abra o mesmo endereço no navegador Bluefy (App Store, grátis). Na pulseira,
+abra a lista de apps > Ajustes > Transmissões de dados de FC (HR Data Broadcasts) e,
+no app, toque em Pulseira > Conectar. Deixe o Bluefy aberto e a tela acesa.
+Se a opção não aparecer, atualize a pulseira pelo Huawei Saúde.
 
 Depois do treino: Pulseira > Pelo app Saúde do iPhone mostra como montar um
 Atalho que copia os batimentos do app Saúde para cá.
@@ -36,11 +63,18 @@ para treinar, ou leve os dados de um para o outro em Ajustes > Backup.
 DADOS
 
 Tudo fica só no aparelho. Nada é enviado para servidor. Apagar o app da Tela de
-Início apaga os treinos: copie um backup antes.
+Início apaga os registros: copie um backup antes.
 
 ATUALIZAR O APP
 
 Ao trocar qualquer arquivo, mude também a versão na primeira linha do sw.js.
 Sem isso, o iPhone continua abrindo a versão antiga.
 
-Este app não substitui médico nem profissional de educação física.
+CRÉDITOS
+
+Alimentos: Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição revisada
+e ampliada, NEPA/UNICAMP, 2011.
+Malha base do avatar: MakeHuman (domínio público, CC0). Músculos, texturas,
+animações e interface feitos para o Projeto V, com apoio do Blender.
+Fontes Barlow e Saira Condensed: licença aberta OFL.
+Os estudos usados estão em Ajustes > Base científica, com o link de cada um.

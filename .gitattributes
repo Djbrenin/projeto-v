@@ -1,0 +1,8 @@
+# fim de linha do Unix em todo lugar, para a construção sair igual no Windows
+* text=auto eol=lf
+# dados de origem: nunca mexer nos bytes
+dados/** -text
+*.woff2 binary
+*.png binary
+*.npz binary
+*.xls binary

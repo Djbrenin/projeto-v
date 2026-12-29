@@ -1,0 +1,3 @@
+/* O mesmo que movimento.js, para cada exercício e alongamento. */
+const M=require('./movimento.js');require('vm').runInThisContext(require('fs').readFileSync((process.env.SRC||require('path').join(__dirname,'..','app')+'/')+'poses_alo.js','utf8'));
+for(const id of Object.keys(POSES)){const p=POSES[id];if(!p||p.uma||p.vivo||typeof p!=='object'||Array.isArray(p)||id==='idle')continue;const T=p.per||(p.t||[2,.3,1.2,.3]).reduce((a,b)=>a+b,0);const L=console.log;let o=[];console.log=x=>o.push(x);M.roda(id,T*2+1,[[0,a=>a.setExercise(p,true)]]);console.log=L;for(const x of o)if(!/suave/.test(x))console.log(x.slice(0,420))}
