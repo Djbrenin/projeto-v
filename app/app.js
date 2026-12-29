@@ -45,8 +45,18 @@ function junta(d){
     if(ex.length)o.atual={...s,ex,nome:String(s.nome||'Treino'),ini:nr(s.ini,Date.now()),i:int(s.i,0,ex.length-1,0),semana:nr(s.semana),ciclo:nr(s.ciclo),rest:ehObj(s.rest)&&['t0','d','ate'].every(k=>ehNum(s.rest[k]))?s.rest:null,fc:ehObj(s.fc)&&['s','n','max'].every(k=>ehNum(s.fc[k]))?s.fc:undefined};else perdeu++}else if(d.atual!=null)perdeu++;
   return o}
 /* grava na hora: o iPhone pode fechar o app a qualquer momento */
-let semGravar=false;/* true enquanto a última gravação falhou */
-function salva(){let ok=false;try{if(semCopia==null||guarda(semCopia)){localStorage.setItem(CH,JSON.stringify(S));ok=true}}catch(e){}if(ok!==!semGravar){semGravar=!ok;faixa()}return ok}
+let semGravar=false,gravado=null;/* semGravar: a última gravação falhou. gravado: o texto que esta aba leu ou gravou por último */
+try{gravado=localStorage.getItem(CH)}catch(e){}
+function salva(){let ok=false;try{if(semCopia==null||guarda(semCopia)){const r=localStorage.getItem(CH);if(r!==null&&r!==gravado)mistura(r);const t=JSON.stringify(S);localStorage.setItem(CH,t);gravado=t;ok=true}}catch(e){}if(ok!==!semGravar){semGravar=!ok;faixa()}return ok}
+/* outra aba gravou no meio: junta as duas mudanças em vez de cobrir a dela */
+function mistura(r){let d=null,b=null;try{d=JSON.parse(r)}catch(e){}if(!ehObj(d)){guarda(r);return}try{b=JSON.parse(gravado)}catch(e){}S=une(ehObj(b)?b:L.novo(),S,junta(d))}
+function sincroniza(){let r=null;try{r=localStorage.getItem(CH)}catch(e){}if(r===null||r===gravado)return;const novoP=!S.perfil,at=JSON.stringify(S.atual);mistura(r);gravado=r;
+  if(!S.perfil)return;if(novoP){casca();vai('hoje');return}
+  if($('#pn')){if(!S.atual){recusa();toast('Este treino terminou em outra aba.')}else if(at!==JSON.stringify(S.atual))corre()}
+  else if(!folha&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName))redesenha()}
+addEventListener('storage',e=>{if(e.key!==null&&e.key!==CH)return;let r='';try{r=localStorage.getItem(CH)}catch(x){}
+  if(r===null&&S.perfil){/* "Apagar todos os dados" na outra aba vale aqui também */S=L.novo();gravado=null;fecha();sai();criar();toast('Os dados foram apagados em outra aba.')}else sincroniza()});
+for(const v of['pageshow','focus'])addEventListener(v,()=>sincroniza());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sincroniza()});
 /* navegador que bloqueia a gravação: avisa já na abertura, antes de a pessoa registrar qualquer coisa */
 try{localStorage.setItem(CHC+'0','1');localStorage.removeItem(CHC+'0')}catch(e){semGravar=true}
 /* faixa no alto da tela enquanto nada estiver sendo guardado. Fica por cima das telas cheias e só sai quando a gravação volta */
@@ -59,7 +69,8 @@ const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?
 /* une */
 /* junta o que duas cópias dos dados mudaram a partir da mesma base: b = como estava, m = daqui, d = de lá. Mudança de um lado só vale;
    nos dois, vale a daqui. Altera m no lugar, porque telas abertas guardam pedaços dele */
-const igual=(a,b)=>JSON.stringify(a)===JSON.stringify(b),marca=x=>ehObj(x)?x.ts??x.id??x.t:Array.isArray(x)?x[0]:x;
+const chato=x=>JSON.stringify(x,(k,v)=>ehObj(v)?Object.fromEntries(Object.entries(v).sort()):v||undefined);/* sem ordem de campo, e vazio = ausente: junta() completa campos */
+const igual=(a,b)=>chato(a)===chato(b),marca=x=>ehObj(x)?x.ts??x.id??x.t:Array.isArray(x)?x[0]:x;
 function une(b,m,d){
   if(!m||!d||typeof m!=='object'||typeof d!=='object'||Array.isArray(m)!==Array.isArray(d))return igual(m,b)?d:m;
   if(!Array.isArray(m)){const B=ehObj(b)?b:{};for(const k of new Set([...Object.keys(m),...Object.keys(d)])){
