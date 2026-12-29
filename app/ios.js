@@ -61,10 +61,11 @@ function enfeita(s){const a=$('#iosb',s);if(a)pintaAjuda(a);const r=$('#rb_',s);
 function escolhe(alvo){const l=doc.createElement('label');l.className='btn sec arq';l.textContent='Escolher arquivo de backup';const i=doc.createElement('input');i.type='file';i.accept='.json,.txt,application/json,text/plain';i.className='sovoz';i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;if(f.size>2e7)return A.toast('Esse arquivo é grande demais para ser um backup.');try{alvo.value=await f.text();A.toast('Arquivo lido. Toque em Restaurar backup.')}catch(e){A.toast('Não consegui ler esse arquivo.')}};l.append(i);return l}
 
 /* gesto de voltar (borda do iPhone, botão do Android): fecha a camada de cima em vez de sair do app */
-const temHist=!EMB&&!nativo()&&!!history.pushState;let guarda=false,pend=0;
-function sinc(){if(!temHist||pend||!A)return;const{f,s}=abertas(),quer=!!(f||s);
+const temHist=!EMB&&!nativo()&&!!history.pushState;let guarda=false,pend=0,folga=0;
+function sinc(){if(!temHist||pend||!A)return;const{f,s}=abertas(),quer=!!(f||s);clearTimeout(folga);folga=0;
   if(quer&&!guarda){try{history.pushState({pv:1},'');guarda=true}catch(e){}}
-  else if(!quer&&guarda){pend=setTimeout(()=>{pend=0;guarda=!!(history.state&&history.state.pv);sinc()},700);history.back()}}
+  /* fechou tudo: tira a entrada extra só depois de um respiro, porque quase sempre outra camada abre em seguida */
+  else if(!quer&&guarda)folga=setTimeout(()=>{folga=0;const a=abertas();if(a.f||a.s||!guarda||pend)return;pend=setTimeout(()=>{pend=0;guarda=!!(history.state&&history.state.pv);sinc()},900);history.back()},900)}
 function voltou(){if(pend){clearTimeout(pend);pend=0;guarda=!!(history.state&&history.state.pv);sinc();return}
   guarda=!!(history.state&&history.state.pv);if(guarda){sinc();return}
   const{f,s}=abertas();if(s)$('.pega',s).click();else if(f){const v=$('[data-vt]',f);if(v&&v.offsetParent)v.click();else{const b=$('.top .ico[data-a]',f)||$('[data-a=fim]',f);if(b)b.click()}}
