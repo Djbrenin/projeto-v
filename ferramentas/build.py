@@ -1,13 +1,18 @@
 """Constrói o app a partir de app/ e grava em entrega/.
 
-    python3 ferramentas/build.py
+    python3 ferramentas/build.py             menor possível, com o esbuild
+    python3 ferramentas/build.py --legivel   sem reduzir, para depurar (o que sai é o texto de app/)
+
+O esbuild é opcional: sem ele a entrega sai igual, só que uns 35 KB maior. Para instalar, na raiz do projeto:
+    npm install --no-save esbuild@0.28.2
 
   entrega/artifact/          versão que abre dentro do Claude (sem service worker, Bluetooth nem download)
   entrega/projeto-v/         o app de verdade (PWA)
   entrega/projeto-v-app.zip  o mesmo, compactado
+  entrega/mapas/             mapas para ler erros da versão reduzida (não vão para o app)
 """
-import base64,shutil,os,re,hashlib,zipfile
-from caminhos import APP,FONTES,ICONES,ENTREGA,le,grava
+import base64,shutil,os,re,sys,hashlib,zipfile,subprocess
+from caminhos import APP,FONTES,ICONES,ENTREGA,RAIZ,principal,le,grava
 import arte
 b=lambda p:base64.b64encode(p.read_bytes()).decode()
 ff=''.join(f"@font-face{{font-family:'{n}';font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{b(FONTES/(f+'.woff2'))}) format('woff2')}}\n" for n,w,f in(('Barlow',500,'b500'),('Barlow',600,'b600'),('Saira Condensed',500,'s500'),('Saira Condensed',600,'s600')))
@@ -16,6 +21,20 @@ css=le(APP/'style.css').replace('/*FONTES*/',ff).replace('/*ARTE*/',arte.css)
 JS=['body.js','engine.js','poses.js','poses_vida.js','poses_alo.js','alim.js','data.js','logic.js','nutri.js','escala.js','along.js','guia.js','ia_base.js','ia.js','ios.js','app.js','malha.js','thumbs.js']
 # entram dentro de app.js, no marcador /*TELAS*/
 TELAS=['telas.js','telas_noite.js','telas_ia.js']
+PRONTOS={'malha.js','thumbs.js'}   # já vêm compactados
+def esbuild():
+    for d in(RAIZ,principal()):
+        if e:=shutil.which('esbuild',path=str(d/'node_modules'/'.bin')): return e
+    return shutil.which('esbuild')
+def reduz(pasta):
+    """Tira espaços e encurta nomes internos. Os nomes globais (BODY, Motor, EX, PV...) ficam como estão. Nada muda se o esbuild faltar ou reclamar."""
+    e=None if '--legivel' in sys.argv else esbuild()
+    if not e: return False
+    m=ENTREGA/'mapas'; shutil.rmtree(m,ignore_errors=True); fs=[f for f in JS if f not in PRONTOS]+['style.css']
+    r=subprocess.run([e,*fs,'--minify','--target=safari16','--charset=utf8','--sourcemap=external',f'--outdir={m}','--log-level=error'],cwd=pasta,capture_output=True,text=True,encoding='utf-8')
+    if r.returncode: print('AVISO: esbuild falhou; a entrega sai sem reduzir.\n'+r.stderr[:600]); return False
+    for f in fs: shutil.move(m/f,pasta/f)
+    return True
 html=le(APP/'index.html')
 assert re.findall(r'<script src="([^"]+)"',html)==JS,'a lista de scripts de app/index.html não bate com JS'
 _arq=set(re.findall(r"'([^']+)'",re.search(r'const ARQ=\[(.*?)\]',le(APP/'sw.js'),re.S)[1]))
@@ -25,7 +44,7 @@ for d,is_pwa in(('artifact',0),('projeto-v',1)):
     o=ENTREGA/d; shutil.rmtree(o,ignore_errors=True); os.makedirs(o,exist_ok=True)
     for j in JS: shutil.copyfile(APP/j,o/j)
     a=le(APP/'app.js'); assert a.count('/*TELAS*/')==1,'app.js precisa de um marcador /*TELAS*/'; grava(o/'app.js',a.replace('/*TELAS*/',''.join(le(APP/t) for t in TELAS)))
-    grava(o/'style.css',css)
+    grava(o/'style.css',css); curto=reduz(o)
     h=html.replace('<!--PWA-->',pwa if is_pwa else '')
     if is_pwa: h=h.replace([l for l in h.splitlines() if 'claude:search' in l][0]+'\n','<meta name="description" content="Guia de treino, água, alimentação, alongamento e trabalho noturno, com avatar 3D. Funciona sem internet.">\n')
     grava(o/'index.html',h)
@@ -38,4 +57,4 @@ for d,is_pwa in(('artifact',0),('projeto-v',1)):
 P=ENTREGA/'projeto-v'; shutil.copyfile(APP/'LEIA-ME.txt',P/'LEIA-ME.txt')
 with zipfile.ZipFile(ENTREGA/'projeto-v-app.zip','w',zipfile.ZIP_DEFLATED) as z:
     for f in sorted(os.listdir(P)): z.write(P/f,'projeto-v/'+f)
-print({d:sum(f.stat().st_size for f in (ENTREGA/d).iterdir())//1024 for d in('artifact','projeto-v')},'KB em',ENTREGA)
+print('reduzido com esbuild' if curto else 'sem reduzir',{d:sum(f.stat().st_size for f in (ENTREGA/d).iterdir())//1024 for d in('artifact','projeto-v')},'KB em',ENTREGA)
