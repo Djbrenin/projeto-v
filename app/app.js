@@ -188,7 +188,7 @@ function comeca(){
     if(rec){abre(`<h2>Vida baixa: ${v.v} de 100</h2><p>${v.alta?'Sua FC de repouso está acima do seu normal e o':'O'} check-in pede calma. O modo recuperação tira uma série de cada exercício e deixa mais uma repetição na reserva.</p><button class="btn" data-r="1">Treinar em modo recuperação</button><button class="btn sec" data-r="0">Treinar normal</button><p class="mut sm">Se estiver com febre, dor no peito ou tontura, não treine.</p>`).addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)go(b.dataset.r==='1')})}else go(false)};
   dia().check?ini():checkin(ini);
 }
-const recusa=()=>{clearInterval(rT);rT=null;acesa(false);sai();vai(aba,true)};
+const recusa=()=>{clearInterval(rT);rT=null;acesa(false);if(S.atual){paraCrono();salva()}sai();vai(aba,true)};
 function corre(){acesa(true);const s=S.atual;if(!s)return;const x=s.ex[s.i],e=EXI[x.id];
   const t=tela(`${cab(esc(s.nome),'pausa-treino')}
    <div class="pips">${s.ex.map((y,i)=>{const f=y.sets.length/y.n;return`<button data-a="pip" data-i="${i}" aria-label="${EXI[y.id].nome}" class="${i===s.i?'a':f>=1?'f':f?'p':''}" style="--w:${f*100}%"><i></i></button>`}).join('')}</div>
@@ -223,12 +223,14 @@ function conclui(){const s=S.atual,x=leCampos(),e=EXI[x.id];if(x.kg==null&&e.inc
   if(x.cr){x.cr=null;clearInterval(cT)}const q={kg:x.kg||0,r:x.r,rir:e.tipo==='tempo'?x.rir:x.rv==null?x.rir:x.rv};x.sets.push(q);x.rv=null;x.aj='';const a=x.sets.length<x.n&&L.ajuste(x,q);x.r=Math.max(x.lo,Math.min(x.hi,x.r));if(a){x.kg=a.kg;x.aj=a.txt+' Sugestão: '+fmt(a.kg)+' kg.'}
   const ult=s.ex.every(y=>y.sets.length>=y.n);s.rest=ult?null:{t0:Date.now(),d:x.d,ate:Date.now()+x.d*1000};salva();
   if(x.sets.length>=x.n)$$('.pips button')[s.i].className='a f';painel();const pn=$('#pn');if(pn&&innerWidth<820)pn.scrollIntoView({block:'nearest',behavior:parado?'auto':'smooth'})}
+/* o cronômetro é do exercício que o ligou: sair dele, pausar ou trocar para a contagem e guarda os segundos */
+function paraCrono(){clearInterval(cT);cT=null;if(S.atual)for(const y of S.atual.ex)if(y.cr){y.r=Math.max(1,Math.round((Date.now()-y.cr)/1000));y.cr=null}}
 let cT=null;function crono(){const x=S.atual.ex[S.atual.i];som();if(x.cr){clearInterval(cT);x.r=Math.max(1,Math.round((Date.now()-x.cr)/1000));x.cr=null;painel()}else{x.cr=Date.now();painel();cT=setInterval(()=>{const i=$('#rp');if(!i){clearInterval(cT);return}const v=Math.floor((Date.now()-x.cr)/1000);i.value=v;if(v===x.hi)bip([[880,.15],[1180,.25]])},200)}}
 function proximo(){const s=S.atual;s.rest=null;let i=s.i+1;while(i<s.ex.length&&s.ex[i].sets.length>=s.ex[i].n)i++;if(i>=s.ex.length)i=s.ex.findIndex(y=>y.sets.length<y.n);if(i<0)return termina();s.i=i;salva();corre()}
 function trocar(){const s=S.atual,x=s.ex[s.i],e=EXI[x.id],casa=S.perfil.local==='casa',us=new Set(s.ex.map(y=>y.id));
   const pode=o=>!casa||!/Barra|Máquina|Cabo/.test(o.equip)||o.id==='panturrilha';const l=[...new Set([...e.alt,...EX.filter(o=>o.id!==e.id&&o.prim.some(m=>e.prim.includes(m))).map(o=>o.id)])].filter(i=>!us.has(i)&&pode(EXI[i])).slice(0,7);
   const fez=x.sets.length;const w=abre(`<h2>Trocar ${e.nome.toLowerCase()}</h2>${fez?`<p>${fez===1?'A série já feita fica guardada':`As ${fez} séries já feitas ficam guardadas`} no treino. O novo entra logo depois.</p>`:''}<label class="chk"><input type="checkbox" id="semp">Usar sempre no lugar deste exercício</label><ul class="exs">${l.map(i=>linhaEx(i,'',EXI[i].equip)).join('')}</ul>${l.length?'':'<p>Não há outro exercício para este músculo com o que você tem.</p>'}<button class="btn sec" data-fecha>Manter este</button>`);miniaturas(w);
-  w.addEventListener('click',ev=>{const b=ev.target.closest('[data-id]');if(!b)return;ev.stopPropagation();const id=b.dataset.id,n=EXI[id];if($('#semp').checked)S.trocas[x.id]=id;const y={id,n:Math.max(1,(x.n0||x.n)-fez),lo:n.r[0],hi:n.r[1],rir:x.rir,d:n.d,leveSem:x.leveSem,sets:[]};const g=L.sugere(S,y);y.kg=g.kg;y.r=g.r;y.dica=g.txt;if(fez){/* fecha com o que foi feito e soma o novo com as séries que faltam */x.n=fez;delete x.n0;s.ex.splice(++s.i,0,y)}else s.ex[s.i]=y;s.rest=null;salva();fecha();corre()})}
+  w.addEventListener('click',ev=>{const b=ev.target.closest('[data-id]');if(!b)return;ev.stopPropagation();paraCrono();const id=b.dataset.id,n=EXI[id];if($('#semp').checked)S.trocas[x.id]=id;const y={id,n:Math.max(1,(x.n0||x.n)-fez),lo:n.r[0],hi:n.r[1],rir:x.rir,d:n.d,leveSem:x.leveSem,sets:[]};const g=L.sugere(S,y);y.kg=g.kg;y.r=g.r;y.dica=g.txt;if(fez){/* fecha com o que foi feito e soma o novo com as séries que faltam */x.n=fez;if(!(fez>=x.n0))delete x.n0;s.ex.splice(++s.i,0,y)}else s.ex[s.i]=y;s.rest=null;salva();fecha();corre()})}
 function termina(){
   const s=S.atual,fe=s.ex.reduce((a,x)=>a+x.sets.length,0);clearInterval(rT);rT=null;clearInterval(cT);
   if(!fe){S.atual=null;salva();recusa();toast('Treino descartado, sem séries registradas.');return}
@@ -335,7 +337,7 @@ const A={
   fil(b){fil=b.dataset.v;vai('exercicios',true)},
   tocar(b){if(!av)return;av.playing=!av.playing;b.innerHTML=av.playing?IC.pausa:IC.play},vista(b){av&&av.view(+b.dataset.v)},
   'pausa-treino'(){const w=abre('<h2>Sair do treino?</h2><p>As séries já feitas ficam guardadas.</p><button class="btn" data-x="p">Pausar e voltar depois</button><button class="btn sec" data-x="t">Terminar agora</button><button class="btn sec" data-x="d">Descartar treino</button><button class="lk" data-fecha>Continuar treinando</button>');w.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;fecha();if(b.dataset.x==='p')recusa();else if(b.dataset.x==='t')termina();else conf('Descartar este treino?','As séries registradas hoje serão apagadas.','Descartar',()=>{S.atual=null;salva();recusa()})})},
-  pip(b){leCampos();S.atual.i=+b.dataset.i;S.atual.rest=null;salva();corre()},troca:trocar,conclui,crono,prox:proximo,termina,
+  pip(b){leCampos();paraCrono();S.atual.i=+b.dataset.i;S.atual.rest=null;salva();corre()},troca:trocar,conclui,crono,prox:proximo,termina,
   extra(){const x=S.atual.ex[S.atual.i];x.n0=x.n0||x.n;x.n++;S.atual.rest=null;salva();toast('Séries além do plano não dão experiência extra.');S.atual.rest=null;painel()},
   refaz(b){const x=S.atual.ex[S.atual.i],[q]=x.sets.splice(+b.dataset.i,1);x.kg=q.kg;x.r=q.r;x.rv=q.rir;x.aj='';S.atual.rest=null;salva();painel()},
   'kg-'(){const x=leCampos(),e=EXI[x.id],i=L.incDe(e,(x.kg||0)-.01)||2.5;x.kg=Math.max(0,(x.kg||0)-i);painel()},'kg+'(){const x=leCampos(),e=EXI[x.id],i=L.incDe(e,x.kg||0)||2.5;x.kg=(x.kg||0)+i;painel()},

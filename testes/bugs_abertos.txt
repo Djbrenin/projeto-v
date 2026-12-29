@@ -8,7 +8,6 @@
 4 | A | Sinal de alerta de saúde não trava treino nem cardio forte
 5 | A | Urina com sangue ou escura recebe a meta de água
 6 | A | Caloria na tela de quem não deve ver número
-11 | B | Cronômetro da prancha escreve nas repetições de outro exercício
 12 | B | Peso e gráfico de água trocam de dia para quem dorme depois da meia-noite
 13 | B | Atualização troca os arquivos com o app aberto, sem perguntar
 14 | B | Sinal sonoro agendado com o áudio parado toca atrasado
@@ -19,7 +18,6 @@
 22 | B | "Volte para 50 kg" para quem já usa 50 kg: a carga não desce, nem na semana leve
 23 | B | "Usar sempre" não pega quando o exercício já era uma troca
 24 | B | Toque duplo em Concluir série pula o descanso
-25 | B | Prancha pausada e retomada grava minutos de prancha
 26 | B | Pulseira desligada durante a reconexão volta a ligar sozinha
 27 | B | Editar a idade para menos de 18 mantém o caminho da noite
 28 | B | "1,5" ou "1.500" na água registra 2 ml
