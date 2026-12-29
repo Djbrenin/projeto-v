@@ -16,9 +16,13 @@ function nSeries(nivel,semana,e){
   if(leve(semana))n=2;return n;
 }
 const rirAlvo=(nivel,semana)=>NIVEL[nivel].rir[semana-1];
+/* trocas "usar sempre". Um exercício trocado pode ser trocado de novo: segue até o último. Para em exercício que já é do plano, porque a troca dele é de outro lugar */
+const doPlano=(p,x)=>p.nivel==='ini'&&p.local==='academia'?(TROCA_INI[x]||x):x,nativos=p=>new Set(ROTINAS[p.local][p.dias].flatMap(r=>r[1]).map(x=>doPlano(p,x)));
+function trocado(S,y,nat){const t=S.trocas,v=new Set([y]);nat=nat||nativos(S.perfil);let k=y;while(t[k]&&EXI[t[k]]&&!v.has(t[k])&&(k===y||!nat.has(k))){k=t[k];v.add(k)}return k}
+function trocaSempre(S,de,para){const t=S.trocas,nat=nativos(S.perfil),l=Object.keys(t).filter(k=>trocado(S,k,nat)===de);if(!l.length||nat.has(de))l.push(de);for(const k of l)if(k===para)delete t[k];else t[k]=para}
 function idsDaSessao(S,k){
-  const p=S.perfil,[nome,xs]=ROTINAS[p.local][p.dias][k%p.dias];
-  return{nome,ids:xs.map(x=>{let y=p.nivel==='ini'&&p.local==='academia'?(TROCA_INI[x]||x):x;return S.trocas[y]&&EXI[S.trocas[y]]?S.trocas[y]:y}).filter((x,i,a)=>a.indexOf(x)===i)};
+  const p=S.perfil,[nome,xs]=ROTINAS[p.local][p.dias][k%p.dias],nat=nativos(p);
+  return{nome,ids:xs.map(x=>trocado(S,doPlano(p,x),nat)).filter((x,i,a)=>a.indexOf(x)===i)};
 }
 function sessao(S,k,opt){
   const p=S.perfil,sem=S.plano.semana,{nome,ids}=idsDaSessao(S,k),rec=opt&&opt.recupera;
@@ -98,5 +102,5 @@ function leFC(txt){const o=[];for(const l of String(txt).split(/[\n;]+/)){const 
     const br=l.match(/(\d{1,2})\/(\d{1,2})\/(\d{4}),?\s+(\d{1,2}):(\d{2})\D+?(\d{2,3})(?:[.,]\d+)?\s*(?:bpm|\S*\/min)?\s*$/i);if(br){const t=+new Date(+br[3],br[2]-1,+br[1],+br[4],+br[5]);const b=+br[6];if(b>=30&&b<=230)o.push({ts:t,bpm:b});continue}
     const n=l.trim().match(/^(\d{2,3})(?:[.,]\d+)?\s*(?:bpm)?$/i);if(n&&+n[1]>=30&&+n[1]<=230)o.push({ts:null,bpm:+n[1]})}return o}
 const fmt=n=>n==null?'–':(Math.round(n*100)/100).toString().replace('.',',');
-window.L={DIA,dkey,novo,NIVEL,SEMANAS,leve,nSeries,rirAlvo,idsDaSessao,sessao,hist,e1rm,melhor,sugere,ajuste,aquece,volume,volumePlano,xpDia,xpTreino,xpCardio,xpAlong,xpTotal,nivelDe,titulo,proxTit,recordes,atributos,vida,fcrBase,descansar,fcmax,ZONAS,zona,intens,cardioSemana,leFC,fmt,arred,incDe,semanasCheias};
+window.L={trocado,trocaSempre,DIA,dkey,novo,NIVEL,SEMANAS,leve,nSeries,rirAlvo,idsDaSessao,sessao,hist,e1rm,melhor,sugere,ajuste,aquece,volume,volumePlano,xpDia,xpTreino,xpCardio,xpAlong,xpTotal,nivelDe,titulo,proxTit,recordes,atributos,vida,fcrBase,descansar,fcmax,ZONAS,zona,intens,cardioSemana,leFC,fmt,arred,incDe,semanasCheias};
 })();
