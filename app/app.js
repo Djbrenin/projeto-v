@@ -7,9 +7,35 @@ const {fmt,DIA,dkey}=L;
 const EMBUTIDO=(()=>{try{return self!==top}catch(e){return true}})();
 /* ---------- estado ---------- */
 const CH='projetov.v1',CH0='forja.v1';/* CH0: dados da versão antiga, chamada Forja */
-let S=L.novo(),podeSalvar=true;
+const ehNum=x=>typeof x==='number'&&isFinite(x),ehObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),tem=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+let S=L.novo(),podeSalvar=true,perdeu=0;
 try{const t=localStorage.getItem(CH)||localStorage.getItem(CH0);if(t)S=junta(JSON.parse(t))}catch(e){podeSalvar=false}
-function junta(d){const n=L.novo(),o=Object.assign(n,d);o.prefs=Object.assign(L.novo().prefs,d.prefs);o.guia=Object.assign(L.novo().guia,d.guia);return o}
+/* deixa qualquer estado com o formato que as telas esperam: campo ausente ou nulo vira o padrão, texto com número vira número e
+   registro sem conserto fica de fora ("perdeu" conta quantos). Campo desconhecido passa: pode ser de uma versão mais nova */
+function junta(d){
+  const n=L.novo(),o={...n,...d},nr=(x,p)=>ehNum(x)?x:typeof x==='string'&&x.trim()&&isFinite(x)?+x:p,lim=(x,a,b,p)=>{const v=nr(x);return v>=a&&v<=b?v:p},int=(x,a,b,p)=>Math.floor(lim(x,a,b,p)),
+    mapa=x=>{if(ehObj(x))return x;if(x!=null)perdeu++;return{}},lista=(x,f)=>{if(!Array.isArray(x)){if(x!=null)perdeu++;return[]}const r=[];for(const i of x){const v=ehObj(i)?f(i):null;v?r.push(v):perdeu++}return r},
+    serie=q=>nr(q.r)==null?null:{...q,kg:nr(q.kg,0),r:nr(q.r),rir:nr(q.rir)},exerc=x=>typeof x.id!=='string'?null:{...x,n:nr(x.n),rir:nr(x.rir),sets:lista(x.sets,serie)};
+  o.prefs={...n.prefs,...mapa(d.prefs)};o.trocas=Object.fromEntries(Object.entries(mapa(d.trocas)).filter(e=>typeof e[1]==='string'));
+  o.guia={...n.guia,...mapa(d.guia)};o.guia.kcalAj=lim(o.guia.kcalAj,-200,300,0);o.guia.avSono=nr(o.guia.avSono,0);if(typeof o.guia.rev!=='string')o.guia.rev=null;if(!tem(G.FOCO,o.guia.foco))o.guia.foco=null;
+  o.treinos=lista(d.treinos,t=>{const ts=nr(t.ts);return ts==null?null:{...t,ts,ini:nr(t.ini,ts-36e5),nome:String(t.nome||'Treino'),xp:nr(t.xp,0),ex:lista(t.ex,exerc),fc:ehObj(t.fc)&&nr(t.fc.med)!=null?{med:nr(t.fc.med),max:nr(t.fc.max,nr(t.fc.med))}:undefined}});
+  o.cardio=lista(d.cardio,c=>nr(c.ts)==null||nr(c.min)==null?null:{...c,ts:nr(c.ts),min:nr(c.min),modo:['base','tiro','livre'].includes(c.modo)?c.modo:'livre',lev:nr(c.lev),mod:nr(c.mod),vig:nr(c.vig),fc:nr(c.fc)});
+  o.corpo=lista(d.corpo,c=>nr(c.ts)==null||nr(c.kg)==null?null:{...c,ts:nr(c.ts),kg:nr(c.kg)});o.fcr=lista(d.fcr,c=>nr(c.ts)==null||nr(c.bpm)==null?null:{...c,ts:nr(c.ts),bpm:nr(c.bpm)});
+  o.along=lista(d.along,r=>nr(r.ts)==null||nr(r.min)==null?null:{...r,ts:nr(r.ts),min:nr(r.min),rot:String(r.rot||''),mus:Object.fromEntries(Object.entries(ehObj(r.mus)?r.mus:{}).filter(e=>tem(MUSCULOS,e[0])&&ehNum(e[1])))});
+  o.meus=lista(d.meus,a=>typeof a.id!=='string'||!/^m[a-z0-9]+$/.test(a.id)||nr(a.k)==null?null:{...a,n:String(a.n||'Alimento'),m:String(a.m||'1 porção'),g:nr(a.g,0),gr:'meu',meu:1,tem:[],an:'',k:nr(a.k),p:nr(a.p,0),c:nr(a.c,0),l:nr(a.l,0),f:nr(a.f,0)});
+  o.diario={};for(const[k,v]of Object.entries(mapa(d.diario))){if(v==null)continue;if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!ehObj(v)){perdeu++;continue}const y=o.diario[k]={...v},c=y.check;
+    if(c!=null){const q=ehObj(c)?{...c,sono:lim(c.sono,0,24),dor:int(c.dor,0,3),energia:int(c.energia,0,5)}:{};if(q.sono!=null&&q.dor>=0&&q.energia>=0)y.check=q;else{delete y.check;perdeu++}}
+    if('agua'in y)y.agua=lista(y.agua,a=>nr(a.t)==null||nr(a.ml)==null?null:{...a,t:nr(a.t),ml:nr(a.ml)});if('nt'in y)y.nt=mapa(y.nt);
+    if('com'in y){const m=mapa(y.com);y.com={};for(const r in m){const z=m[r];if(z==null)continue;if(!ehObj(z)){perdeu++;continue}const w=y.com[r]={...z,t:nr(z.t,0)};for(const l of['its','pr'])if(l in w&&!Array.isArray(w[l]))delete w[l];if(w.its)w.its=w.its.filter(i=>Array.isArray(i)&&typeof i[0]==='string'&&nr(i[1])!=null).map(i=>[i[0],nr(i[1])]);if(w.pr)w.pr=w.pr.filter(i=>typeof i==='string')}}}
+  /* perfil: sem idade ou sem peso não dá para guiar ninguém, então volta ao cadastro; o resto tem padrão ou é perguntado de novo */
+  o.perfil=null;if(ehObj(d.perfil)){const p={...d.perfil},um=(v,t,z)=>tem(t,v)?v:z;p.idade=int(p.idade,13,95);p.peso=lim(p.peso,30,300,o.corpo.length?lim(o.corpo[o.corpo.length-1].kg,30,300):undefined);
+    if(p.idade>=13&&p.peso){p.nome=String(p.nome||'Aventureiro');p.nivel=um(p.nivel,L.NIVEL,'ini');p.local=um(p.local,ROTINAS,'academia');p.dias=nr(p.dias);if(!tem(ROTINAS[p.local],p.dias))p.dias=3;p.altura=lim(p.altura,120,230);p.sexo=['m','f','x'].includes(p.sexo)?p.sexo:undefined;p.objetivo=um(p.objetivo,N.OBJ);p.rotina=um(p.rotina,N.ROT);p.clima=um(p.clima,N.CLIMA);p.dieta=um(p.dieta,N.DIETA,'tudo');p.evita=(Array.isArray(p.evita)?p.evita:[]).filter(x=>tem(N.EVITA,x));
+      for(const k of['acorda','dorme','treinoH'])if(typeof p[k]!=='string'||!/^\d{1,2}:\d{2}$/.test(p[k])||N.hm(p[k])>=1440)p[k]=undefined;p.escala=TN.limpa(p.escala);if(!p.escala||p.idade<18||!TN.valido(p)){if(p.turno==='noite')p.turno=undefined;delete p.escala}o.perfil=p}else perdeu++}else if(d.perfil!=null)perdeu++;
+  const pl=mapa(d.plano);o.plano={...pl,ciclo:int(pl.ciclo,1,9999,1),semana:int(pl.semana,1,L.SEMANAS,1),idx:int(pl.idx,0,(o.perfil?o.perfil.dias:3)-1,0)};
+  /* treino em andamento. O cronômetro (cr) não sobrevive ao fechamento: contaria o tempo com o app fechado */
+  o.atual=null;if(ehObj(d.atual)){const s=d.atual,ex=lista(s.ex,x=>{const e=tem(EXI,x.id)&&EXI[x.id],y=e&&exerc(x);return y?{...y,n:int(x.n,1,30,3),n0:nr(x.n0),lo:nr(x.lo,e.r[0]),hi:nr(x.hi,e.r[1]),rir:lim(x.rir,0,9,2),d:lim(x.d,1,3600,e.d),kg:nr(x.kg,null),r:nr(x.r,e.r[0]),rv:nr(x.rv,null),dica:String(x.dica||''),aj:String(x.aj||''),cr:null}:null});
+    if(ex.length)o.atual={...s,ex,nome:String(s.nome||'Treino'),ini:nr(s.ini,Date.now()),i:int(s.i,0,ex.length-1,0),semana:nr(s.semana),ciclo:nr(s.ciclo),rest:ehObj(s.rest)&&['t0','d','ate'].every(k=>ehNum(s.rest[k]))?s.rest:null,fc:ehObj(s.fc)&&['s','n','max'].every(k=>ehNum(s.fc[k]))?s.fc:undefined};else perdeu++}else if(d.atual!=null)perdeu++;
+  return o}
 const salva=()=>{try{localStorage.setItem(CH,JSON.stringify(S))}catch(e){if(podeSalvar){podeSalvar=false;toast('Este navegador não está guardando dados. Copie um backup antes de fechar.')}}};
 const hoje=()=>N.diaDe(S.perfil,Date.now()),dia=()=>S.diario[hoje()]||(S.diario[hoje()]={});
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:null};
@@ -275,10 +301,11 @@ const A={
   destroca(b){delete S.trocas[b.dataset.id];salva();ajustes();redesenha()},
   async copia(){const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);toast('Backup copiado. Cole em Notas ou envie para você.')}catch(e){const r=$('#rb_');r.value=t;r.select();toast('Copie o texto selecionado.')}},
   baixa:()=>entrega(`projeto-v-${hoje()}.json`,JSON.stringify(S),'application/json'),
-  restaura(){let d;try{d=JSON.parse($('#rb_').value)}catch(e){}if(!valida(d))return toast('Esse texto não é um backup do Projeto V.');conf('Restaurar este backup?','Ele substitui o que está neste aparelho.','Restaurar',()=>{S=junta(limpa(d));salva();casca();vai('hoje');toast('Backup restaurado.')})},
+  restaura(){let d;try{d=JSON.parse($('#rb_').value)}catch(e){}if(!valida(d))return toast('Esse texto não é um backup do Projeto V.');conf('Restaurar este backup?','Ele substitui o que está neste aparelho.','Restaurar',()=>{perdeu=0;const n=limpa(junta(d));if(!n.perfil)return toast('Esse texto não é um backup do Projeto V.');S=n;salva();casca();vai('hoje');toast(perdeu?`Backup restaurado. ${perdeu===1?'Um registro com defeito ficou':perdeu+' registros com defeito ficaram'} de fora.`:'Backup restaurado.')})},
   zera(){conf('Apagar todos os dados?','Treinos, cardio e perfil serão apagados deste aparelho. Não dá para desfazer.','Apagar tudo',()=>{S=L.novo();try{localStorage.removeItem(CH);localStorage.removeItem(CH0)}catch(e){}falou='';fecha();criar()})}
 };
-const valida=d=>d&&d.v===1&&d.perfil&&isFinite(d.perfil.idade)&&isFinite(d.perfil.peso)&&L.NIVEL[d.perfil.nivel]&&ROTINAS[d.perfil.local]&&ROTINAS[d.perfil.local][d.perfil.dias]&&['treinos','cardio','corpo','fcr'].every(k=>Array.isArray(d[k]))&&d.treinos.every(t=>isFinite(t.ts)&&isFinite(t.xp)&&Array.isArray(t.ex)&&t.ex.every(x=>EXI[x.id]&&x.sets.every(q=>isFinite(q.kg)&&isFinite(q.r))))&&d.cardio.every(c=>isFinite(c.min)&&isFinite(c.ts))&&d.fcr.every(c=>isFinite(c.bpm))&&d.corpo.every(c=>isFinite(c.kg));
+/* é um backup do Projeto V? Registro com defeito não recusa o resto: junta() tira só ele e a tela diz quantos saíram */
+const valida=d=>ehObj(d)&&d.v===1&&ehObj(d.perfil)&&ehNum(d.perfil.idade)&&ehNum(d.perfil.peso)&&tem(L.NIVEL,d.perfil.nivel)&&tem(ROTINAS,d.perfil.local)&&tem(ROTINAS[d.perfil.local],d.perfil.dias)&&['treinos','cardio','corpo','fcr'].every(k=>Array.isArray(d[k]));
 /* backup de fora: só passa o que tem o formato certo */
 function limpa(d){const o={...d},nu=x=>typeof x==='number'&&isFinite(x),hm=x=>typeof x==='string'&&/^\d{1,2}:\d{2}$/.test(x)?x:undefined,p={...d.perfil},em=(v,t)=>Object.prototype.hasOwnProperty.call(t,v)?v:undefined;
   p.nome=String(p.nome||'Aventureiro').slice(0,18);p.altura=nu(p.altura)&&p.altura>=120&&p.altura<=230?p.altura:undefined;p.sexo=['m','f','x'].includes(p.sexo)?p.sexo:undefined;p.objetivo=em(p.objetivo,N.OBJ);p.rotina=em(p.rotina,N.ROT);p.clima=em(p.clima,N.CLIMA);p.dieta=em(p.dieta,N.DIETA)||'tudo';p.evita=(Array.isArray(p.evita)?p.evita:[]).filter(x=>em(x,N.EVITA));for(const k of['acorda','dorme','treinoH'])p[k]=hm(p[k]);p.turno=['noite','dia'].includes(p.turno)?p.turno:undefined;p.escala=TN.limpa(p.escala);if(!p.escala||!TN.valido(p)||p.idade<18){if(p.turno==='noite')p.turno=undefined;delete p.escala}o.perfil=p;

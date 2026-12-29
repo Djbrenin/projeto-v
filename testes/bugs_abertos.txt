@@ -9,8 +9,6 @@
 5 | A | Urina com sangue ou escura recebe a meta de água
 6 | A | Caloria na tela de quem não deve ver número
 7 | A | Dados ilegíveis são cobertos sem cópia
-8 | A | Um campo nulo nos dados impede abrir as telas
-9 | A | Backup colado roda código na página
 10 | A | Trocar de exercício apaga as séries já feitas, sem aviso
 11 | B | Cronômetro da prancha escreve nas repetições de outro exercício
 12 | B | Peso e gráfico de água trocam de dia para quem dorme depois da meia-noite
