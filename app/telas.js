@@ -48,11 +48,14 @@ const desfazAgua=()=>{const d=dia();if(d.agua&&d.agua.length){d.agua.pop();recal
 /* marca o que já valeu no dia, para a experiência */
 function recalc(d){const p=S.perfil,md=N.modo(p),x=N.totalDia(S,d);d.aguaOk=!!(md.agua&&N.ml(d)>=N.agua(p).meta*.9);const g=Object.values(N.refeicoes(d)).flatMap(r=>r.pr||[]),cont=k=>g.filter(y=>y===k).length;
   if(md.num&&x.n)d.prot=x.p>=N.comida(p,S.guia.kcalAj).prot*.9;else if(g.length)d.prot=cont('prot')>=3;d.fvOk=x.fv>=400||(cont('veg')>=2&&cont('fruta')>=1)}
+/* "1,5", "2 litros", "1.500", "500 ml": devolve ml, ou null quando não dá para saber */
+function lerMl(v){const s=String(v).toLowerCase().trim(),m=/^(\d[\d.,\s]*)\s*(ml|mililitros?|l|lt|litros?)?\.?$/.exec(s);if(!m)return null;const t=m[1].replace(/\s/g,''),mil=/^\d{1,3}([.,])\d{3}$/.test(t),n=mil&&!/^l/.test(m[2]||'')?+t.replace(/[.,]/,''):num(t);if(!(n>0))return null;
+  const q=m[2]?/^l/.test(m[2])?n*1000:n:/[.,]/.test(t)&&!mil&&n<=5?n*1000:n;return q<10?null:Math.round(q)}
 const COPOS=[[200,'Copo'],[300,'Caneca'],[500,'Garrafa']];
 const botAgua=()=>`<div class="copos">${COPOS.map(([q,n])=>`<button data-a="bebi" data-v="${q}">${IC.gota}<b>${q} ml</b><small>${n}</small></button>`).join('')}<button data-a="agua-outro">${IC.mais}<b>Outro</b><small>digitar</small></button></div>`;
 function aguaFolha(){const md=N.modo(S.perfil),d=dia(),m=md.agua?N.agua(S.perfil).meta:0,t=N.ml(d);
   const w=abre(`<h2>Água</h2>${m?`<div class="tubo" style="--v:${Math.min(100,t/m*100)}%"><i></i><b>${fL(t)}</b><span>de ${fL(m)}</span></div>`:`<p>${md.txt||''}</p>`}<p class="mut">Vale água, café, chá, leite e suco. Bebida alcoólica não conta.</p>${botAgua()}<form class="row" id="fag" hidden><div class="f" style="flex:1"><input id="mlx" inputmode="numeric" placeholder="Quantos ml?" aria-label="Quantos ml"></div><button class="btn sml">Registrar</button></form>`,'agf');
-  $('#fag',w).onsubmit=e=>{e.preventDefault();const q=num($('#mlx',w).value);if(!q)return toast('Digite a quantidade em ml.');fecha();bebe(q);redesenha()}}
+  $('#fag',w).onsubmit=e=>{e.preventDefault();const q=lerMl($('#mlx',w).value);if(!q)return toast('Digite a quantidade em ml. Um copo tem uns 200.');if(q>2000)return toast('Registre até 2 litros por vez.');fecha();bebe(q);redesenha()}}
 
 /* ---------- NUTRIÇÃO ---------- */
 const barra=(n,v,m,u,cor,ext)=>`<div class="mac" style="--c:${cor}"><span>${n}</span><span class="t"><i style="--v:${Math.min(100,v/m*100)}%"></i></span><span class="q"><b>${Math.round(v)}</b> de ${m}${ext||''} ${u}</span></div>`;
