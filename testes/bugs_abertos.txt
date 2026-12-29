@@ -13,7 +13,6 @@
 14 | B | Sinal sonoro agendado com o áudio parado toca atrasado
 15 | B | Pulseira: cada conexão soma ouvintes e a leitura conta repetida
 16 | B | Plantão de 24 h com 90 min de trajeto: mais de 28 h acordado, sem aviso
-17 | A | Depois de "Já fui liberado", um sintoma novo não acende mais o alerta
 21 | B | Barra fixa sem carga: quem não faz 5 repetições é mandado pôr 2,5 kg
 22 | B | "Volte para 50 kg" para quem já usa 50 kg: a carga não desce, nem na semana leve
 23 | B | "Usar sempre" não pega quando o exercício já era uma troca

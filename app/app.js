@@ -7,7 +7,7 @@ const {fmt,DIA,dkey}=L;
 const EMBUTIDO=(()=>{try{return self!==top}catch(e){return true}})();
 /* ---------- estado ---------- */
 const CH='projetov.v1',CH0='forja.v1';/* CH0: dados da versão antiga, chamada Forja */
-const ehNum=x=>typeof x==='number'&&isFinite(x),ehObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),tem=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const ehNum=x=>typeof x==='number'&&isFinite(x),ehObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),tem=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),SINAIS=['s1','clin','s3'];/* SINAIS: respostas do perfil que pedem liberação médica */
 const CHC='projetov.copia.';/* CHC + horário: texto original, guardado antes de qualquer gravação quando não deu para ler tudo */
 let S=L.novo(),perdeu=0,semCopia=null;
 {let t=null,d=null;try{t=localStorage.getItem(CH)||localStorage.getItem(CH0)}catch(e){}
@@ -38,7 +38,9 @@ function junta(d){
   /* perfil: sem idade ou sem peso não dá para guiar ninguém, então volta ao cadastro; o resto tem padrão ou é perguntado de novo */
   o.perfil=null;if(ehObj(d.perfil)){const p={...d.perfil},um=(v,t,z)=>tem(t,v)?v:z;p.idade=int(p.idade,13,95);p.peso=lim(p.peso,30,300,o.corpo.length?lim(o.corpo[o.corpo.length-1].kg,30,300):undefined);
     if(p.idade>=13&&p.peso){p.nome=String(p.nome||'Aventureiro');p.nivel=um(p.nivel,L.NIVEL,'ini');p.local=um(p.local,ROTINAS,'academia');p.dias=nr(p.dias);if(!tem(ROTINAS[p.local],p.dias))p.dias=3;p.altura=lim(p.altura,120,230);p.sexo=['m','f','x'].includes(p.sexo)?p.sexo:undefined;p.objetivo=um(p.objetivo,N.OBJ);p.rotina=um(p.rotina,N.ROT);p.clima=um(p.clima,N.CLIMA);p.dieta=um(p.dieta,N.DIETA,'tudo');p.evita=(Array.isArray(p.evita)?p.evita:[]).filter(x=>tem(N.EVITA,x));
-      for(const k of['acorda','dorme','treinoH'])if(typeof p[k]!=='string'||!/^\d{1,2}:\d{2}$/.test(p[k])||N.hm(p[k])>=1440)p[k]=undefined;p.escala=TN.limpa(p.escala);if(!p.escala||p.idade<18||!TN.valido(p)){if(p.turno==='noite')p.turno=undefined;delete p.escala}o.perfil=p}else perdeu++}else if(d.perfil!=null)perdeu++;
+      for(const k of['acorda','dorme','treinoH'])if(typeof p[k]!=='string'||!/^\d{1,2}:\d{2}$/.test(p[k])||N.hm(p[k])>=1440)p[k]=undefined;p.escala=TN.limpa(p.escala);if(!p.escala||p.idade<18||!TN.valido(p)){if(p.turno==='noite')p.turno=undefined;delete p.escala}
+      /* a liberação valia para tudo e para sempre; agora é por sinal. Quem tinha liberado confirma uma vez o sinal mais sério (s1) */
+      if(Array.isArray(p.liberado))p.liberado=p.liberado.filter(k=>SINAIS.includes(k));else if(p.alertaVisto){p.liberado=['clin','s3'].filter(k=>p[k]);if(p.s1)p.alerta=true}else delete p.liberado;o.perfil=p}else perdeu++}else if(d.perfil!=null)perdeu++;
   const pl=mapa(d.plano);o.plano={...pl,ciclo:int(pl.ciclo,1,9999,1),semana:int(pl.semana,1,L.SEMANAS,1),idx:int(pl.idx,0,(o.perfil?o.perfil.dias:3)-1,0)};
   /* treino em andamento. O cronômetro (cr) não sobrevive ao fechamento: contaria o tempo com o app fechado */
   o.atual=null;if(ehObj(d.atual)){const s=d.atual,ex=lista(s.ex,x=>{const e=tem(EXI,x.id)&&EXI[x.id],y=e&&exerc(x);return y?{...y,n:int(x.n,1,30,3),n0:nr(x.n0),lo:nr(x.lo,e.r[0]),hi:nr(x.hi,e.r[1]),rir:lim(x.rir,0,9,2),d:lim(x.d,1,3600,e.d),kg:nr(x.kg,null),r:nr(x.r,e.r[0]),rv:nr(x.rv,null),dica:String(x.dica||''),aj:String(x.aj||''),cr:null}:null});
@@ -182,14 +184,26 @@ function tTreino(m){
 function barrasVol(v){const o=['peitoral','dorsal','costas_medias','ombro','biceps','triceps','quadriceps','posterior','gluteos','panturrilha','abdomen'],mx=Math.max(20,...o.map(k=>Math.ceil(v[k]||0)));return`<div class="vol">${o.map(k=>`<div class="r"><span>${MUSCULOS[k].replace(' de coxa','')}</span><div class="t"><b style="--v:${(v[k]||0)/mx*100}%;--s:${100/mx}%"></b><u style="left:${10/mx*100}%"></u></div><span class="n">${fmt(v[k]||0)}</span></div>`).join('')}</div>`}
 /* ---------- treino em andamento ---------- */
 let rT=null;
+/* Sinal de alerta sem liberação médica não começa treino nem cardio forte. tipo: 'treino', 'tiro', 'livre' ou 'base' (leve).
+   Devolve true se pode. Senão abre o aviso, e segue() roda depois que a pessoa confirma que um médico liberou.
+   Com dor no peito, tontura ou falta de ar com esforço, nem o cardio leve começa. */
+const SINAL={s1:'dor no peito, tontura ou falta de ar com esforço',clin:'doença do coração, dos rins, pressão alta ou diabetes',s3:'lesão ou dor que piora com exercício'};
+const pendentes=()=>SINAIS.filter(k=>S.perfil[k]&&!(S.perfil.liberado||[]).includes(k));
+function podeEsforco(tipo,segue){const p=S.perfil;if(!p||!p.alerta)return true;const l=pendentes(),s1=l.includes('s1');if(tipo==='base'&&!s1)return true;
+  const w=abre(`<h2>${s1?'Procure um médico antes de treinar':'Fale com um médico antes'}</h2><p>Você marcou no perfil: <b>${l.map(k=>SINAL[k]).join('; ')||'um sinal de alerta'}</b>.</p>${s1?'<p>Esses sinais podem vir do coração. Não treine nem faça cardio até um médico avaliar você.</p><div class="tip w">Está sentindo isso agora? Pare o que está fazendo e ligue 192.</div>':'<p>Antes de musculação ou cardio forte, peça a liberação de quem acompanha você.</p>'}<button class="btn" data-fecha>Entendi, vou esperar</button><button class="btn sec" data-lib>Já fui liberado por um médico</button><button class="lk" data-a="perfil">Marquei errado: rever o perfil</button><p class="mut sm">Enquanto isso, eu te ajudo com água, comida e sono.</p>`);
+  $('[data-lib]',w).onclick=()=>libera(segue);return false}
+/* a liberação vale só para os sinais marcados agora: sinal novo pede liberação nova */
+function libera(segue){const l=pendentes();conf('Um médico liberou você?',`Confirme só se um médico avaliou você e disse que pode treinar com: ${l.map(k=>SINAL[k]).join('; ')||'o sinal que você marcou'}.`,'Sim, um médico me liberou',()=>{S.perfil.liberado=SINAIS.filter(k=>S.perfil[k]);A.liberado();if(typeof segue==='function')segue()})}
+/* ao salvar o perfil: a = como era, p = como ficou */
+function sinais(a,p){p.liberado=((a&&a.liberado)||[]).filter(k=>p[k]);p.alerta=SINAIS.some(k=>p[k]&&!p.liberado.includes(k))}
 function comeca(){
-  if(S.atual)return corre();som();
+  if(!podeEsforco('treino',comeca))return;if(S.atual)return corre();som();
   const ini=()=>{const v=L.vida(S,hoje()),rec=v&&v.v<55;const go=r=>{const s=L.sessao(S,S.plano.idx,{recupera:r});s.ini=Date.now();s.i=0;s.ex.forEach(x=>{x.leveSem=s.leve;x.sets=[];const g=L.sugere(S,x);x.kg=g.kg;x.r=g.r;x.dica=g.txt;x.sg=g.tipo});S.atual=s;salva();fecha();corre()};
     if(rec){abre(`<h2>Vida baixa: ${v.v} de 100</h2><p>${v.alta?'Sua FC de repouso está acima do seu normal e o':'O'} check-in pede calma. O modo recuperação tira uma série de cada exercício e deixa mais uma repetição na reserva.</p><button class="btn" data-r="1">Treinar em modo recuperação</button><button class="btn sec" data-r="0">Treinar normal</button><p class="mut sm">Se estiver com febre, dor no peito ou tontura, não treine.</p>`).addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)go(b.dataset.r==='1')})}else go(false)};
   dia().check?ini():checkin(ini);
 }
 const recusa=()=>{clearInterval(rT);rT=null;acesa(false);if(S.atual){paraCrono();salva()}sai();vai(aba,true)};
-function corre(){acesa(true);const s=S.atual;if(!s)return;const x=s.ex[s.i],e=EXI[x.id];
+function corre(){if(!$('#pn')&&!podeEsforco('treino',corre))return;acesa(true);const s=S.atual;if(!s)return;const x=s.ex[s.i],e=EXI[x.id];
   const t=tela(`${cab(esc(s.nome),'pausa-treino')}
    <div class="pips">${s.ex.map((y,i)=>{const f=y.sets.length/y.n;return`<button data-a="pip" data-i="${i}" aria-label="${EXI[y.id].nome}" class="${i===s.i?'a':f>=1?'f':f?'p':''}" style="--w:${f*100}%"><i></i></button>`}).join('')}</div>
    <div class="two col" style="gap:10px"><div class="col" style="gap:6px"><div class="av tr"><div class="fase"></div>${vistas()}<div class="leg"><h2>${e.nome}</h2>${mus(e)}</div></div><button class="lk" data-a="troca" style="justify-self:end;margin:-4px 0 -8px">Trocar exercício</button></div>
@@ -337,6 +351,7 @@ const A={
   atr(b){const a=ATR.find(x=>x[0]===b.dataset.k);abre(`<h2>${a[1]}<small>${L.atributos(S)[a[0]]} pontos</small></h2><p>${a[2]}</p><button class="btn" data-fecha>Entendi</button>`)},
   mapa(b){modoAv=+b.dataset.v;vai('hoje',true)},
   descanso(){const d=dia();d.descanso=!d.descanso;salva();redesenha()},
+  liberar:()=>libera(),
   'pula-leve'(){conf('Pular a semana leve?','O ciclo seguinte começa agora. Se estiver com dor articular ou cansaço acumulado, vale a pena manter.','Pular',()=>{S.plano.semana=1;S.plano.ciclo++;S.plano.idx=0;salva();redesenha()})},
   fil(b){fil=b.dataset.v;vai('exercicios',true)},
   tocar(b){if(!av)return;av.playing=!av.playing;b.innerHTML=av.playing?IC.pausa:IC.play},vista(b){av&&av.view(+b.dataset.v)},
