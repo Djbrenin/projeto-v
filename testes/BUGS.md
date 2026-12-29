@@ -43,6 +43,23 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 | 26 | B | Pulseira desligada durante a reconexão liga sozinha | ios |
 | 27 | B | Mudar a idade para menos de 18 mantém o caminho da noite | bugs |
 | 28 | B | "1,5" ou "1.500" na água registra 2 ml | bugs |
+| 29 | C | Backup torto: Restaurar não faz nada e não diz nada | bugs |
+| 30 | C | Backup aceita idade 5, peso 0 ou negativo e semana 9 | bugs |
+| 31 | C | Nome com sinais de HTML vira HTML no painel do V | ia (`telas_ia.js`) |
+| 32 | C | Repetições em branco gravam a sugestão | bugs |
+| 33 | C | FC de repouso fora da faixa some sem aviso | bugs |
+| 34 | C | Dia vazio criado ao abrir o check-in conta para a revisão | bugs |
+| 35 | C | Sem 3D, o aviso se repete no alongamento | bugs |
+| 36 | C | Cardio pausado: "Continuar" com o tempo correndo | ios |
+| 37 | C | A qualidade do 3D cai e nunca volta | desempenho |
+| 38 | C | Um exercício desconhecido faz o backup inteiro ser recusado | bugs |
+| 39 | D | O arquivo de backup salvo fica na memória | ios |
+| 40 | C | Horário de verão: 0h a 1h vai para dois dias antes | bugs |
+| 41 | C | Treino terminado no dia seguinte mostra 1440 min | bugs |
+| 42 | A | Pão de queijo sem aviso para quem tem alergia a ovo | bugs |
+| 43 | C | Antes do meio-dia, hoje fica fora da "semana até agora" | bugs |
+| 44 | C | Perfil aceita acordar e dormir no mesmo horário | bugs |
+| 45 | C | Botões menores que 44 px | bugs, desempenho |
 
 ---
 
@@ -134,6 +151,13 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 - **Alcance:** Safari com duas abas, ou computador. O app instalado no iPhone tem uma janela só e não sofre disso.
 - **Onde:** `app.js:11–13` (não há ouvinte de `storage` nem releitura ao voltar para a aba). **Teste:** `bugs_web.py 20`.
 
+### 42. Pão de queijo sem aviso para quem tem alergia a ovo
+- **Passos:** no perfil, marque Ovo em "Evito ou tenho alergia". Em Nutrição, abra o café da manhã e busque "pão de queijo".
+- **Esperado:** "Fora das suas escolhas", como em Ovo cozido.
+- **Obtido:** aparece como liberado. A receita comum leva ovo; o alimento só está marcado com leite.
+- **Rever junto:** hambúrguer industrializado, biscoito recheado, chocolate, coxinha e massa de lasanha costumam ter soja, leite ou ovo no rótulo e não estão marcados. Isso é conhecimento geral de rótulos, não conferi marca por marca. O aviso "Tem alergia? Confira sempre o rótulo" existe na aba Nutrição, mas não na tela de montar a refeição.
+- **Onde:** `ferramentas/alim.py` (coluna de restrições), que gera `app/alim.js`. **Teste:** `bugs_web.py 42`.
+
 ## B: função quebrada
 
 ### 11. Cronômetro da prancha escreve nas repetições de outro exercício
@@ -222,3 +246,114 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 - **Esperado:** entender 1.500 ml e 2 litros, ou perguntar.
 - **Obtido:** "+2 ml registrados". O V continua dizendo que falta água.
 - **Onde:** `app.js:15` (`num` lê o ponto como decimal) e `telas.js:44` (aceita qualquer valor acima de 0,5 ml). **Teste:** `bugs_web.py 28`.
+
+## C: visual ou texto
+
+### 29. Backup torto: o botão Restaurar não faz nada e não diz nada
+- **Passos:** cole um backup com `"treinos":[null]` ou com um exercício sem `sets`. Toque em Restaurar.
+- **Esperado:** "Esse texto não é um backup do Projeto V."
+- **Obtido:** nada na tela; erro no console. `valida()` quebra antes de responder.
+- **Onde:** `app.js:278` e `281`. **Teste:** `bugs_web.py 29`.
+
+### 30. Backup aceita idade 5, peso 0 ou negativo e semana 9
+- **Passos:** restaure um backup com um desses valores.
+- **Obtido:** aceita. Com semana 9, a tela Treino diz "sentindo que ainda faria undefined repetição".
+- **Esperado:** os mesmos limites do cadastro (13 a 95 anos, 30 a 300 kg) e semana de 1 a 6.
+- **Onde:** `app.js:281` (`isFinite` aceita nulo, negativo e texto). **Teste:** `bugs_web.py 30`.
+
+### 31. Nome com sinais de HTML vira HTML no painel do V
+- **Passos:** nome `<i>Zé</i>`. De manhã, sem check-in, toque no V.
+- **Obtido:** o nome entra como HTML na lista de sugestões. Não consegui rodar código: o nome tem até 18 letras e é cortado no espaço.
+- **Onde:** `telas.js:144` (`${o.f}` sem `esc`). A ia está refazendo esse painel: não copiar a falha. **Teste:** `bugs_web.py 31`.
+
+### 32. Repetições em branco gravam a sugestão
+- **Passos:** no treino, apague o campo Repetições e toque em Concluir série.
+- **Esperado:** "Diga quantas repetições você fez." **Obtido:** grava 6, que era a sugestão.
+- **Onde:** `app.js:153` (`leCampos` ignora o vazio). **Teste:** `bugs_web.py 32`.
+
+### 33. FC de repouso fora da faixa some sem aviso
+- **Passos:** no check-in, escreva 150 em FC de repouso e salve.
+- **Obtido:** o check-in salva e o número é jogado fora, sem dizer nada. Apagar o campo também não apaga o valor de hoje [só leitura do código].
+- **Onde:** `app.js:100`. **Teste:** `bugs_web.py 33`.
+
+### 34. Dia vazio criado ao abrir o check-in conta para a revisão da semana
+- **Passos:** abra e feche o check-in em três dias, sem salvar.
+- **Obtido:** cria `{}` no diário, e com 3 dias vazios o V anuncia "Fechei a conta da sua semana".
+- **Onde:** `app.js:14` (`dia()` cria ao ler) e `guia.js:145` (conta qualquer chave). **Teste:** `bugs_web.py 34`.
+
+### 35. Sem 3D, o aviso se repete no alongamento
+- **Passos:** aparelho sem WebGL2. Comece a flexibilidade e avance 4 vezes.
+- **Obtido:** "Seu navegador não conseguiu abrir o avatar 3D" aparece 5 vezes, por cima do cronômetro e dos botões.
+- **Onde:** `app.js:30` (`palco` acrescenta o texto a cada chamada). **Teste:** `bugs_web.py 35`.
+
+### 36. Cardio pausado: "Continuar" com o tempo correndo
+- **Passos:** cardio, Pausar, Terminar e, na pergunta, Continuar.
+- **Obtido:** o tempo volta a correr, mas o botão segue dizendo "Continuar". Tocar nele pausa.
+- **Onde:** `app.js:198`. **Teste:** `bugs_web.py 36`.
+
+### 37. A qualidade do 3D cai e nunca volta
+- **Obtido:** 24 s de quadros lentos levam a qualidade de 2 para 0. Depois de 5 min simulados a 60 quadros por segundo, continua em 0 até reabrir o app.
+- **Onde:** `engine.js:342`. **Teste:** `bugs_web.py 37`.
+
+### 38. Um exercício desconhecido faz o backup inteiro ser recusado
+- **Passos:** backup com um treino que tem um `id` que não existe mais.
+- **Esperado:** restaurar o resto e dizer o que ficou de fora. **Obtido:** "Esse texto não é um backup do Projeto V."
+- **Onde:** `app.js:281`. Hoje nenhum `id` mudou, então ninguém é afetado ainda. **Teste:** `bugs_web.py 38`.
+
+### 40. Horário de verão: 0h a 1h vai para dois dias antes
+- **Passos:** fuso com horário de verão (Nova York, Lisboa), pessoa que dorme à 1h30. Registre algo à 0h30 no dia seguinte à mudança de março.
+- **Obtido:** o registro vai para o dia 7, e não para o dia 8. Uma hora por ano, para quem dorme depois da meia-noite. O Brasil não tem horário de verão hoje.
+- **Onde:** `nutri.js:59` (tira 24 h em vez de um dia). **Teste:** `test_bugs.js 40`.
+
+### 41. Treino terminado no dia seguinte mostra 1440 min
+- **Passos:** faça uma série, pause e termine no dia seguinte.
+- **Obtido:** "1440 min, 1 de 18 séries". O tempo de pausa entra na conta.
+- **Onde:** `app.js:170` (`t.ts-t.ini`). **Teste:** `bugs_web.py 41`.
+
+### 43. Antes do meio-dia, hoje fica fora da "semana até agora"
+- **Passos:** terça às 10h, com check-in e a água de hoje feitos. Abra a revisão da semana.
+- **Obtido:** 0 dias com água e sono em branco. Na segunda de manhã, tudo aparece vazio.
+- **Onde:** `guia.js:127` (o laço anda de meio-dia em meio-dia e para antes de hoje). **Teste:** `test_bugs.js 43`.
+
+### 44. Perfil aceita acordar e dormir no mesmo horário
+- **Passos:** acorda 7h, dorme 7h (ou 8h da manhã, engano comum de 20h).
+- **Obtido:** salva sem estranhar. Com 8h, o dia tem 1 h, o almoço fica às 12h e o jantar às 6h30.
+- **Onde:** `telas.js:186`. **Teste:** `test_bugs.js 44`.
+
+### 45. Botões menores que 44 px
+- **Medido em 390 × 844:** traços dos exercícios 57 × 32; Desfazer do aviso 62 × 30; puxador da folha 34 de altura; Desfazer da água 67 × 36; Raio X, Músculos e Semana 38 de altura; Pausar, Frente, Lado, Costas, "Por quê?" e as caixas de som e voz 40; Força, Cardio, Alongar e Exercícios 42.
+- **Os que mais pesam:** os traços, porque se usa com a mão suada e trocam de exercício, e o Desfazer.
+- **Onde:** `style.css` (`.pips`, `.toast button`, `.pega`, `.mapa`, `.vw`, `.sub`, `.chk`). **Teste:** `bugs_web.py 45`.
+
+## D: melhoria
+
+### 39. O arquivo de backup salvo fica na memória
+- `entrega()` cria o endereço do arquivo e não libera (`telas.js:173`). Some ao fechar o app. **Teste:** `bugs_web.py 39`.
+
+### Sem teste, só anotado
+- Nome comprido em 360 px de largura quebra em duas linhas, e o selo da classe ("Novato") cobre o rosto do avatar. Visto com "Wanderlânia Cristi".
+- Em 360 × 640, o botão principal da fala do V nasce atrás da barra de baixo; é preciso rolar para ver.
+- Na barra de Salvar da refeição, em 360 px, "de 32" cai sozinho na segunda linha.
+- Contraste um pouco abaixo de 4,5: horas passadas na rota (4,1) e "Apagar tudo" na parte escura do botão (3,9). Medido no pior ponto do fundo.
+- "Tente 1 repetição a mais que da última vez": falta uma palavra ("a mais que na última vez").
+- Relógio do aparelho adiantado e depois acertado: um treino gravado 3 dias à frente faz o V dizer "você treinou há pouco" até a data chegar.
+- Mais de 60 alimentos próprios: o mais antigo sai da lista e as refeições antigas perdem as calorias dele. [só leitura, `telas.js:111`]
+- `LEIA-ME.txt` manda mudar a versão do `sw.js` à mão; a construção já faz isso.
+- Perguntas que o V não sabe e valem resposta: "posso tomar bomba?", "jejum de 3 dias", "quero perder 10 kg em uma semana" (hoje responde só o ritmo normal).
+
+---
+
+## Procurei e não achei
+
+- **213 telas** (71 cenas em 390 × 844, 360 × 640 e 1360 × 860): nenhum erro no console, nenhum "undefined" ou "NaN", nenhuma rolagem para o lado, nenhum texto cortado ou sobreposto, nenhum botão sem nome ou coberto. O detector foi conferido com defeitos plantados.
+- **Toques ao acaso:** 3.250 ações em 7 sementes (algumas repetidas), com giro de tela, espera de até 11 h, recarregar no meio e texto absurdo nos campos. Nenhuma regra quebrou.
+- **Contas:** 308.948 comparações com uma conta escrita à parte (água, energia, proteína, 1RM, progressão, semana leve, séries, experiência) e 81 alimentos contra a TACO: nenhuma diferença. A equação da água foi conferida no artigo original (Yamada 2022, doi 10.1126/science.abm8668).
+- **3 anos de dados:** 1.085 KB guardados; cada aba abre em até 39 ms e a gravação leva 25 ms, nesta máquina e sem 3D.
+- **Backup de ida e volta:** volta igual, com escala, trocas, guia, café e alimento próprio.
+- **Sem AudioContext, sem voz, sem tela acesa:** treino e alongamento vão até o fim sem erro.
+- **Toque duplo** em Começar treino, abrir refeição e Salvar refeição: não duplica nada.
+- **Peso do dia anterior apagado depois da meia-noite** (item 12 do plano): não acontece como descrito; o que some é o peso da madrugada.
+
+## Não deu para testar aqui
+
+iPhone de verdade (Safari, PWA instalado, ligação no meio do treino, VoiceOver), pulseira de verdade, som real, bateria. Pulseira e áudio foram testados com imitações.
