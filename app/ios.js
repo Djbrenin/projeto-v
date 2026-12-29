@@ -27,7 +27,7 @@ let voz_=null;
 function anuncia(t){if(!t)return;if(!voz_||!voz_.isConnected){voz_=doc.createElement('div');voz_.className='so';voz_.setAttribute('role','status');voz_.setAttribute('aria-live','polite');R.append(voz_)}voz_.textContent='';setTimeout(()=>{voz_.textContent=t},60)}
 
 /* ---------- letra do sistema (Ajustes > Tela e Brilho > Tamanho do Texto) ---------- */
-function letra(){if(!maca()||!window.CSS||!CSS.supports('font','-apple-system-body'))return 1;const x=doc.createElement('i');x.style.cssText='position:absolute;visibility:hidden;font:-apple-system-body';R.append(x);const px=parseFloat(getComputedStyle(x).fontSize);x.remove();const k=px>0?Math.max(1,Math.min(1.6,px/17)):1;aplicaLetra(k);return k}
+function letra(){if(!maca()||!window.CSS||!CSS.supports('font','-apple-system-body'))return 1;const x=doc.createElement('i');x.style.cssText='position:absolute;visibility:hidden;font:-apple-system-body';R.append(x);const px=parseFloat(getComputedStyle(x).fontSize);x.remove();const k=px>0?Math.max(1,Math.min(2,px/17)):1;aplicaLetra(k);return k}
 function aplicaLetra(k){for(const e of[R,doc.body])if(e){const v=k===1?'':Math.round(k*100)+'%';e.style.webkitTextSizeAdjust=v;e.style.textSizeAdjust=v}R.classList.toggle('letra',k>1.15)}
 
 /* ---------- teclado: o iPhone cobre a página em vez de encolher ---------- */
@@ -124,7 +124,7 @@ function pintaAjuda(c){
 
 /* ---------- primeira tela: trazer os dados de outro lugar ---------- */
 function primeira(){const c=$('body>.cria');if(!c||$('.cria-ios',c)||!A)return;const d=doc.createElement('div');d.className='cria-ios';
-  d.innerHTML=`${safari()?'<button type="button" class="lk" data-i>Vai usar no iPhone? Instale antes de começar</button>':''}<button type="button" class="lk" data-t>Já uso o V: trazer meus dados</button>`;
+  d.innerHTML=`${safari()?'<button type="button" class="lk" data-i>Instale na Tela de Início antes de começar</button>':''}<button type="button" class="lk" data-t>Já uso o V: trazer meus dados</button>`;
   d.onclick=e=>{if(e.target.closest('[data-i]'))guiaInstalar();else if(e.target.closest('[data-t]'))A.abre('<h2>Trazer meus dados</h2><p>No lugar onde você já usa o V, abra <b>Ajustes</b>, <b>Backup</b> e salve o arquivo ou copie o texto. Depois escolha o arquivo aqui, ou cole o texto.</p><div class="f"><label for="rb_">Backup</label><textarea id="rb_" placeholder="Cole aqui o texto do backup"></textarea></div><button class="btn" data-a="restaura">Restaurar backup</button><button class="btn sec" data-fecha>Voltar</button>')};c.append(d)}
 
 /* ---------- tela de abertura para aparelho fora da lista de ferramentas/abertura.py ---------- */
