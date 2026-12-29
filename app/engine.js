@@ -274,12 +274,13 @@ function infla(s,tam){ /* deflate puro (RFC 1951) */
     else{const nl=bits(5)+257,nd=bits(5)+1,nc=bits(4)+4,C=new Uint8Array(19);for(let i=0;i<nc;i++)C[OR[i]]=bits(3);const tc=tab(C),L=new Uint8Array(nl+nd);for(let i=0;i<nl+nd;){const c=le(tc);if(c<16)L[i++]=c;else{const v=c===16?L[i-1]:0,n=c===16?3+bits(2):c===17?3+bits(3):11+bits(7);L.fill(v,i,i+n);i+=n}}a=tab(L.subarray(0,nl));d=tab(L.subarray(nl))}
     for(;;){const c=le(a);if(c<256)o[k++]=c;else if(c===256)break;else{let n=BL[c-257]+bits(XL[c-257]);const e=le(d),q=k-BD[e]-(e<4?0:bits((e>>1)-1));for(let j=q;n--;)o[k++]=o[j++]}}}
   return o}
-/* devolve {v: 28 bytes por vértice, i: índices} */
-function abreMalha(){
+/* devolve {v: 28 bytes por vértice, i: índices}. Em etapas: cada yield devolve a vez ao navegador */
+function* abreMalha(){
   const M=window.BODY,s=atob(M.z),z=new Uint8Array(s.length);for(let i=0;i<s.length;i++)z[i]=s.charCodeAt(i);
-  const n=M.n,t=M.t,b=infla(z,M.cru);let p=0;const fatia=k=>b.subarray(p,p+=k),ce=fatia(t),cv=fatia(M.cv),el=fatia(M.ex),eh=fatia(M.ex),X=new Uint16Array(t*3),pa=new Uint16Array(n*3);
+  const n=M.n,t=M.t,b=infla(z,M.cru);yield;let p=0;const fatia=k=>b.subarray(p,p+=k),ce=fatia(t),cv=fatia(M.cv),el=fatia(M.ex),eh=fatia(M.ex),X=new Uint16Array(t*3),pa=new Uint16Array(n*3);
   let nv=0,ic=0,ix=0;const Vz=[],Ar=[],ref=(a,b,c)=>{const k=cv[ic++];let v;if(!k){v=nv;pa[v*3]=a;pa[v*3+1]=b;pa[v*3+2]=c;nv++}else if(k<15)v=Vz[k-1];else{v=nv-(el[ix]|eh[ix]<<8);ix++}const j=Vz.indexOf(v);if(j>=0)Vz.splice(j,1);Vz.unshift(v);if(Vz.length>14)Vz.length=14;return v},ult=()=>{const u=Math.max(0,nv-1);return ref(u,u,u)};
-  for(let i=0;i<t;i++){let x,y,w;if(ce[i]<15){const e=Ar[ce[i]];x=e[1];y=e[0];w=ref(x,y,e[2]);Ar.splice(ce[i],1)}else{x=ult();y=ult();w=ult();Ar.unshift([x,y,w])}Ar.unshift([w,x,y],[y,w,x]);if(Ar.length>15)Ar.length=15;X[i*3]=x;X[i*3+1]=y;X[i*3+2]=w}
+  for(let i=0;i<t;i++){let x,y,w;if(ce[i]<15){const e=Ar[ce[i]];x=e[1];y=e[0];w=ref(x,y,e[2]);Ar.splice(ce[i],1)}else{x=ult();y=ult();w=ult();Ar.unshift([x,y,w])}Ar.unshift([w,x,y],[y,w,x]);if(Ar.length>15)Ar.length=15;X[i*3]=x;X[i*3+1]=y;X[i*3+2]=w;if(i===t>>1)yield}
+  yield;
   const buf=new ArrayBuffer(n*28),U16=new Uint16Array(buf),U8=new Uint8Array(buf);
   const c16=q=>{const l=fatia(n),h=fatia(n);for(let v=0,k=q;v<n;v++,k+=14){const d=l[v]|h[v]<<8,r=v?U16[pa[v*3]*14+q]+U16[pa[v*3+1]*14+q]-U16[pa[v*3+2]*14+q]:0;U16[k]=r+(d>>1^-(d&1))}};
   const c8=(q,par)=>{const l=fatia(n);for(let v=0,k=q;v<n;v++,k+=28){const d=l[v],r=!v?0:par?U8[pa[v*3]*28+q]+U8[pa[v*3+1]*28+q]-U8[pa[v*3+2]*28+q]:U8[pa[v*3+1]*28+q];U8[k]=r+(d>>1^-(d&1))}};
@@ -326,7 +327,7 @@ class Avatar{
     const par=gl.getExtension('KHR_parallel_shader_compile'),sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x},pg=(a,b)=>{const p=gl.createProgram(),o={p,u:{},c:{},vB:-1,s:[sh(gl.VERTEX_SHADER,a),sh(gl.FRAGMENT_SHADER,b)]};for(const x of o.s)gl.attachShader(p,x);gl.linkProgram(p);return o};
     const ps=[this.pb=pg(VS,FS),this.pp=pg(VP_,FP_),this.pf=pg(VF,FF),this.pe=pg(VE,FE),this.sb=pg(VS,FN),this.sp=pg(VP_,FN),this.pq=pg(VQ,FQ)];
     yield;
-    const m=abreMalha();
+    const m=yield* abreMalha();
     yield;
     this.vao=gl.createVertexArray();gl.bindVertexArray(this.vao);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,m.v,gl.STATIC_DRAW);
     for(let i=0;i<6;i++)gl.enableVertexAttribArray(i);gl.vertexAttribPointer(0,3,gl.UNSIGNED_SHORT,true,28,0);gl.vertexAttribPointer(1,2,gl.UNSIGNED_SHORT,true,28,12);gl.vertexAttribIPointer(2,4,gl.UNSIGNED_BYTE,28,8);gl.vertexAttribIPointer(3,4,gl.UNSIGNED_BYTE,28,16);gl.vertexAttribPointer(4,4,gl.UNSIGNED_BYTE,true,28,20);gl.vertexAttribPointer(5,3,gl.BYTE,true,28,24);

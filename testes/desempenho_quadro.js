@@ -44,7 +44,7 @@ const DES=/^draw(Arrays|Elements)/;
   for(const x of r)for(const k in tetos[x.caso]||{}){/* contagens: não dependem da pressa da máquina */const t=tetos[x.caso][k];if(!(x[k]<=t)){f++;console.log(`FALHOU: ${x.caso}: ${k} = ${x[k]}, teto ${t}`)}}
   const confere=(ok,m)=>{if(!ok){f++;console.log('FALHOU: '+m)}};
   /* a malha abre bit a bit igual à que mh_malha.py compactou */
-  const m=Motor._abre(),crc=require('zlib').crc32;const s=crc(Buffer.from(m.i.buffer),crc(Buffer.from(m.v)));confere(s===BODY.soma,'a malha aberta não bate com a original');console.log('malha conferida:',BODY.n,'vértices,',BODY.t,'triângulos');
+  const m=(()=>{const g=Motor._abre();let r;while(!(r=g.next()).done);return r.value})(),crc=require('zlib').crc32;const s=crc(Buffer.from(m.i.buffer),crc(Buffer.from(m.v)));confere(s===BODY.soma,'a malha aberta não bate com a original');console.log('malha conferida:',BODY.n,'vértices,',BODY.t,'triângulos');
   /* pausa: nada desenha enquanto alguém pedir; volta quando o último libera */
   ex('supino',2,false)();a.on=true;a.start();a.pausa('tela');a.pausa('folha');nd=0;roda(1);confere(nd===0,'desenhou coberto');a.retoma('folha');a.start();roda(1);confere(nd===0,'desenhou com uma cobertura ainda aberta');a.retoma('tela');roda(1);confere(nd>50,'não voltou depois da pausa');
   /* qualidade: cai se o aparelho não acompanha, volta depois de um tempo em dia e espera cada vez mais se não durar */
