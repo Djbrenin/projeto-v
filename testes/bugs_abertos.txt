@@ -8,7 +8,6 @@
 4 | A | Sinal de alerta de saúde não trava treino nem cardio forte
 5 | A | Urina com sangue ou escura recebe a meta de água
 6 | A | Caloria na tela de quem não deve ver número
-12 | B | Peso e gráfico de água trocam de dia para quem dorme depois da meia-noite
 13 | B | Atualização troca os arquivos com o app aberto, sem perguntar
 14 | B | Sinal sonoro agendado com o áudio parado toca atrasado
 15 | B | Pulseira: cada conexão soma ouvintes e a leitura conta repetida

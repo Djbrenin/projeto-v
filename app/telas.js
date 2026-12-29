@@ -153,7 +153,7 @@ const DESTINO={'ver-rota':()=>{vai('hoje');$('#rota').scrollIntoView({behavior:p
   sono:()=>folhaSono(),nt:v=>folhaNt(v),escala:()=>telaEscala(),'bebi-cafe':()=>bebeCafe(),'av-sono'(){S.guia.avSono=Date.now();salva();redesenha();toast('Combinado. Leve seus registros de sono para a consulta.')},
   peso(){const w=abre(`<h2>Peso de hoje</h2><form class="col"><div class="f"><label for="pzh">Peso, em kg</label><input id="pzh" inputmode="decimal" placeholder="${fmt(S.perfil.peso)}"></div><p class="mut sm">Melhor ao acordar, depois do banheiro e antes de comer. Uma ou duas vezes por semana bastam.</p><button class="btn">Registrar</button></form>`);$('form',w).onsubmit=e=>{e.preventDefault();const k=num($('#pzh',w).value);if(!k||k<30||k>300)return toast('Confira o peso, em kg.');poePeso(k);fecha();redesenha();toast('Peso registrado.')}},
   revisao:()=>revisao(),semnum(){conf('Desligar os números?','Eu paro de mostrar calorias, gramas, litros e metas de peso. Dá para mudar no perfil quando quiser.','Desligar',()=>{S.perfil.semnum=true;salva();vai('hoje');toast('Pronto. Daqui em diante, só pratos e hábitos.')})},ciencia:v=>ciencia(v),completar:()=>completar()};
-const poePeso=k=>{S.corpo=S.corpo.filter(c=>dkey(c.ts)!==hoje());S.corpo.push({ts:Date.now(),kg:k});S.corpo.sort((a,b)=>a.ts-b.ts);S.perfil.peso=k};
+const poePeso=k=>{S.corpo=S.corpo.filter(c=>N.diaDe(S.perfil,c.ts)!==hoje());S.corpo.push({ts:Date.now(),kg:k});S.corpo.sort((a,b)=>a.ts-b.ts);S.perfil.peso=k};
 
 /* ---------- REVISÃO DA SEMANA ---------- */
 function revisao(){const agora=Date.now(),pend=G.revisaoPendente(S,agora),[de,ate]=G.passada(agora),r=pend?G.semana(S,de,ate):G.semana(S,G.segunda(agora),agora+1),f=G.foco(r.foco,S.perfil);
