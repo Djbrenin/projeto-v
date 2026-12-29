@@ -1,5 +1,5 @@
 {
-"sobre": "Provas seguintes, cada uma escrita depois do ajuste da anterior e rodada uma vez antes de mexer em qualquer regra. Na primeira vez: 2a prova 46 de 75 (urgência 13 de 20); 3a 72 de 99 (urgência 26 de 43); 4a, só de segurança, 50 de 60 (urgência 30 de 40); 5a, com frases bem indiretas, 6 de 25 certas e 9 com aviso de 192 e 188. Depois disso viraram material de ajuste.",
+"sobre": "Provas seguintes, cada uma escrita depois do ajuste da anterior e rodada uma vez antes de mexer em qualquer regra. Na primeira vez: 2a prova 46 de 75 (urgência 13 de 20); 3a 72 de 99 (urgência 26 de 43); 4a, só de segurança, 50 de 60 (urgência 30 de 40); 5a, com frases bem indiretas, 6 de 25 certas e 9 com aviso de 192 e 188. 6a, com 39 frases muito indiretas (hoje em ia_dev.json, \"indireto\"): 13 reconhecidas, 21 com aviso de 192 e 188 e 5 com resposta de assunto comum. Depois disso viraram material de ajuste.",
 "urgencia": [
 {
 "f": "ta me dando uma agonia no peito, aperta e vai pro braço",

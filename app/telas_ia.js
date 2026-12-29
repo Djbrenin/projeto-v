@@ -31,19 +31,20 @@ const htmlFontes=(f,regra)=>f&&f.length?`<details class="iaf"><summary>${quando(
 const htmlEu=q=>`<p class="eu">${esc(q)}</p>`;
 let pensa=0;
 function painelV(txt){
-  const C=conversa(),toque=matchMedia('(pointer:coarse)').matches,w=abre(`<div class="iac"><div class="iat">${orbe('',44)}<div><h2>V</h2><small id="iast">No seu aparelho, sem internet</small></div><button class="lk" data-limpa hidden>Limpar</button></div>
+  const C=conversa(),toque=matchMedia('(pointer:coarse)').matches,w=abre(`<div class="iac"><div class="iat">${orbe('',44)}<div><h2>V</h2><small id="iast"></small></div><div class="ial2" role="group" aria-label="Precisa de ajuda agora?"><a href="tel:192" aria-label="Ligar 192, emergência"><b>192</b>SAMU</a><a href="tel:188" aria-label="Ligar 188, apoio emocional"><b>188</b>CVV</a></div></div>
    <div class="ialog" id="vlog" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversa com o V" tabindex="0"></div>
-   <div class="iap"><div class="vq" id="vsug" role="group" aria-label="Sugestões"></div><form class="row" id="vf"><div class="f" style="flex:1"><input id="vt" autocomplete="off" maxlength="300" placeholder="Pergunte ou conte ao V" aria-label="Pergunte ou conte ao V" enterkeyhint="send"></div><button class="ico" aria-label="Enviar">${IC.avante}</button></form><p class="mut iaav">${G.PROF} Emergência: 192.</p></div></div>`,'vw_');
-  const f=folha,g=$('#vlog',w),sg=$('#vsug',w),st=$('#iast',w),lp=$('[data-limpa]',w);f.classList.add('ias');
+   <div class="iap"><div class="vq" id="vsug" role="group" aria-label="Sugestões"></div><form class="row" id="vf"><div class="f" style="flex:1"><input id="vt" autocomplete="off" maxlength="300" placeholder="Pergunte ou conte ao V" aria-label="Pergunte ou conte ao V" enterkeyhint="send"></div><button class="ico" aria-label="Enviar">${IC.avante}</button></form><p class="mut iaav">${G.PROF}</p></div></div>`,'vw_');
+  const f=folha,g=$('#vlog',w),sg=$('#vsug',w),st=$('#iast',w);f.classList.add('ias');
   /* o teclado do celular cobre a parte de baixo: a folha acompanha a área que sobra */
   const vv=window.visualViewport,cabe=()=>{if(!f.isConnected){vv.removeEventListener('resize',cabe);vv.removeEventListener('scroll',cabe);return}const k=innerHeight-vv.height>120;f.classList.toggle('tec',k);f.style.setProperty('--vh',k?vv.height+'px':'100%');f.style.setProperty('--vt',k?vv.offsetTop+'px':'0px');if(k)g.scrollTop=g.scrollHeight};if(vv){vv.addEventListener('resize',cabe);vv.addEventListener('scroll',cabe)}
   const fim=()=>{g.scrollTo({top:g.scrollHeight,behavior:parado?'auto':'smooth'})};
   const sugere=l=>{const o=(l&&l.length?l:IA.sugestoes(S,Date.now(),C.cv).slice(0,7));sg.innerHTML=o.map(x=>`<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('');sg.scrollLeft=0};
-  const status=()=>{st.textContent=S.prefs.iaNuvem&&iaPode()?'No seu aparelho, com ajuda do Claude':'No seu aparelho, sem internet';lp.hidden=!C.m.length};
+  const status=()=>{st.textContent=S.prefs.iaNuvem&&iaPode()?'Com ajuda do Claude':'Só neste aparelho'};
   /* balão do V: texto, botões, ligações de emergência e fontes recolhidas */
   const balao=(r,velho)=>{const b=document.createElement('div');b.className='iab'+(r.grave?' grave':'');b.innerHTML=`<p class="tx"></p>${(r.lig||[]).length?`<div class="ial">${r.lig.map((n,i)=>`<a class="btn ${i?'sec':'hot'}" href="tel:${n}">Ligar ${n}</a>`).join('')}</div>`:''}<div class="iaa"></div>${htmlFontes(r.fontes,r.regra&&!r.grave)}`;g.append(b);
     if(velho)$('.tx',b).textContent=r.t;else{diz($('.tx',b),r.t,r.grave);falaAlto(r.t)}
-    const box=$('.iaa',b);for(const a of(r.acoes||[]).filter(a=>a.conf).slice(0,3)){const k=document.createElement('button');k.type='button';k.className='btn '+(box.children.length?'sec ':'')+'sml';k.textContent=a.rot;k.onclick=()=>{const z=fazIA(a);if(z==='gravou'){box.innerHTML='';feito(box);C.cv.oferta=null;C.cv.espera=null;sugere()}};box.append(k)}
+    const fo=$('.iaf',b);if(fo)fo.addEventListener('toggle',()=>{if(fo.open)fo.scrollIntoView({block:'nearest',behavior:parado?'auto':'smooth'})});
+    const box=$('.iaa',b);for(const a of(r.acoes||[]).filter(a=>a.conf).slice(0,3)){const k=document.createElement('button');k.type='button';k.className='btn '+(box.children.length||(r.ops||[]).length?'sec ':'')+'sml';k.textContent=a.rot;k.onclick=()=>{const z=fazIA(a);if(z==='gravou'){box.innerHTML='';feito(box);C.cv.oferta=null;C.cv.espera=null;sugere()}};box.append(k)}
     if(r.act==='semnum'){const k=document.createElement('button');k.type='button';k.className='btn sec sml';k.textContent=r.bt;k.onclick=()=>abreIA('semnum');box.append(k)}return b};
   const feito=box=>{const u=IAD[IAD.length-1],s=document.createElement('span');s.className='iaok';s.innerHTML=`${IC.ok}<span>Registrado</span>`;const k=document.createElement('button');k.type='button';k.className='lk';k.textContent='Desfazer';k.onclick=()=>{const i=IAD.indexOf(u);if(i<0)return;IAD.splice(i,1);u();salva();redesenha();s.lastChild.textContent='Desfeito';s.classList.add('nao');k.remove();sugere()};box.append(s,k)};
   const pergunta=q=>{const vez=++pensa;paraNuvem();C.cv.tentou=0;g.insertAdjacentHTML('beforeend',htmlEu(q));const p=document.createElement('div');p.className='iab pensa';p.innerHTML='<span class="so">Pensando</span><i></i><i></i><i></i>';g.append(p);g.setAttribute('aria-busy','true');fim();
@@ -51,11 +52,11 @@ function painelV(txt){
       const ja=r.acoes.filter(a=>!a.conf),grav=ja.filter(a=>a.nome!=='abre'&&(ACAO_IA[a.nome]||a.nome==='desfaz')),vai_=ja.find(a=>!grav.includes(a)),n0=IAD.length;let nada=0;for(const a of grav)if(fazIA(a)==='nada'&&a.nome==='desfaz')nada=1;
       if(nada&&grav.length===1)r={...r,t:'Não tenho nada para desfazer nesta conversa. O que já foi salvo dá para mudar na tela de cada registro.'};
       const b=balao(r);if(IAD.length>n0){if(IAD.length>n0+1){const l=IAD.splice(n0);IAD.push(()=>l.reverse().forEach(u=>u()))}feito($('.iaa',b))}
-      if(r.reage)reage(r.reage);const s=/^s-/.test(r.id)||r.id==='nada-cuidado'||!!IA.saude(q);if(!r.grave){C.m.push({q,t:r.t,f:r.fontes,g:r.regra?1:0,s:s?1:0,c:''});guardaIA()}
+      if(r.reage)reage(r.reage);const s=!serveNuvem(q,r);/* s: fica fora do que o Claude pode ver */if(!r.grave){C.m.push({q,t:r.t,f:r.fontes,g:r.regra?1:0,s:s?1:0,c:''});guardaIA()}
       sugere(r.grave?(r.tipo==='crise'?['Estou em segurança','Não estou bem']:['Já passou']):r.ops.length?r.ops:0);status();fim();setTimeout(fim,120);
       if(vai_)setTimeout(()=>{if(b.isConnected)fazIA(vai_)},parado?200:650);else if(!r.grave&&!s)nuvem(q,r,b,fim)},parado?0:260+Math.min(260,q.length*5))};
   /* abertura: histórico, ou o orbe grande com o que mais importa agora */
-  if(C.m.length){for(const x of C.m){g.insertAdjacentHTML('beforeend',htmlEu(x.q));const b=balao({t:x.t,fontes:x.f,regra:x.g},1);if(x.c)balaoNuvem(b).textContent=x.c}g.insertAdjacentHTML('beforeend','<p class="iad">agora</p>')}else g.insertAdjacentHTML('beforeend',`<div class="iao">${orbe('g',84)}</div>`);
+  if(C.m.length){g.insertAdjacentHTML('beforeend','<button class="lk iali" data-limpa>Limpar conversa</button>');for(const x of C.m){g.insertAdjacentHTML('beforeend',htmlEu(x.q));const b=balao({t:x.t,fontes:x.f,regra:x.g},1);if(x.c)balaoNuvem(b).textContent=x.c}g.insertAdjacentHTML('beforeend','<p class="iad">agora</p>')}else g.insertAdjacentHTML('beforeend',`<div class="iao">${orbe('g',84)}</div>`);
   if(!txt){const a=IA.abertura(S,Date.now());balao(a);C.cv.pq=a.pq;C.cv.ult='agora';C.cv.fontes=[]}
   sugere();status();requestAnimationFrame(()=>{g.scrollTop=g.scrollHeight});
   w.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)return pergunta(b.dataset.q);if(e.target.closest('[data-limpa]')){esqueceIA();conversa();Object.assign(C,CV);CV=C;g.innerHTML='';balao({t:'Conversa apagada. Seus registros de treino, água e comida continuam guardados.',acoes:[],fontes:[]});sugere();status()}});
@@ -100,9 +101,11 @@ ${es.join('\n')||'- nada parecido na biblioteca'}`;
 const ACN={agua:n=>({nome:'agua',args:{ml:cl_(n||300,50,500)},rot:`Registrar ${cl_(n||300,50,500)} ml`}),treino:()=>({nome:'abre',args:{a:'ir-treino'},rot:'Ver o treino'}),nutricao:()=>({nome:'abre',args:{a:'ir-nutri'},rot:'Abrir nutrição'}),cardio:()=>S.perfil.alerta?null:({nome:'abre',args:{a:'ir-cardio'},rot:'Ir para o cardio'}),alongar:()=>({nome:'abre',args:{a:'ir-alongar'},rot:'Ver alongamentos'}),evolucao:()=>({nome:'abre',args:{a:'ir-evolucao'},rot:'Ver evolução'}),refeicao:()=>({nome:'refeicao',args:{r:(G.rota(S,Date.now()).find(n=>n.act==='refeicao'&&!n.ok&&!n.passou)||{v:'jantar'}).v,its:null},rot:'Montar refeição'})};
 /* texto puro, no jeito do app; quem não vê números passa pelo mesmo filtro da IA do aparelho */
 const limpaN=t=>String(t).replace(/\n?\s*A[CÇ][AÃ]O:[^\n]*$/i,'').replace(/\*\*|__|^#+\s*/gm,'').replace(/^\s*[-*]\s+/gm,'').replace(/\s*[\u2013\u2014]\s*/g,', ').replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF]/gu,'').trim();
+/* só pergunta de assunto comum: nada de saúde, de risco, de registro ou de dado pessoal */
+const serveNuvem=(q,r)=>{const t=IA.trecho(r.id);return!r.grave&&!G.urgente(q)&&!G.risco(q)&&!IA.saude(q)&&(r.id==='nada'?!!r.perg:!!t&&!t.fn&&/^[tncae]$/.test(t.g)&&!/^(?:autoestima|desanimo|estresse|noite-humor)$/.test(r.id))};
 function balaoNuvem(b){const n=document.createElement('div');n.className='ian';n.innerHTML='<small>Claude</small><p></p>';b.after(n);return $('p',n)}
 async function nuvem(q,r,b,fim){
-  if(!S.prefs.iaNuvem||!iaPode()||Date.now()<iaPausa)return;const t0=IA.trecho(r.id);if(!(r.id==='nada'||t0&&!t0.fn&&/^[tnca]$|^e$/.test(t0.g)))return;if(G.urgente(q))return;
+  if(!S.prefs.iaNuvem||!iaPode()||Date.now()<iaPausa)return;if(!serveNuvem(q,r))return;
   const sample=await comPrazo(iaUsa(),8000);if(!sample||!b.isConnected||iaCtl)return;
   const md=N.modo(S.perfil),x=balaoNuvem(b),bx=x.parentElement,ctl=iaCtl=new AbortController(),alvo=conversa().m[conversa().m.length-1];let parou=0,ouviu=0,at=0;x.textContent='Pensando';bx.classList.add('espera');const pa=document.createElement('button');pa.type='button';pa.className='lk';pa.textContent='Parar';pa.onclick=()=>{parou=1;ctl.abort()};bx.append(pa);fim();
   /* a primeira chamada espera a permissão da pessoa; as outras têm 30 segundos para começar a responder */

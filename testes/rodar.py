@@ -14,7 +14,7 @@ NODE={'test_logic':('progressão de carga',[],60),'test_volume':('rotinas e nome
  'test_noite':('três semanas de trabalho noturno',['rapido'],900),'movimento':('reações do avatar',[],120),'mov_ex':('exercícios e alongamentos do avatar',[],120),
  'test_bugs':('bugs conhecidos das contas e do guia',[],60)}
 WEB={'bugs_web':('bugs conhecidos na tela',[],600),'frame':('versão dentro do Claude',[],240),'v1':('primeira vez no app',[],420),'flow':('um treino inteiro',[],420),'perfis':('perfis especiais',[],420),'noite':('trabalho noturno',[],600),
- 'noite2':('lembretes, backup e modo offline',[],420),'desk':('quatro telas, migração, pulseira e backup',[],600),'vida':('avatar em movimento',[],600),'todos':('todos os exercícios desenham',[],900)}
+ 'noite2':('lembretes, backup e modo offline',[],420),'desk':('quatro telas, migração, pulseira e backup',[],600),'ia_tela':('conversa com o V e ajuda extra do Claude',[],600),'vida':('avatar em movimento',[],600),'todos':('todos os exercícios desenham',[],900)}
 def roda(nome,rapido=False):
     web=nome in WEB; q,arg,lim=(WEB if web else NODE)[nome]; cmd=[sys.executable,str(T/f'{nome}.py')] if web else [shutil.which('node') or 'node',str(T/f'{nome}.js')]
     env={**os.environ,'PYTHONUTF8':'1','PYTHONUNBUFFERED':'1'}; env.setdefault('TZ','America/Sao_Paulo'); t=time.time(); log=SAIDA/f'{nome}.log'

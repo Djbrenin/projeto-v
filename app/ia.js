@@ -27,8 +27,10 @@ function conserta(r){const b=base();if(b.id.has(r)||/\d/.test(r)||r.length<4)ret
 /* nota de 0 a 1: o quanto a pergunta parece com um dos jeitos de perguntar guardados, mais as palavras em comum */
 function busca(rs,k,filtro){const b=base();if(!b||!rs.length)return[];const q=[],idf=[];let tot=0;for(const r of rs){const x=conserta(r),i=b.id.has(x)?b.id.get(x):-1;if(i>=0&&q.includes(i))continue;const w=i<0?b.max*.62:b.idf[i];q.push(i);idf.push(w);tot+=w}
   const bag=new Map();q.forEach((i,j)=>{if(i<0)return;const l=b.D.idx[b.rz[i]];for(let z=0;z<l.length;z+=2)bag.set(l[z],(bag.get(l[z])||0)+idf[j]*Math.min(1,.45+l[z+1]*.14))});
-  const o=[];for(const[i,s]of bag){const t=b.D.trechos[i];if(filtro&&!filtro(t))continue;let v=0,cb=0,mv=[];for(const p of t.v||[]){let c=0,u=0;for(const x of p){u+=b.idf[x];const j=q.indexOf(x);if(j>=0)c+=idf[j]}const d=c/(c+CFG.a*(tot-c)+CFG.b*(u-c));if(d>v){v=d;cb=c/tot;mv=p}}o.push([t,(.8*v+.2*s/tot)*(cb<CFG.c?CFG.d:1)*(t.id.startsWith('e-')?.86:1),mv])}
+  const o=[];for(const[i,s]of bag){const t=b.D.trechos[i];if(filtro&&!filtro(t))continue;let v=0,cb=0,mv=[];for(const p of t.v||[]){let c=0,u=0;for(const x of p){u+=b.idf[x];const j=q.indexOf(x);if(j>=0)c+=idf[j]}const d=c/(c+CFG.a*(tot-c)+CFG.b*(u-c));if(d>v){v=d;cb=c/tot;mv=p}}if(v<.99&&mv.length&&mv.every(x=>q.indexOf(x)<0||GENERICA.has(b.rz[x])))v*=.35;o.push([t,(.8*v+.2*s/tot)*(cb<CFG.c?CFG.d:1)*(t.id.startsWith('e-')?.86:1),mv])}
   return o.sort((x,y)=>y[1]-x[1]).slice(0,k||5)}
+/* sozinhas, estas palavras não dizem o assunto */
+const GENERICA=new Set('porque quanto quantos quanta quantas qual quais quando onde quem melhor pode precisa funciona fazmal oque oquee hoje agora dia semana hora tempo antes depois mais menos muito pouco bom boa ruim novo outro todo toda sempre nunca nao sim fazer faz vez comeco parar'.split(' ').map(raiz));
 const trecho=id=>{const b=base();return b&&b.por.has(id)?b.D.trechos[b.por.get(id)]:null};
 const fontesDe=t=>{const b=base();return(t.f||[]).map(i=>b.D.fontes[i]).map(f=>({ref:f.ref,url:f.url,lido:f.lido}))};
 
@@ -89,7 +91,7 @@ const VB='(?:bebi|tomei|comi|almocei|jantei|lanchei|treinei|malhei|corri|caminhe
 /* vírgula só separa quando vem outro verbo: "almocei arroz, feijão e ovo" é uma coisa só */
 const INI=new RegExp('^ (?:e |ai |depois |entao |mas )?'+VB+' '),frases=t=>String(t).split(/[;!?\n]+|\.(?!\d)/).flatMap(s=>{const o=[];for(const p of s.split(/,(?!\d)/))o.length&&!INI.test(norm(p))?o[o.length-1]+=' e '+p:o.push(p);return o});
 const partes=txt=>frases(txt).flatMap(p=>norm(p).split(new RegExp(' (?:e|depois|ai|entao|mas) (?='+VB+' )'))).map(p=>' '+p.trim()+' ').filter(p=>p.trim());
-const HIPO=/ (?:se eu|o que|posso|devo|pode|sera|quanto|quanta|quantos|quantas|quando|qual|faz mal|precis[oa]|tenho que|deveria|seria|melhor|e bom|e ruim|por que|vale|como) /,PASSADO=/ (?:ontem|anteontem|semana passada|outro dia|mes passado|todo dia|todos os dias|sempre|costumo|normalmente|geralmente|por dia|toda noite|toda manha) /,NEG=/ (?:nao|nunca|nem|nada) /;
+const HIPO=/ (?:se eu|o que|posso|devo|pode|sera|quanto|quanta|quantos|quantas|quando|qual|faz mal|precis[oa]|tenho que|deveria|seria|melhor|e bom|e ruim|por que|vale|como) /,PEDE=/ (?:qual|quais|quanto|quanta|quantos|quantas|quando|onde|quem|por que|porque|o que|que|como (?!e |um |uma |so |doce|pouco|muito|escondid)|pode|posso|podemos|devo|deveria|preciso|precisa|quero|queria|da para|faz mal|faz bem|funciona|adianta|vale|compensa|serve|ajuda|atrapalha|melhor|pior|ou|monta|mostra|explica|ensina|fala|diz|me da|sugere|tem|e bom|e ruim|e normal|engorda|emagrece|emagrecer) /,PASSADO=/ (?:ontem|anteontem|semana passada|outro dia|mes passado|todo dia|todos os dias|sempre|costumo|normalmente|geralmente|por dia|toda noite|toda manha) /,NEG=/ (?:nao|nunca|nem|nada) /;
 const TERC=/ (?:minha mae|meu pai|meu filho|minha filha|meu amigo|minha amiga|ele|ela|meu namorado|minha namorada|minha esposa|meu marido) /;
 function quantoBebeu(q){let m;const q1=q.replace(new RegExp(' (?:'+RN+') litros? e meio '),(x,a)=>' '+(nu(a)+.5)+' l ').replace(/ litro e meio /,' 1.5 l ');
   if(m=new RegExp(' '+RN+' (?:copos?|canecas?|garrafas?|garrafinhas?|vezes) (?:cheios? |cheias? )?de '+RN+' (ml|l|litros?) ').exec(q1))return Math.round(nu(m[1])*nu(m[2])*(m[3]==='ml'?1:1000));
@@ -274,7 +276,7 @@ const NADA=['Essa eu não sei responder.','Isso está fora do que eu estudei.','
 function responde(S,txt,agora,conv){
   agora=agora||Date.now();conv=conv||{};const p=S.perfil,md=N.modo(p);let cx=null;
   const X={S,p,md,agora,conv,nome:String(p.nome||'').split(' ')[0]||'você',c:()=>cx||(cx=G.ctx(S,agora))};
-  const fim=(r,cert)=>{const fs=r.fontes||(r.f||[]).map(i=>trecho('e-'+i)).filter(Boolean).flatMap(fontesDe),ac=(r.acoes||[]).filter(a=>a&&a.rot),o={id:r.id,t:(r.grave?r.t:semNumeros(r.t,md)).replace(/(\d)\s?\u2013\s?(\d)/g,'$1 a $2'),fontes:fs,acoes:ac,grave:r.grave||0,certeza:cert==null?1:Math.round(cert*100)/100,origem:'local',regra:r.regra?1:0,ops:r.ops||[],lig:r.lig,tipo:r.tipo,sub:r.sub,reage:r.reage};
+  const fim=(r,cert)=>{const fs=r.fontes||(r.f||[]).map(i=>trecho('e-'+i)).filter(Boolean).flatMap(fontesDe),ac=(r.acoes||[]).filter(a=>a&&a.rot),o={id:r.id,t:(r.grave?r.t:semNumeros(r.t,md)).replace(/(\d)\s?\u2013\s?(\d)/g,'$1 a $2'),fontes:fs,acoes:ac,grave:r.grave||0,certeza:cert==null?1:Math.round(cert*100)/100,origem:'local',regra:r.regra?1:0,ops:r.ops||[],lig:r.lig,tipo:r.tipo,sub:r.sub,reage:r.reage,perg:/\?/.test(txt)||PEDE.test(norm(txt))};
     /* act, v e bt: o formato antigo, usado pelas telas e pelos testes de guia.js */
     const a=ac.find(x=>x.conf);if(r.act){if(!(r.act==='semnum'&&!md.num)){o.act=r.act;o.bt=r.bt}}else if(a){o.act=a.nome==='abre'?a.args.a:a.nome==='alonga'?a.args.r:a.nome;o.v=a.nome==='refeicao'?a.args.r:a.nome==='agua'?a.args.ml:a.args.v;o.bt=a.rot}
     conv.n=(conv.n||0)+1;conv.espera=r.espera||null;if(r.grave){conv.grave=agora;conv.ult=conv.tema=null;conv.rs=null}else{conv.ult=r.id;conv.tema=trecho(r.id)&&!trecho(r.id).fn?r.id:null;conv.rs=r.rs||X.rs||null;conv.pq=r.pq||null;conv.fontes=fs;conv.oferta=/\?\s*(?:$|[A-ZÉ])/.test(o.t)&&a&&ac.length?a:null;conv.vistos=[...(conv.vistos||[]),r.id].slice(-12)}
@@ -285,6 +287,7 @@ function responde(S,txt,agora,conv){
   const q=norm(txt),rs=X.rs=raizes(txt);if(!q.trim())return fim({id:'nada',t:'Não peguei. Pode escrever de novo?'+LINHA,ops:sugestoes(S,agora,conv).slice(0,3)},0);
   /* logo depois de uma conversa sobre morte ou machucado, o app não volta ao treino como se nada fosse */
   if(conv.crise&&agora-conv.crise<72e5&&q.trim().split(' ').length<9&&!FEITO.test(q)){if(NAO.test(q)||/ (?:sozinh[oa]|nao estou|nao sei|em perigo|mais ou menos) /.test(q))return Object.assign(fim({id:'urg',tipo:'crise',sub:'segue',grave:1,lig:['192','188'],t:'Então ligue 192 agora, ou vá para perto de alguém. Se consegue falar, ligue também 188, o CVV: eles atendem de graça, a qualquer hora. Você não precisa passar por isso sem companhia.'}),{});if(SIM.test(q)||/ (?:estou bem|estou segur[oa]|seguranca|melhor|obrigad[oa]|valeu) /.test(q)){conv.crise=0;return fim({id:'crise-ok',t:'Que bom que você está em segurança. Conversar ajuda, mesmo quando parece pouco: o CVV, no 188, ouve de graça e a qualquer hora. Hoje, só o básico já vale: água, comida e descanso. Eu continuo aqui.'})}}
+  if(conv.grave&&!conv.crise&&agora-conv.grave<72e5&&/ (?:ja passou|passou|melhorei|melhorou|estou melhor|estou bem|foi so isso|era brincadeira|nao era nada) /.test(q))return fim({id:'grave-passou',t:'Que bom que aliviou. Mesmo assim, procure um médico hoje e conte o que aconteceu, a que horas e o que você estava fazendo. Hoje não treine. Se voltar, ligue 192 na hora.'});
   /* 2. resposta que eu estava esperando */
   const ce=q.trim().split(' ').length<=7,ex=G.INT.find(i=>norm(i.q)===q);
   if(!ex&&conv.espera&&ce){const w=conv.espera;
@@ -310,8 +313,8 @@ function responde(S,txt,agora,conv){
   /* 5. continuação do assunto */
   const k=continua(q,rs,X);if(k)return fim(k,.8);
   /* 6 e 7. dados da pessoa e estudos */
-  const y=conhece(q,rs,X);const afirma=!/\?/.test(txt)&&!HIPO.test(q)&&/ (?:estou|sinto|fiquei|mim|comigo|nao consigo|me sinto) /.test(q),piso=afirma?CFG.certo+.12:CFG.certo,inexp=y&&y[2]&&y[2][0]&&y[1]<.78&&!/^(?:ex-|volume-meu|alimento)/.test((y[0]||{}).id||'')&&semExplicar(q,y[2][0][2]);
-  if(y&&y[0]&&y[1]>=piso/* nota mínima; quem afirma algo de si precisa de mais certeza */&&!inexp)return fim(y[0],y[1]);
+  const y=conhece(q,rs,X);const afirma=!/\?/.test(txt)&&!PEDE.test(q),piso=afirma?rs.length>3?.65:.61:CFG.certo,inexp=y&&y[2]&&y[2][0]&&y[1]<.78&&!/^(?:ex-|volume-meu|alimento)/.test((y[0]||{}).id||'')&&semExplicar(q,y[2][0][2]);
+  if(y&&y[0]&&y[1]>=piso/* nota mínima; quem afirma algo de si precisa de mais certeza */&&!inexp&&!(afirma&&/^e-/.test(y[0].id)&&/ (?:me|eu|mim|meu|minha) /.test(q)))return fim(y[0],y[1]);
   /* não entendi, mas a frase fala de corpo ou de sofrimento: aviso antes de qualquer sugestão */
   if(inexp||SOFRE.test(q)||q.match(FORTE))return fim(cuidado('corpo'),0);
   /* quase entendi: pergunto em vez de chutar */
@@ -324,6 +327,7 @@ function conhece(q,rs,X){
   const l=busca(rs,4,t=>t.g!=='s'||t.id==='s-exame'),t=l[0],nota=t?t[1]:0,e=exercicio(q),m=musculo(q),forte=t&&nota>=.72;
   if(!base()){/* sem a base: as respostas prontas de guia.js */const s=norm(q);let b=null,n=0;for(const i of G.INT){const z=(s.match(new RegExp(i.k.source,'g'))||[]).join('').length;if(z>n){n=z;b=i}}return b?[pessoal(b.id,q,X),.6]:null}
   if(m&&/ (?:series|serie|volume) /.test(q)&&/ (?:faco|estou fazendo|tenho feito|fiz|no meu plano) /.test(q))return[sobreMus(m,q,X),.9];
+  if((e||m)&&!forte&&/ (?:todo dia|todos os dias|(?:\w+ )?(?:vez|vezes) (?:na|por) semana) /.test(q)&&trecho('frequencia'))return[deTrecho(trecho('frequencia'),X),.8];
   if(!forte){
     if(e&&!/ (?:faz mal|emagrec\w+|melhor horario|todo dia|engorda|antes|depois|seca|tira) /.test(q)&&nota<.72)return[sobreEx(e,q,X),.8];
     if(m&&(/ (?:series|serie|volume) /.test(q)&&/ (?:quantas|quanto|meu|minha|faco|semana) /.test(q)&&/ (?:faco|estou|tenho|meu|minha|fiz) /.test(q)||/ (?:exercicios?|treinar?|treino|crescer|aumentar|fortalecer|melhor|bom|boa) /.test(q)&&nota<.6&&!/ (?:quantas vezes|pode|todo dia|emagrec\w+) /.test(q)))return[sobreMus(m,q,X),.7];
