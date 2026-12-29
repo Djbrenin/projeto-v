@@ -12,9 +12,10 @@ with segura(errs),servidor() as sv,sync_playwright() as p:
         cx=b.new_context(viewport={'width':W,'height':H},locale='pt-BR',timezone_id='America/Sao_Paulo'); pg=cx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)[:300]))
         pg.goto(sv.url); pg.evaluate(SEED,n=='m'); pg.reload(); pg.wait_for_timeout(900); pg.wait_for_timeout(1500); pg.screenshot(path=SAIDA/f'z_{n}_status.png')
         if n=='m':
-            nt=pg.evaluate('PV.S.treinos.length'); confere(nt==34 and pg.evaluate("localStorage.getItem('projetov.v1')!==null"),f'os 34 treinos da Forja não migraram ({nt})')
+            nt=pg.evaluate('PV.S.treinos.length'); confere(nt==34,f'os 34 treinos da Forja não migraram ({nt})')
             print('migrou:',pg.inner_text('.nome h2'),'| treinos',nt,'| V diz:',pg.inner_text('#fala h2')); pg.click('#fala .btn'); pg.wait_for_timeout(700); pg.screenshot(path=SAIDA/'z_m_comp.png')
             pg.fill('#altura','178'); pg.click('[data-cart=sexo] [data-v=m]'); go=lambda:(pg.click('#fp > .btn'),pg.wait_for_timeout(150)); go(); pg.click('[data-cart=objetivo] [data-v=gordura]'); go(); go(); pg.click('[data-cart=turno] [data-v=dia]'); go(); pg.click('[data-v=pe]'); pg.click('[data-v=muito]'); go(); pg.click('[data-cart=evita] [data-v=leite]'); pg.click('[data-cart=evita] [data-v=ovo]'); go(); go(); pg.wait_for_timeout(200); go(); pg.wait_for_timeout(600); pg.click('#fala .btn'); pg.wait_for_timeout(2500); pg.screenshot(path=SAIDA/'z_m_rev.png'); pg.click('.sheet [data-aj]'); pg.wait_for_timeout(500); print('guia',pg.evaluate('JSON.stringify(PV.S.guia)')); print('completou',pg.evaluate("JSON.stringify([PV.S.perfil.altura,PV.S.perfil.evita,PV.S.perfil.dias,PV.S.treinos.length,N.comida(PV.S.perfil,0).kcal])"),'| V:',pg.inner_text('#fala h2'))
+            confere(pg.evaluate("(JSON.parse(localStorage.getItem('projetov.v1')||'{}').treinos||[]).length")==34,'depois de completar o perfil, os treinos da Forja não ficaram guardados na chave nova')
         for a in('treino','exercicios','cardio','alongar','nutri','evolucao'):
             if a in('exercicios','cardio','alongar'): pg.click(f'.sub [data-aba={a}]')
             else: pg.click(f'nav [data-aba={a}]')

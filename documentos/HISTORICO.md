@@ -38,6 +38,13 @@ Raiz nova criada a partir de `/projeto/app`, que ficou intacta.
 - A construção nova saiu igual byte a byte a `dist/artifact` e `dist/projeto-v` (commit `a6e5cf0`). O zip tem os mesmos arquivos; só as datas internas mudam.
 - `alim.js`, `body.js`, os três ícones e todos os dados do avatar foram refeitos dos originais e saíram iguais.
 
+**Achados que ficaram para os donos**
+
+- 17 das 49 miniaturas de `thumbs.js` estão velhas: foram feitas antes da última mudança de poses e do motor. `python3 ferramentas/thumbs.py` refaz (dono: desempenho). As outras 32 saem iguais.
+- `test_escala.js`: 83 casos raros conhecidos, em três tipos (dono: bugs).
+- Yamada 2022: o app diz 26 países, como o texto completo; o resumo no PubMed diz 23. A equação do código bate com a do artigo.
+- Quatro artigos têm correção publicada que ninguém leu: Morton 2018, Thomas 2016, Reynolds 2019 e Hall 2019 (duas).
+
 ## Antes
 
 O app nasceu como Forja, só treino. Virou Projeto V com o guia, água, comida, alongamento e, depois, o caminho de quem trabalha à noite. Os dados da Forja ainda são lidos.
