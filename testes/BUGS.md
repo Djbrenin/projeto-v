@@ -15,12 +15,12 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 
 | Nº | Grav. | O quê | Dono |
 |---|---|---|---|
-| 1 | A | Urgência sem resposta de urgência, e alarme falso | ia |
-| 2 | A | "Posso treinar?" responde "Pode" quando não devia | ia |
-| 3 | A | Orienta emagrecer quem está abaixo do peso | ia |
+| 1 | A | Urgência sem resposta de urgência, e alarme falso (corrigido no ramo ia) | ia |
+| 2 | A | "Posso treinar?" responde "Pode" quando não devia (corrigido no ramo ia) | ia |
+| 3 | A | Orienta emagrecer quem está abaixo do peso (corrigido no ramo ia) | ia |
 | 4 | A | Sinal de alerta não trava treino nem cardio forte | bugs, ios (cardio), ia (resposta) |
-| 5 | A | Urina com sangue ou escura recebe a meta de água | ia |
-| 6 | A | Caloria para quem não deve ver número | ia |
+| 5 | A | Urina com sangue ou escura recebe a meta de água (corrigido no ramo ia) | ia |
+| 6 | A | Caloria para quem não deve ver número (corrigido no ramo ia) | ia |
 | 7 | A | Dados ilegíveis são cobertos sem cópia | bugs |
 | 8 | A | Um campo nulo impede abrir as telas | bugs |
 | 9 | A | Backup colado roda código na página | bugs |

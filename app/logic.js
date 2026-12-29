@@ -6,7 +6,7 @@ const pad=n=>String(n).padStart(2,'0');
 const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 /* o dia do diário de um horário: quem dorme tarde ou trabalha à noite não vira o dia à meia-noite */
 const dk=(S,t)=>window.N&&S.perfil?N.diaDe(S.perfil,t):dkey(t);
-const novo=()=>({v:1,perfil:null,plano:{ciclo:1,semana:1,idx:0},treinos:[],cardio:[],diario:{},corpo:[],fcr:[],trocas:{},atual:null,cardioAtual:null,prefs:{som:true,voz:false},along:[],meus:[],guia:{kcalAj:0,rev:null,foco:null}});
+const novo=()=>({v:1,perfil:null,plano:{ciclo:1,semana:1,idx:0},treinos:[],cardio:[],diario:{},corpo:[],fcr:[],trocas:{},atual:null,cardioAtual:null,prefs:{som:true,voz:false,iaNuvem:false},along:[],meus:[],guia:{kcalAj:0,rev:null,foco:null}});
 /* ---- plano ---- */
 const NIVEL={ini:{nome:'Iniciante',sub:'até 6 meses de treino constante',rir:[3,3,2,2,2,4]},int:{nome:'Intermediário',sub:'de 6 meses a 3 anos',rir:[3,2,2,1,1,4]},ava:{nome:'Avançado',sub:'mais de 3 anos',rir:[2,2,1,1,1,4]}};
 const SEMANAS=6;

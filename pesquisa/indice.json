@@ -1,5 +1,26 @@
 [
  {
+  "id": "acog-2020",
+  "titulo": "Physical Activity and Exercise During Pregnancy and the Postpartum Period: ACOG Committee Opinion, Number 804",
+  "autores": "American College of Obstetricians and Gynecologists",
+  "ano": 2020,
+  "revista": "Obstet Gynecol",
+  "doi": "10.1097/AOG.0000000000003772",
+  "pmid": "32217980",
+  "tema": "treino",
+  "tipo": "posicionamento de sociedade médica",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "ACOG 2020",
+  "palavras": [
+   "gravidez",
+   "grávida",
+   "pós-parto",
+   "amamentação"
+  ],
+  "arquivo": "pesquisa/estudos/acog-2020.md"
+ },
+ {
   "id": "acsm-2007",
   "titulo": "American College of Sports Medicine position stand. Exercise and fluid replacement",
   "autores": "American College of Sports Medicine, Sawka MN, Burke LM et al.",
@@ -109,6 +130,49 @@
   "arquivo": "pesquisa/estudos/algharbi-2026.md"
  },
  {
+  "id": "antonio-2021",
+  "titulo": "Common questions and misconceptions about creatine supplementation: what does the scientific evidence really show?",
+  "autores": "Antonio J, Candow DG, Forbes SC et al.",
+  "ano": 2021,
+  "revista": "J Int Soc Sports Nutr",
+  "doi": "10.1186/s12970-021-00412-w",
+  "pmid": "33557850",
+  "pmc": "PMC7871530",
+  "tema": "nutricao",
+  "tipo": "revisão narrativa de especialistas",
+  "quanto_lido": "texto completo, trechos principais",
+  "conferido": "PubMed, resumo e trechos do texto completo, 29/12/2026",
+  "nome_no_app": "Antonio 2021",
+  "palavras": [
+   "creatina",
+   "queda de cabelo",
+   "rim",
+   "retenção de água",
+   "saturação"
+  ],
+  "arquivo": "pesquisa/estudos/antonio-2021.md"
+ },
+ {
+  "id": "backer-2023",
+  "titulo": "Exertional Rhabdomyolysis in Athletes: Systematic Review and Current Perspectives",
+  "autores": "Bäcker HC, Richards JT, Kienzle A et al.",
+  "ano": 2023,
+  "revista": "Clin J Sport Med",
+  "doi": "10.1097/JSM.0000000000001082",
+  "pmid": "36877581",
+  "tema": "treino",
+  "tipo": "revisão sistemática",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Bäcker 2023",
+  "palavras": [
+   "urina escura",
+   "xixi cor de coca",
+   "rabdomiólise"
+  ],
+  "arquivo": "pesquisa/estudos/backer-2023.md"
+ },
+ {
   "id": "behm-2016",
   "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
   "autores": "Behm DG, Blazevich AJ, Kay AD et al.",
@@ -128,6 +192,68 @@
    "mobilidade"
   ],
   "arquivo": "pesquisa/estudos/behm-2016.md"
+ },
+ {
+  "id": "blake-2025",
+  "titulo": "Hypercaloric 16:8 time-restricted eating during 8 weeks of resistance exercise in well-trained men and women",
+  "autores": "Blake DT, Hamane C, Pacheco C et al.",
+  "ano": 2025,
+  "revista": "J Int Soc Sports Nutr",
+  "doi": "10.1080/15502783.2025.2492184",
+  "pmid": "40241374",
+  "pmc": "PMC12006946",
+  "tema": "nutricao",
+  "tipo": "ensaio randomizado",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Blake 2025",
+  "palavras": [
+   "jejum intermitente",
+   "massa",
+   "16 por 8"
+  ],
+  "arquivo": "pesquisa/estudos/blake-2025.md"
+ },
+ {
+  "id": "brobakken-2023",
+  "titulo": "Abdominal aerobic endurance exercise reveals spot reduction exists: A randomized controlled trial",
+  "autores": "Brobakken MF, Krogsaeter I, Helgerud J et al.",
+  "ano": 2023,
+  "revista": "Physiol Rep",
+  "doi": "10.14814/phy2.15853",
+  "pmid": "38010201",
+  "pmc": "PMC10680576",
+  "tema": "treino",
+  "tipo": "ensaio randomizado",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Brobakken 2023",
+  "palavras": [
+   "perder barriga",
+   "abdominal",
+   "gordura localizada"
+  ],
+  "arquivo": "pesquisa/estudos/brobakken-2023.md"
+ },
+ {
+  "id": "burke-2023",
+  "titulo": "The Effects of Creatine Supplementation Combined with Resistance Training on Regional Measures of Muscle Hypertrophy: A Systematic Review with Meta-Analysis",
+  "autores": "Burke R, Piñero A, Coleman M et al.",
+  "ano": 2023,
+  "revista": "Nutrients",
+  "doi": "10.3390/nu15092116",
+  "pmid": "37432300",
+  "pmc": "PMC10180745",
+  "tema": "nutricao",
+  "tipo": "revisão sistemática com meta-análise",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Burke 2023",
+  "palavras": [
+   "creatina",
+   "hipertrofia"
+  ],
+  "arquivo": "pesquisa/estudos/burke-2023.md"
  },
  {
   "id": "chellappa-2021",
@@ -195,6 +321,131 @@
   "arquivo": "pesquisa/estudos/craven-2022.md"
  },
  {
+  "id": "damas-2018",
+  "titulo": "The development of skeletal muscle hypertrophy through resistance training: the role of muscle damage and muscle protein synthesis",
+  "autores": "Damas F, Libardi CA, Ugrinowitsch C",
+  "ano": 2018,
+  "revista": "Eur J Appl Physiol",
+  "doi": "10.1007/s00421-017-3792-9",
+  "pmid": "29282529",
+  "tema": "treino",
+  "tipo": "revisão narrativa",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Damas 2018",
+  "palavras": [
+   "dor muscular",
+   "dor no dia seguinte",
+   "sem dor sem ganho"
+  ],
+  "arquivo": "pesquisa/estudos/damas-2018.md"
+ },
+ {
+  "id": "defreitas-2011",
+  "titulo": "An examination of the time course of training-induced skeletal muscle hypertrophy",
+  "autores": "DeFreitas JM, Beck TW, Stock MS et al.",
+  "ano": 2011,
+  "revista": "Eur J Appl Physiol",
+  "doi": "10.1007/s00421-011-1905-4",
+  "pmid": "21409401",
+  "tema": "treino",
+  "tipo": "estudo de acompanhamento",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "DeFreitas 2011",
+  "palavras": [
+   "quanto tempo",
+   "resultado",
+   "demora"
+  ],
+  "arquivo": "pesquisa/estudos/defreitas-2011.md"
+ },
+ {
+  "id": "devries-2018",
+  "titulo": "Changes in Kidney Function Do Not Differ between Healthy Adults Consuming Higher- Compared with Lower- or Normal-Protein Diets: A Systematic Review and Meta-Analysis",
+  "autores": "Devries MC, Sithamparapillai A, Brimble KS et al.",
+  "ano": 2018,
+  "revista": "J Nutr",
+  "doi": "10.1093/jn/nxy197",
+  "pmid": "30383278",
+  "pmc": "PMC6236074",
+  "tema": "nutricao",
+  "tipo": "revisão sistemática com meta-análise",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Devries 2018",
+  "palavras": [
+   "proteína",
+   "rim",
+   "whey faz mal"
+  ],
+  "arquivo": "pesquisa/estudos/devries-2018.md"
+ },
+ {
+  "id": "ding-2025",
+  "titulo": "Daily steps and health outcomes in adults: a systematic review and dose-response meta-analysis",
+  "autores": "Ding D, Nguyen B, Nau T et al.",
+  "ano": 2025,
+  "revista": "Lancet Public Health",
+  "doi": "10.1016/S2468-2667(25)00164-1",
+  "pmid": "40713949",
+  "avisos": [
+   "correção: Lancet Public Health. 2025 Sep;10(9):e731. doi: 10.1016/S2468-2667(25)00199-9."
+  ],
+  "tema": "treino",
+  "tipo": "revisão sistemática com meta-análise",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Ding 2025",
+  "palavras": [
+   "passos",
+   "caminhar",
+   "10 mil passos"
+  ],
+  "arquivo": "pesquisa/estudos/ding-2025.md"
+ },
+ {
+  "id": "dupuy-2018",
+  "titulo": "An Evidence-Based Approach for Choosing Post-exercise Recovery Techniques to Reduce Markers of Muscle Damage, Soreness, Fatigue, and Inflammation: A Systematic Review With Meta-Analysis",
+  "autores": "Dupuy O, Douzi W, Theurot D et al.",
+  "ano": 2018,
+  "revista": "Front Physiol",
+  "doi": "10.3389/fphys.2018.00403",
+  "pmid": "29755363",
+  "pmc": "PMC5932411",
+  "tema": "treino",
+  "tipo": "revisão sistemática com meta-análise",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Dupuy 2018",
+  "palavras": [
+   "massagem",
+   "recuperação",
+   "gelo",
+   "dor muscular"
+  ],
+  "arquivo": "pesquisa/estudos/dupuy-2018.md"
+ },
+ {
+  "id": "edwards-2023",
+  "titulo": "Exercise training and resting blood pressure: a large-scale pairwise and network meta-analysis of randomised controlled trials",
+  "autores": "Edwards JJ, Deenmamode AHP, Griffiths M et al.",
+  "ano": 2023,
+  "revista": "Br J Sports Med",
+  "doi": "10.1136/bjsports-2022-106503",
+  "pmid": "37491419",
+  "tema": "treino",
+  "tipo": "revisão sistemática com meta-análise em rede",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Edwards 2023",
+  "palavras": [
+   "pressão alta",
+   "hipertensão"
+  ],
+  "arquivo": "pesquisa/estudos/edwards-2023.md"
+ },
+ {
   "id": "efsa-2010",
   "titulo": "EFSA 2010, valores de referência para água (título não confirmado)",
   "autores": "EFSA (autoridade europeia de segurança dos alimentos)",
@@ -252,6 +503,26 @@
   "arquivo": "pesquisa/estudos/fao-2004.md"
  },
  {
+  "id": "fragala-2019",
+  "titulo": "Resistance Training for Older Adults: Position Statement From the National Strength and Conditioning Association",
+  "autores": "Fragala MS, Cadore EL, Dorgo S et al.",
+  "ano": 2019,
+  "revista": "J Strength Cond Res",
+  "doi": "10.1519/JSC.0000000000003230",
+  "pmid": "31343601",
+  "tema": "treino",
+  "tipo": "posicionamento de sociedade científica",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Fragala 2019",
+  "palavras": [
+   "idoso",
+   "terceira idade",
+   "mais de 60"
+  ],
+  "arquivo": "pesquisa/estudos/fragala-2019.md"
+ },
+ {
   "id": "frankenfield-2005",
   "titulo": "Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults: a systematic review",
   "autores": "Frankenfield D, Roth-Yousey L, Compher C",
@@ -273,6 +544,28 @@
   "arquivo": "pesquisa/estudos/frankenfield-2005.md"
  },
  {
+  "id": "fuller-2020",
+  "titulo": "Reliability and Validity of Commercially Available Wearable Devices for Measuring Steps, Energy Expenditure, and Heart Rate: Systematic Review",
+  "autores": "Fuller D, Colwell E, Low J et al.",
+  "ano": 2020,
+  "revista": "JMIR Mhealth Uhealth",
+  "doi": "10.2196/18694",
+  "pmid": "32897239",
+  "pmc": "PMC7509623",
+  "tema": "treino",
+  "tipo": "revisão sistemática",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Fuller 2020",
+  "palavras": [
+   "pulseira",
+   "relógio",
+   "precisão",
+   "calorias gastas"
+  ],
+  "arquivo": "pesquisa/estudos/fuller-2020.md"
+ },
+ {
   "id": "gardiner-2023",
   "titulo": "The effect of caffeine on subsequent sleep: A systematic review and meta-analysis",
   "autores": "Gardiner C, Weakley J, Burke LM et al.",
@@ -292,6 +585,32 @@
    "insônia"
   ],
   "arquivo": "pesquisa/estudos/gardiner-2023.md"
+ },
+ {
+  "id": "gardner-2018",
+  "titulo": "Effect of Low-Fat vs Low-Carbohydrate Diet on 12-Month Weight Loss in Overweight Adults and the Association With Genotype Pattern or Insulin Secretion: The DIETFITS Randomized Clinical Trial",
+  "autores": "Gardner CD, Trepanowski JF, Del Gobbo LC et al.",
+  "ano": 2018,
+  "revista": "JAMA",
+  "doi": "10.1001/jama.2018.0245",
+  "pmid": "29466592",
+  "pmc": "PMC5839290",
+  "avisos": [
+   "correção: JAMA. 2018 Apr 3;319(13):1386. doi: 10.1001/jama.2018.2977.",
+   "correção: JAMA. 2018 Apr 24;319(16):1728. doi: 10.1001/jama.2018.4854."
+  ],
+  "tema": "nutricao",
+  "tipo": "ensaio randomizado",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Gardner 2018",
+  "palavras": [
+   "low carb",
+   "carboidrato",
+   "emagrecer",
+   "dieta"
+  ],
+  "arquivo": "pesquisa/estudos/gardner-2018.md"
  },
  {
   "id": "garthe-2011",
@@ -333,6 +652,48 @@
    "insulina"
   ],
   "arquivo": "pesquisa/estudos/grant-2017.md"
+ },
+ {
+  "id": "grgic-2019",
+  "titulo": "The effects of time of day-specific resistance training on adaptations in skeletal muscle hypertrophy and muscle strength: A systematic review and meta-analysis",
+  "autores": "Grgic J, Lazinica B, Garofolini A et al.",
+  "ano": 2019,
+  "revista": "Chronobiol Int",
+  "doi": "10.1080/07420528.2019.1567524",
+  "pmid": "30704301",
+  "tema": "treino",
+  "tipo": "revisão sistemática com meta-análise",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Grgic 2019",
+  "palavras": [
+   "horário de treinar",
+   "manhã",
+   "noite"
+  ],
+  "arquivo": "pesquisa/estudos/grgic-2019.md"
+ },
+ {
+  "id": "guest-2021",
+  "titulo": "International society of sports nutrition position stand: caffeine and exercise performance",
+  "autores": "Guest NS, VanDusseldorp TA, Nelson MT et al.",
+  "ano": 2021,
+  "revista": "J Int Soc Sports Nutr",
+  "doi": "10.1186/s12970-020-00383-4",
+  "pmid": "33388079",
+  "pmc": "PMC7777221",
+  "tema": "nutricao",
+  "tipo": "posicionamento de sociedade científica",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Guest 2021",
+  "palavras": [
+   "cafeína",
+   "pré-treino",
+   "café",
+   "desempenho"
+  ],
+  "arquivo": "pesquisa/estudos/guest-2021.md"
  },
  {
   "id": "guia-alimentar-2014",
@@ -422,6 +783,69 @@
   "arquivo": "pesquisa/estudos/hall-2019.md"
  },
  {
+  "id": "halonen-2024",
+  "titulo": "Does Taking a Break Matter-Adaptations in Muscle Strength and Size Between Continuous and Periodic Resistance Training",
+  "autores": "Halonen EJ, Gabriel I, Kelahaara MM et al.",
+  "ano": 2024,
+  "revista": "Scand J Med Sci Sports",
+  "doi": "10.1111/sms.14739",
+  "pmid": "39364857",
+  "tema": "treino",
+  "tipo": "ensaio randomizado",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Halonen 2024",
+  "palavras": [
+   "parar de treinar",
+   "férias",
+   "perder músculo",
+   "voltar"
+  ],
+  "arquivo": "pesquisa/estudos/halonen-2024.md"
+ },
+ {
+  "id": "haugen-2023",
+  "titulo": "Effect of free-weight vs. machine-based strength training on maximal strength, hypertrophy and jump performance - a systematic review and meta-analysis",
+  "autores": "Haugen ME, Vårvik FT, Larsen S et al.",
+  "ano": 2023,
+  "revista": "BMC Sports Sci Med Rehabil",
+  "doi": "10.1186/s13102-023-00713-4",
+  "pmid": "37582807",
+  "pmc": "PMC10426227",
+  "tema": "treino",
+  "tipo": "revisão sistemática com meta-análise",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Haugen 2023",
+  "palavras": [
+   "máquina",
+   "peso livre",
+   "barra"
+  ],
+  "arquivo": "pesquisa/estudos/haugen-2023.md"
+ },
+ {
+  "id": "hayden-2021",
+  "titulo": "Exercise therapy for chronic low back pain",
+  "autores": "Hayden JA, Ellis J, Ogilvie R et al.",
+  "ano": 2021,
+  "revista": "Cochrane Database Syst Rev",
+  "doi": "10.1002/14651858.CD009790.pub2",
+  "pmid": "34580864",
+  "pmc": "PMC8477273",
+  "tema": "treino",
+  "tipo": "revisão Cochrane",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Hayden 2021",
+  "palavras": [
+   "dor nas costas",
+   "dor lombar",
+   "coluna"
+  ],
+  "arquivo": "pesquisa/estudos/hayden-2021.md"
+ },
+ {
   "id": "helms-2023",
   "titulo": "Effect of Small and Large Energy Surpluses on Strength, Muscle, and Skinfold Thickness in Resistance-Trained Individuals: A Parallel Groups Design",
   "autores": "Helms ER, Spence AJ, Sousa C et al.",
@@ -464,6 +888,27 @@
    "energia"
   ],
   "arquivo": "pesquisa/estudos/henselmans-2022.md"
+ },
+ {
+  "id": "hevia-larrain-2021",
+  "titulo": "High-Protein Plant-Based Diet Versus a Protein-Matched Omnivorous Diet to Support Resistance Training Adaptations: A Comparison Between Habitual Vegans and Omnivores",
+  "autores": "Hevia-Larraín V, Gualano B, Longobardi I et al.",
+  "ano": 2021,
+  "revista": "Sports Med",
+  "doi": "10.1007/s40279-021-01434-9",
+  "pmid": "33599941",
+  "tema": "nutricao",
+  "tipo": "ensaio controlado",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Hevia-Larraín 2021",
+  "palavras": [
+   "vegano",
+   "vegetariano",
+   "proteína vegetal",
+   "soja"
+  ],
+  "arquivo": "pesquisa/estudos/hevia-larrain-2021.md"
  },
  {
   "id": "hew-butler-2017",
@@ -553,6 +998,91 @@
   "arquivo": "pesquisa/estudos/issn-2017.md"
  },
  {
+  "id": "iversen-2021",
+  "titulo": "No Time to Lift? Designing Time-Efficient Training Programs for Strength and Hypertrophy: A Narrative Review",
+  "autores": "Iversen VM, Norum M, Schoenfeld BJ et al.",
+  "ano": 2021,
+  "revista": "Sports Med",
+  "doi": "10.1007/s40279-021-01490-1",
+  "pmid": "34125411",
+  "pmc": "PMC8449772",
+  "tema": "treino",
+  "tipo": "revisão narrativa",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Iversen 2021",
+  "palavras": [
+   "pouco tempo",
+   "treino curto",
+   "mínimo"
+  ],
+  "arquivo": "pesquisa/estudos/iversen-2021.md"
+ },
+ {
+  "id": "kreider-2017",
+  "titulo": "International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine",
+  "autores": "Kreider RB, Kalman DS, Antonio J et al.",
+  "ano": 2017,
+  "revista": "J Int Soc Sports Nutr",
+  "doi": "10.1186/s12970-017-0173-z",
+  "pmid": "28615996",
+  "pmc": "PMC5469049",
+  "tema": "nutricao",
+  "tipo": "posicionamento de sociedade científica",
+  "quanto_lido": "texto completo, trechos principais",
+  "conferido": "PubMed, resumo e trechos do texto completo, 29/12/2026",
+  "nome_no_app": "Kreider 2017",
+  "palavras": [
+   "creatina",
+   "suplemento",
+   "segurança"
+  ],
+  "arquivo": "pesquisa/estudos/kreider-2017.md"
+ },
+ {
+  "id": "lak-2025",
+  "titulo": "Does creatine cause hair loss? A 12-week randomized controlled trial",
+  "autores": "Lak M, Forbes SC, Ashtary-Larky D et al.",
+  "ano": 2025,
+  "revista": "J Int Soc Sports Nutr",
+  "doi": "10.1080/15502783.2025.2495229",
+  "pmid": "40265319",
+  "pmc": "PMC12020143",
+  "tema": "nutricao",
+  "tipo": "ensaio randomizado com placebo",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Lak 2025",
+  "palavras": [
+   "creatina",
+   "queda de cabelo",
+   "calvície",
+   "DHT"
+  ],
+  "arquivo": "pesquisa/estudos/lak-2025.md"
+ },
+ {
+  "id": "lamon-2021",
+  "titulo": "The effect of acute sleep deprivation on skeletal muscle protein synthesis and the hormonal environment",
+  "autores": "Lamon S, Morabito A, Arentson-Lantz E et al.",
+  "ano": 2021,
+  "revista": "Physiol Rep",
+  "doi": "10.14814/phy2.14660",
+  "pmid": "33400856",
+  "pmc": "PMC7785053",
+  "tema": "treino",
+  "tipo": "ensaio randomizado cruzado",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Lamon 2021",
+  "palavras": [
+   "noite sem dormir",
+   "sono e músculo",
+   "testosterona"
+  ],
+  "arquivo": "pesquisa/estudos/lamon-2021.md"
+ },
+ {
   "id": "lee-2015",
   "titulo": "High risk of near-crash driving events following night-shift work",
   "autores": "Lee ML, Howard ME, Horrey WJ et al.",
@@ -573,6 +1103,71 @@
    "sono"
   ],
   "arquivo": "pesquisa/estudos/lee-2015.md"
+ },
+ {
+  "id": "lopez-2021",
+  "titulo": "Resistance Training Load Effects on Muscle Hypertrophy and Strength Gain: Systematic Review and Network Meta-analysis",
+  "autores": "Lopez P, Radaelli R, Taaffe DR et al.",
+  "ano": 2021,
+  "revista": "Med Sci Sports Exerc",
+  "doi": "10.1249/MSS.0000000000002585",
+  "pmid": "33433148",
+  "pmc": "PMC8126497",
+  "avisos": [
+   "correção: Med Sci Sports Exerc. 2022 Feb 1;54(2):370. doi: 10.1249/MSS.0000000000002838."
+  ],
+  "tema": "treino",
+  "tipo": "revisão sistemática com meta-análise em rede",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Lopez 2021",
+  "palavras": [
+   "carga",
+   "repetições",
+   "peso leve",
+   "peso pesado"
+  ],
+  "arquivo": "pesquisa/estudos/lopez-2021.md"
+ },
+ {
+  "id": "mccrary-2015",
+  "titulo": "A systematic review of the effects of upper body warm-up on performance and injury",
+  "autores": "McCrary JM, Ackermann BJ, Halaki M",
+  "ano": 2015,
+  "revista": "Br J Sports Med",
+  "doi": "10.1136/bjsports-2014-094228",
+  "pmid": "25694615",
+  "tema": "treino",
+  "tipo": "revisão sistemática",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "McCrary 2015",
+  "palavras": [
+   "aquecimento",
+   "aquecer"
+  ],
+  "arquivo": "pesquisa/estudos/mccrary-2015.md"
+ },
+ {
+  "id": "mcnulty-2020",
+  "titulo": "The Effects of Menstrual Cycle Phase on Exercise Performance in Eumenorrheic Women: A Systematic Review and Meta-Analysis",
+  "autores": "McNulty KL, Elliott-Sale KJ, Dolan E et al.",
+  "ano": 2020,
+  "revista": "Sports Med",
+  "doi": "10.1007/s40279-020-01319-3",
+  "pmid": "32661839",
+  "pmc": "PMC7497427",
+  "tema": "treino",
+  "tipo": "revisão sistemática com meta-análise",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "McNulty 2020",
+  "palavras": [
+   "menstruação",
+   "ciclo menstrual",
+   "cólica"
+  ],
+  "arquivo": "pesquisa/estudos/mcnulty-2020.md"
  },
  {
   "id": "mifflin-1990",
@@ -621,6 +1216,29 @@
   "arquivo": "pesquisa/estudos/morton-2018.md"
  },
  {
+  "id": "mountjoy-2023",
+  "titulo": "2023 International Olympic Committee's (IOC) consensus statement on Relative Energy Deficiency in Sport (REDs)",
+  "autores": "Mountjoy M, Ackerman KE, Bailey DM et al.",
+  "ano": 2023,
+  "revista": "Br J Sports Med",
+  "doi": "10.1136/bjsports-2023-106994",
+  "pmid": "37752011",
+  "avisos": [
+   "correção: Br J Sports Med. 2024 Feb 7;58(3):e4. doi: 10.1136/bjsports-2023-106994corr1."
+  ],
+  "tema": "nutricao",
+  "tipo": "consenso de especialistas (Comitê Olímpico)",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Mountjoy 2023",
+  "palavras": [
+   "comer pouco",
+   "menstruação parou",
+   "baixa energia"
+  ],
+  "arquivo": "pesquisa/estudos/mountjoy-2023.md"
+ },
+ {
   "id": "murphy-2022",
   "titulo": "Energy deficiency impairs resistance training gains in lean mass but not strength: A meta-analysis and meta-regression",
   "autores": "Murphy C, Koehler K",
@@ -640,6 +1258,72 @@
    "calorias"
   ],
   "arquivo": "pesquisa/estudos/murphy-2022.md"
+ },
+ {
+  "id": "naddafha-2026",
+  "titulo": "Body recomposition in adults: mechanisms, modulators, and practical algorithms for simultaneous skeletal muscle mass gain and fat mass loss",
+  "autores": "Naddafha S, Schoenfeld BJ, Antonio J et al.",
+  "ano": 2026,
+  "revista": "J Int Soc Sports Nutr",
+  "doi": "10.1080/15502783.2026.2743880",
+  "pmid": "43007655",
+  "pmc": "PMC13757920",
+  "tema": "nutricao",
+  "tipo": "revisão narrativa estruturada",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Naddafha 2026",
+  "palavras": [
+   "recomposição",
+   "perder gordura e ganhar músculo"
+  ],
+  "arquivo": "pesquisa/estudos/naddafha-2026.md"
+ },
+ {
+  "id": "nelson-2016",
+  "titulo": "A narrative review of exercise-associated muscle cramps: Factors that contribute to neuromuscular fatigue and management implications",
+  "autores": "Nelson NL, Churilla JR",
+  "ano": 2016,
+  "revista": "Muscle Nerve",
+  "doi": "10.1002/mus.25176",
+  "pmid": "27159592",
+  "tema": "treino",
+  "tipo": "revisão narrativa",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Nelson 2016",
+  "palavras": [
+   "cãibra",
+   "câimbra",
+   "potássio",
+   "banana"
+  ],
+  "arquivo": "pesquisa/estudos/nelson-2016.md"
+ },
+ {
+  "id": "noetel-2024",
+  "titulo": "Effect of exercise for depression: systematic review and network meta-analysis of randomised controlled trials",
+  "autores": "Noetel M, Sanders T, Gallardo-Gómez D et al.",
+  "ano": 2024,
+  "revista": "BMJ",
+  "doi": "10.1136/bmj-2023-075847",
+  "pmid": "38355154",
+  "pmc": "PMC10870815",
+  "avisos": [
+   "correção: BMJ. 2024 May 28;385:q1024. doi: 10.1136/bmj.q1024."
+  ],
+  "tema": "treino",
+  "tipo": "revisão sistemática com meta-análise em rede",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Noetel 2024",
+  "palavras": [
+   "tristeza",
+   "depressão",
+   "ansiedade",
+   "exercício e humor"
+  ],
+  "arquivo": "pesquisa/estudos/noetel-2024.md"
  },
  {
   "id": "nogueira-2021",
@@ -663,6 +1347,44 @@
    "gordura"
   ],
   "arquivo": "pesquisa/estudos/nogueira-2021.md"
+ },
+ {
+  "id": "nolan-2024",
+  "titulo": "The Effect of Hormonal Contraceptive Use on Skeletal Muscle Hypertrophy, Power and Strength Adaptations to Resistance Exercise Training: A Systematic Review and Multilevel Meta-analysis",
+  "autores": "Nolan D, McNulty KL, Manninen M et al.",
+  "ano": 2024,
+  "revista": "Sports Med",
+  "doi": "10.1007/s40279-023-01911-3",
+  "pmid": "37755666",
+  "pmc": "PMC10798924",
+  "tema": "treino",
+  "tipo": "revisão sistemática com meta-análise",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Nolan 2024",
+  "palavras": [
+   "anticoncepcional",
+   "pílula"
+  ],
+  "arquivo": "pesquisa/estudos/nolan-2024.md"
+ },
+ {
+  "id": "nunes-2021",
+  "titulo": "What influence does resistance exercise order have on muscular strength gains and muscle hypertrophy? A systematic review and meta-analysis",
+  "autores": "Nunes JP, Grgic J, Cunha PM et al.",
+  "ano": 2021,
+  "revista": "Eur J Sport Sci",
+  "doi": "10.1080/17461391.2020.1733672",
+  "pmid": "32077380",
+  "tema": "treino",
+  "tipo": "revisão sistemática com meta-análise",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Nunes 2021",
+  "palavras": [
+   "ordem dos exercícios"
+  ],
+  "arquivo": "pesquisa/estudos/nunes-2021.md"
  },
  {
   "id": "oms-2020",
@@ -708,6 +1430,47 @@
   "arquivo": "pesquisa/estudos/oms-alimentacao.md"
  },
  {
+  "id": "pallares-2021",
+  "titulo": "Effects of range of motion on resistance training adaptations: A systematic review and meta-analysis",
+  "autores": "Pallarés JG, Hernández-Belmonte A, Martínez-Cava A et al.",
+  "ano": 2021,
+  "revista": "Scand J Med Sci Sports",
+  "doi": "10.1111/sms.14006",
+  "pmid": "34170576",
+  "tema": "treino",
+  "tipo": "revisão sistemática com meta-análise",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Pallarés 2021",
+  "palavras": [
+   "amplitude",
+   "movimento completo",
+   "meia repetição"
+  ],
+  "arquivo": "pesquisa/estudos/pallares-2021.md"
+ },
+ {
+  "id": "parr-2014",
+  "titulo": "Alcohol ingestion impairs maximal post-exercise rates of myofibrillar protein synthesis following a single bout of concurrent training",
+  "autores": "Parr EB, Camera DM, Areta JL et al.",
+  "ano": 2014,
+  "revista": "PLoS One",
+  "doi": "10.1371/journal.pone.0088384",
+  "pmid": "24533082",
+  "pmc": "PMC3922864",
+  "tema": "nutricao",
+  "tipo": "ensaio randomizado cruzado",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Parr 2014",
+  "palavras": [
+   "álcool",
+   "cerveja",
+   "beber depois do treino"
+  ],
+  "arquivo": "pesquisa/estudos/parr-2014.md"
+ },
+ {
   "id": "pelland-2025",
   "titulo": "The Resistance Training Dose Response: Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gains",
   "autores": "Pelland JC, Remmert JF, Robinson ZP et al.",
@@ -730,6 +1493,26 @@
   "arquivo": "pesquisa/estudos/pelland-2025.md"
  },
  {
+  "id": "pinero-2024",
+  "titulo": "Throwing cold water on muscle growth: A systematic review with meta-analysis of the effects of postexercise cold water immersion on resistance training-induced hypertrophy",
+  "autores": "Piñero A et al.",
+  "ano": 2024,
+  "revista": "Eur J Sport Sci",
+  "doi": "10.1002/ejsc.12074",
+  "pmc": "PMC11235606",
+  "tema": "treino",
+  "tipo": "revisão sistemática com meta-análise",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed Central, resumo, 29/12/2026",
+  "nome_no_app": "Piñero 2024",
+  "palavras": [
+   "banho gelado",
+   "gelo",
+   "crioterapia"
+  ],
+  "arquivo": "pesquisa/estudos/pinero-2024.md"
+ },
+ {
   "id": "plotkin-2022",
   "titulo": "Progressive overload without progressing load? The effects of load or repetition progression on muscular adaptations",
   "autores": "Plotkin D, Coleman M, Van Every D et al.",
@@ -750,6 +1533,48 @@
    "sobrecarga"
   ],
   "arquivo": "pesquisa/estudos/plotkin-2022.md"
+ },
+ {
+  "id": "ramos-campo-2024",
+  "titulo": "Efficacy of Split Versus Full-Body Resistance Training on Strength and Muscle Growth: A Systematic Review With Meta-Analysis",
+  "autores": "Ramos-Campo DJ, Benito-Peinado PJ, Andreu-Caravaca L et al.",
+  "ano": 2024,
+  "revista": "J Strength Cond Res",
+  "doi": "10.1519/JSC.0000000000004774",
+  "pmid": "38595233",
+  "tema": "treino",
+  "tipo": "revisão sistemática com meta-análise",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Ramos-Campo 2024",
+  "palavras": [
+   "ABC",
+   "divisão de treino",
+   "corpo inteiro",
+   "full body"
+  ],
+  "arquivo": "pesquisa/estudos/ramos-campo-2024.md"
+ },
+ {
+  "id": "refalo-2025",
+  "titulo": "Sex differences in absolute and relative changes in muscle size following resistance training in healthy adults: a systematic review with Bayesian meta-analysis",
+  "autores": "Refalo MC, Nuckols G, Galpin AJ et al.",
+  "ano": 2025,
+  "revista": "PeerJ",
+  "doi": "10.7717/peerj.19042",
+  "pmid": "40028215",
+  "pmc": "PMC11869894",
+  "tema": "treino",
+  "tipo": "revisão sistemática com meta-análise",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Refalo 2025",
+  "palavras": [
+   "mulher",
+   "musculação feminina",
+   "diferença entre homem e mulher"
+  ],
+  "arquivo": "pesquisa/estudos/refalo-2025.md"
  },
  {
   "id": "reynolds-2019",
@@ -776,6 +1601,29 @@
   "arquivo": "pesquisa/estudos/reynolds-2019.md"
  },
  {
+  "id": "riddell-2017",
+  "titulo": "Exercise management in type 1 diabetes: a consensus statement",
+  "autores": "Riddell MC, Gallen IW, Smart CE et al.",
+  "ano": 2017,
+  "revista": "Lancet Diabetes Endocrinol",
+  "doi": "10.1016/S2213-8587(17)30014-1",
+  "pmid": "28126459",
+  "avisos": [
+   "correção: Lancet Diabetes Endocrinol. 2017 May;5(5):e3. doi: 10.1016/S2213-8587(17)30086-4."
+  ],
+  "tema": "treino",
+  "tipo": "consenso de especialistas",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Riddell 2017",
+  "palavras": [
+   "diabetes",
+   "insulina",
+   "hipoglicemia"
+  ],
+  "arquivo": "pesquisa/estudos/riddell-2017.md"
+ },
+ {
   "id": "robinson-2024",
   "titulo": "Exploring the Dose-Response Relationship Between Estimated Resistance Training Proximity to Failure, Strength Gain, and Muscle Hypertrophy: A Series of Meta-Regressions",
   "autores": "Robinson ZP, Pelland JC, Remmert JF et al.",
@@ -797,6 +1645,48 @@
    "força"
   ],
   "arquivo": "pesquisa/estudos/robinson-2024.md"
+ },
+ {
+  "id": "ruddick-collins-2022",
+  "titulo": "Timing of daily calorie loading affects appetite and hunger responses without changes in energy metabolism in healthy subjects with obesity",
+  "autores": "Ruddick-Collins LC, Morgan PJ, Fyfe CL et al.",
+  "ano": 2022,
+  "revista": "Cell Metab",
+  "doi": "10.1016/j.cmet.2022.08.001",
+  "pmid": "36087576",
+  "pmc": "PMC9605877",
+  "tema": "nutricao",
+  "tipo": "ensaio randomizado cruzado",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Ruddick-Collins 2022",
+  "palavras": [
+   "comer à noite",
+   "jantar",
+   "carboidrato à noite",
+   "engorda"
+  ],
+  "arquivo": "pesquisa/estudos/ruddick-collins-2022.md"
+ },
+ {
+  "id": "schoenfeld-2015",
+  "titulo": "Effect of repetition duration during resistance training on muscle hypertrophy: a systematic review and meta-analysis",
+  "autores": "Schoenfeld BJ, Ogborn DI, Krieger JW",
+  "ano": 2015,
+  "revista": "Sports Med",
+  "doi": "10.1007/s40279-015-0304-0",
+  "pmid": "25601394",
+  "tema": "treino",
+  "tipo": "revisão sistemática com meta-análise",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Schoenfeld 2015",
+  "palavras": [
+   "cadência",
+   "velocidade",
+   "devagar"
+  ],
+  "arquivo": "pesquisa/estudos/schoenfeld-2015.md"
  },
  {
   "id": "schoenfeld-aragon-2018",
@@ -841,6 +1731,29 @@
    "corrida"
   ],
   "arquivo": "pesquisa/estudos/schumann-2022.md"
+ },
+ {
+  "id": "semnani-azad-2025",
+  "titulo": "Intermittent fasting strategies and their effects on body weight and other cardiometabolic risk factors: systematic review and network meta-analysis of randomised clinical trials",
+  "autores": "Semnani-Azad Z, Khan TA, Chiavaroli L et al.",
+  "ano": 2025,
+  "revista": "BMJ",
+  "doi": "10.1136/bmj-2024-082007",
+  "pmid": "40533200",
+  "pmc": "PMC12175170",
+  "avisos": [
+   "correção: BMJ. 2025 Aug 18;390:r1737. doi: 10.1136/bmj.r1737."
+  ],
+  "tema": "nutricao",
+  "tipo": "revisão sistemática com meta-análise em rede",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Semnani-Azad 2025",
+  "palavras": [
+   "jejum intermitente",
+   "emagrecer"
+  ],
+  "arquivo": "pesquisa/estudos/semnani-azad-2025.md"
  },
  {
   "id": "shriane-2023",
@@ -975,6 +1888,66 @@
   "arquivo": "pesquisa/estudos/smith-fogg-eastman-2009.md"
  },
  {
+  "id": "snijders-2019",
+  "titulo": "The Impact of Pre-sleep Protein Ingestion on the Skeletal Muscle Adaptive Response to Exercise in Humans: An Update",
+  "autores": "Snijders T, Trommelen J, Kouw IWK et al.",
+  "ano": 2019,
+  "revista": "Front Nutr",
+  "doi": "10.3389/fnut.2019.00017",
+  "pmid": "30895177",
+  "pmc": "PMC6415027",
+  "tema": "nutricao",
+  "tipo": "revisão narrativa",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Snijders 2019",
+  "palavras": [
+   "proteína antes de dormir",
+   "ceia",
+   "caseína"
+  ],
+  "arquivo": "pesquisa/estudos/snijders-2019.md"
+ },
+ {
+  "id": "stricker-2020",
+  "titulo": "Resistance Training for Children and Adolescents",
+  "autores": "Stricker PR, Faigenbaum AD, McCambridge TM et al.",
+  "ano": 2020,
+  "revista": "Pediatrics",
+  "doi": "10.1542/peds.2020-1011",
+  "pmid": "32457216",
+  "tema": "treino",
+  "tipo": "relatório da Academia Americana de Pediatria",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Stricker 2020",
+  "palavras": [
+   "adolescente",
+   "menor de 18",
+   "crescer"
+  ],
+  "arquivo": "pesquisa/estudos/stricker-2020.md"
+ },
+ {
+  "id": "stutz-2019",
+  "titulo": "Effects of Evening Exercise on Sleep in Healthy Participants: A Systematic Review and Meta-Analysis",
+  "autores": "Stutz J, Eiholzer R, Spengler CM",
+  "ano": 2019,
+  "revista": "Sports Med",
+  "doi": "10.1007/s40279-018-1015-0",
+  "pmid": "30374942",
+  "tema": "treino",
+  "tipo": "revisão sistemática com meta-análise",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Stutz 2019",
+  "palavras": [
+   "treinar à noite",
+   "sono"
+  ],
+  "arquivo": "pesquisa/estudos/stutz-2019.md"
+ },
+ {
   "id": "taco-2011",
   "titulo": "Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição revisada e ampliada",
   "autores": "NEPA/UNICAMP",
@@ -1081,6 +2054,26 @@
   "arquivo": "pesquisa/estudos/torquati-2019.md"
  },
  {
+  "id": "vieira-2025",
+  "titulo": "Impact of Overnight Fasted State Versus Fed State on Adaptations to Resistance Training: A Randomized Clinical Trial",
+  "autores": "Vieira AF, Blanco-Rambo E, Bandeira-Guimarães M et al.",
+  "ano": 2025,
+  "revista": "Int J Sport Nutr Exerc Metab",
+  "doi": "10.1123/ijsnem.2024-0215",
+  "pmid": "40335157",
+  "tema": "treino",
+  "tipo": "ensaio randomizado",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Vieira 2025",
+  "palavras": [
+   "treinar em jejum",
+   "jejum",
+   "AEJ"
+  ],
+  "arquivo": "pesquisa/estudos/vieira-2025.md"
+ },
+ {
   "id": "warneke-2025",
   "titulo": "Practical recommendations on stretching exercise: A Delphi consensus statement of international research experts",
   "autores": "Warneke K, Thomas E, Blazevich AJ et al.",
@@ -1126,6 +2119,47 @@
   "arquivo": "pesquisa/estudos/warneke-lohmann-2024.md"
  },
  {
+  "id": "wewege-2017",
+  "titulo": "The effects of high-intensity interval training vs. moderate-intensity continuous training on body composition in overweight and obese adults: a systematic review and meta-analysis",
+  "autores": "Wewege M, van den Berg R, Ward RE et al.",
+  "ano": 2017,
+  "revista": "Obes Rev",
+  "doi": "10.1111/obr.12532",
+  "pmid": "28401638",
+  "tema": "treino",
+  "tipo": "revisão sistemática com meta-análise",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Wewege 2017",
+  "palavras": [
+   "HIIT",
+   "cardio para emagrecer",
+   "intervalado"
+  ],
+  "arquivo": "pesquisa/estudos/wewege-2017.md"
+ },
+ {
+  "id": "windfeld-mathiasen-2025",
+  "titulo": "Cardiovascular Disease in Anabolic Androgenic Steroid Users",
+  "autores": "Windfeld-Mathiasen J, Heerfordt IM, Dalhoff KP et al.",
+  "ano": 2025,
+  "revista": "Circulation",
+  "doi": "10.1161/CIRCULATIONAHA.124.071117",
+  "pmid": "39945117",
+  "tema": "treino",
+  "tipo": "estudo de acompanhamento",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Windfeld-Mathiasen 2025",
+  "palavras": [
+   "anabolizante",
+   "esteroide",
+   "bomba",
+   "testosterona"
+  ],
+  "arquivo": "pesquisa/estudos/windfeld-mathiasen-2025.md"
+ },
+ {
   "id": "yamada-2022",
   "titulo": "Variation in human water turnover associated with environmental and lifestyle factors",
   "autores": "Yamada Y, Zhang X, Henderson MET et al.",
@@ -1146,5 +2180,26 @@
    "meta"
   ],
   "arquivo": "pesquisa/estudos/yamada-2022.md"
+ },
+ {
+  "id": "zhang-2025",
+  "titulo": "Superset Versus Traditional Resistance Training Prescriptions: A Systematic Review and Meta-analysis Exploring Acute and Chronic Effects on Mechanical, Metabolic, and Perceptual Variables",
+  "autores": "Zhang X, Weakley J, Li H et al.",
+  "ano": 2025,
+  "revista": "Sports Med",
+  "doi": "10.1007/s40279-025-02176-8",
+  "pmid": "39903375",
+  "pmc": "PMC12011898",
+  "tema": "treino",
+  "tipo": "revisão sistemática com meta-análise",
+  "quanto_lido": "resumo",
+  "conferido": "PubMed, resumo, 29/12/2026",
+  "nome_no_app": "Zhang 2025",
+  "palavras": [
+   "bi-set",
+   "superset",
+   "pouco tempo"
+  ],
+  "arquivo": "pesquisa/estudos/zhang-2025.md"
  }
 ]

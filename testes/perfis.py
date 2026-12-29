@@ -17,7 +17,7 @@ with segura(errs),servidor() as sv,sync_playwright() as p:
         else: print('   sugestões:',[e.inner_text() for e in pg.query_selector_all('.sugs b:first-child')][:3]); pg.click('.full [data-a=volta]')
         pg.click('nav .bv'); 
         for q in('quanto devo comer','quanta água','quero emagrecer','creatina'):
-            pg.fill('#vt',q); pg.press('#vt','Enter'); rp=pg.inner_text('.vp .tx .gh'); print('   >',q,'→',rp[:150]); confere(bool(rp.strip()) and (n in('vegana','noite') or 'kcal' not in rp),f'{n}: resposta vazia ou com caloria em "{q}"')
+            pg.fill('#vt',q); nb=pg.locator('.iab:not(.pensa)').count(); pg.press('#vt','Enter'); pg.wait_for_function(f"document.querySelectorAll('.iab:not(.pensa)').length>{nb}"); rp=pg.locator('.iab:not(.pensa) .tx .gh').last.inner_text(); print('   >',q,'→',rp[:150]); confere(bool(rp.strip()) and (n in('vegana','noite') or 'kcal' not in rp),f'{n}: resposta vazia ou com caloria em "{q}"')
         cx.close()
     b.close()
 if ims:

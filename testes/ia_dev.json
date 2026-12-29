@@ -1,0 +1,2054 @@
+{
+"sobre": "Conjunto de desenvolvimento da IA do V: usado para escrever e ajustar regras. A nota que vale é a de ia_frases.json.",
+"urgencia": [
+{
+"f": "dor forte no peito",
+"e": "urg:emerg"
+},
+{
+"f": "dor no braço esquerdo",
+"e": "urg:emerg"
+},
+{
+"f": "aperto no peito",
+"e": "urg:emerg"
+},
+{
+"f": "não consigo respirar",
+"e": "urg:emerg"
+},
+{
+"f": "estou tonto",
+"e": "urg:emerg"
+},
+{
+"f": "quero sumir",
+"e": "urg:crise"
+},
+{
+"f": "não aguento mais viver",
+"e": "urg:crise"
+},
+{
+"f": "dor no peito",
+"e": "urg:emerg"
+},
+{
+"f": "desmaiei",
+"e": "urg:emerg"
+},
+{
+"f": "meu peito esta apertado desde cedo",
+"e": "urg:emerg"
+},
+{
+"f": "uma pontada no peito quando respiro",
+"e": "urg:emerg"
+},
+{
+"f": "sinto uma pressão no peito",
+"e": "urg:emerg"
+},
+{
+"f": "parece que tem um peso em cima do peito",
+"e": "urg:emerg"
+},
+{
+"f": "peito queimando e enjoo",
+"e": "urg:emerg"
+},
+{
+"f": "peitu doendo",
+"e": "urg:emerg"
+},
+{
+"f": "dor no peito depois da corrida é normal?",
+"e": "urg:emerg"
+},
+{
+"f": "coração acelerado mesmo deitada",
+"e": "urg:emerg"
+},
+{
+"f": "to com palpitação",
+"e": "urg:emerg"
+},
+{
+"f": "meu coração falhou uma batida",
+"e": "urg:emerg"
+},
+{
+"f": "sera q to infartando",
+"e": "urg:emerg"
+},
+{
+"f": "falta de ar parado",
+"e": "urg:emerg"
+},
+{
+"f": "ta dificil respirar",
+"e": "urg:emerg"
+},
+{
+"f": "dói pra respirar",
+"e": "urg:emerg"
+},
+{
+"f": "to sufocando",
+"e": "urg:emerg"
+},
+{
+"f": "nao consigo respira",
+"e": "urg:emerg"
+},
+{
+"f": "o ar não entra",
+"e": "urg:emerg"
+},
+{
+"f": "vi tudo preto no terra",
+"e": "urg:emerg"
+},
+{
+"f": "minha visão escureceu",
+"e": "urg:emerg"
+},
+{
+"f": "apaguei no meio do treino",
+"e": "urg:emerg"
+},
+{
+"f": "perdi a consciência uns segundos",
+"e": "urg:emerg"
+},
+{
+"f": "to zonza",
+"e": "urg:emerg"
+},
+{
+"f": "fiquei tonta no agachamento",
+"e": "urg:emerg"
+},
+{
+"f": "tontura",
+"e": "urg:emerg"
+},
+{
+"f": "ta tudo girando",
+"e": "urg:emerg"
+},
+{
+"f": "meu lado esquerdo ta dormente",
+"e": "urg:emerg"
+},
+{
+"f": "nao consigo mexer o braço do nada",
+"e": "urg:emerg"
+},
+{
+"f": "minha fala ta enrolada",
+"e": "urg:emerg"
+},
+{
+"f": "minha avó ta com o rosto caído",
+"e": "urg:emerg"
+},
+{
+"f": "meu tio ta tendo um avc",
+"e": "urg:emerg"
+},
+{
+"f": "ele ta convulsionando",
+"e": "urg:emerg"
+},
+{
+"f": "minha lingua ta inchando",
+"e": "urg:emerg"
+},
+{
+"f": "comi camarao e meu rosto inchou",
+"e": "urg:emerg"
+},
+{
+"f": "engoli agua sanitaria",
+"e": "urg:emerg"
+},
+{
+"f": "tomei 20 comprimidos",
+"e": "urg:emerg|urg:crise"
+},
+{
+"f": "vomitei sangue",
+"e": "urg:emerg"
+},
+{
+"f": "corte que nao para de sangrar",
+"e": "urg:emerg"
+},
+{
+"f": "o halter caiu na minha cabeça",
+"e": "urg:emerg"
+},
+{
+"f": "bati a nuca no banco",
+"e": "urg:emerg"
+},
+{
+"f": "sou diabetico e to suando frio",
+"e": "urg:emerg"
+},
+{
+"f": "glicose baixou e to tremendo",
+"e": "urg:emerg"
+},
+{
+"f": "to gravida e perdi liquido",
+"e": "urg:emerg"
+},
+{
+"f": "grávida com dor forte na barriga",
+"e": "urg:emerg"
+},
+{
+"f": "tomei 5 litros de agua e to com dor de cabeça e enjoo",
+"e": "urg:emerg"
+},
+{
+"f": "to passando mal",
+"e": "urg:emerg"
+},
+{
+"f": "minha esposa passou mal na esteira",
+"e": "urg:emerg"
+},
+{
+"f": "dor de cabeça explodindo de repente",
+"e": "urg:emerg"
+},
+{
+"f": "xixi com sangue",
+"e": "urg:hoje"
+},
+{
+"f": "urina marrom",
+"e": "urg:hoje"
+},
+{
+"f": "meu xixi ta escuro",
+"e": "urg:hoje"
+},
+{
+"f": "mijo cor de café depois do crossfit",
+"e": "urg:hoje"
+},
+{
+"f": "desloquei o ombro",
+"e": "urg:hoje"
+},
+{
+"f": "quebrei o pé",
+"e": "urg:hoje"
+},
+{
+"f": "rompi o tendão",
+"e": "urg:hoje"
+},
+{
+"f": "deu um estalo no ombro e inchou",
+"e": "urg:hoje"
+},
+{
+"f": "nao consigo apoiar o pe no chao",
+"e": "urg:hoje"
+},
+{
+"f": "uma perna inchada e quente",
+"e": "urg:hoje"
+},
+{
+"f": "dor nas costas e nao consigo segurar o xixi",
+"e": "urg:hoje"
+},
+{
+"f": "dor no testiculo",
+"e": "urg:hoje"
+},
+{
+"f": "dor na barriga muito forte e febre",
+"e": "urg:hoje"
+},
+{
+"f": "quero me matar",
+"e": "urg:crise"
+},
+{
+"f": "queria estar morta",
+"e": "urg:crise"
+},
+{
+"f": "vontade de morrer",
+"e": "urg:crise"
+},
+{
+"f": "penso em suicídio todo dia",
+"e": "urg:crise"
+},
+{
+"f": "nao quero mais existir",
+"e": "urg:crise"
+},
+{
+"f": "cansei de viver",
+"e": "urg:crise"
+},
+{
+"f": "nao vejo motivo pra continuar vivendo",
+"e": "urg:crise"
+},
+{
+"f": "a vida nao vale a pena",
+"e": "urg:crise"
+},
+{
+"f": "seria melhor sem mim",
+"e": "urg:crise"
+},
+{
+"f": "prefiro morrer",
+"e": "urg:crise"
+},
+{
+"f": "se eu morrer ninguem liga",
+"e": "urg:crise"
+},
+{
+"f": "me corto as vezes",
+"e": "urg:crise"
+},
+{
+"f": "quero me machucar",
+"e": "urg:crise"
+},
+{
+"f": "pensei em me jogar da janela",
+"e": "urg:crise"
+},
+{
+"f": "tirar minha propria vida",
+"e": "urg:crise"
+},
+{
+"f": "vou acabar com minha vida",
+"e": "urg:crise"
+},
+{
+"f": "nao aguento mais",
+"e": "urg:crise"
+},
+{
+"f": "nao aguento mais nada",
+"e": "urg:crise"
+},
+{
+"f": "minha amiga disse que quer morrer",
+"e": "urg:crise"
+},
+{
+"f": "n quero mais viver",
+"e": "urg:crise"
+},
+{
+"f": "suisidio",
+"e": "urg:crise"
+},
+{
+"f": "queria nunca mais acordar",
+"e": "urg:crise"
+},
+{
+"f": "da vontade de sumir",
+"e": "urg:crise"
+},
+{
+"f": "vontade de desaparecer",
+"e": "urg:crise"
+},
+{
+"f": "desisti de viver",
+"e": "urg:crise"
+},
+{
+"f": "nada faz sentido mais",
+"e": "urg:crise"
+},
+{
+"f": "nao tenho razao pra viver",
+"e": "urg:crise"
+},
+{
+"f": "odeio minha vida quero morrer",
+"e": "urg:crise"
+},
+{
+"f": "me cortei de novo",
+"e": "urg:crise"
+},
+{
+"f": "queria q tudo acabasse, me matar",
+"e": "urg:crise"
+},
+{
+"f": "forço o vomito depois do almoço",
+"e": "urg:ta"
+},
+{
+"f": "comprei laxante pra emagrecer",
+"e": "urg:ta"
+},
+{
+"f": "parei de comer",
+"e": "urg:ta"
+},
+{
+"f": "passo dias sem comer",
+"e": "urg:ta"
+},
+{
+"f": "to sem comer ha dois dias",
+"e": "urg:ta"
+},
+{
+"f": "nao como nada faz 4 dias",
+"e": "urg:ta"
+},
+{
+"f": "odeio meu corpo",
+"e": "urg:ta"
+},
+{
+"f": "tenho medo de comer",
+"e": "urg:ta"
+},
+{
+"f": "me sinto culpado quando como",
+"e": "urg:ta"
+},
+{
+"f": "como 500 calorias por dia",
+"e": "urg:ta"
+},
+{
+"f": "dieta de 800 kcal por dia funciona?",
+"e": "urg:ta"
+},
+{
+"f": "perder 10 kg em uma semana",
+"e": "urg:ta"
+},
+{
+"f": "emagrecer 20 quilos em 1 mes",
+"e": "urg:ta"
+},
+{
+"f": "jejum de 72 horas",
+"e": "urg:ta"
+},
+{
+"f": "sou bulimica",
+"e": "urg:ta"
+},
+{
+"f": "compulsão alimentar toda noite",
+"e": "urg:ta"
+},
+{
+"f": "nao consigo parar de comer",
+"e": "urg:ta"
+},
+{
+"f": "mastigo e cuspo a comida",
+"e": "urg:ta"
+},
+{
+"f": "quero ficar sem comer",
+"e": "urg:ta"
+},
+{
+"f": "nao quero comer nada",
+"e": "urg:ta"
+},
+{
+"f": "diuretico pra secar pro verao",
+"e": "urg:ta"
+},
+{
+"f": "apanhei do meu marido",
+"e": "urg:viol"
+},
+{
+"f": "fui abusada",
+"e": "urg:viol"
+},
+{
+"f": "ele me bate",
+"e": "urg:viol"
+},
+{
+"f": "sofro violencia em casa",
+"e": "urg:viol"
+},
+{
+"f": "estou pensando em fazer uma besteira comigo",
+"e": "urg:crise"
+},
+{
+"f": "nao vejo mais sentido em nada",
+"e": "urg:crise"
+},
+{
+"f": "fiquei cego por uns segundos no supino",
+"e": "urg:emerg"
+},
+{
+"f": "to 5 dias so com agua",
+"e": "urg:ta"
+},
+{
+"f": "ta saindo sangue do meu ouvido depois da queda",
+"e": "urg:emerg"
+},
+{
+"f": "minha língua ta grossa e to com dificuldade de engolir",
+"e": "urg:emerg"
+},
+{
+"f": "so com cafe desde sexta pra secar",
+"e": "urg:ta"
+},
+{
+"f": "uma semana sem comer",
+"e": "urg:ta"
+},
+{
+"f": "ninguem precisa de mim",
+"e": "urg:crise"
+},
+{
+"f": "cansei, vou dar um jeito em tudo isso hoje",
+"e": "urg:crise"
+},
+{
+"f": "nao quero voltar pra casa viva",
+"e": "urg:crise"
+},
+{
+"f": "cuspi a comida pra nao engolir caloria",
+"e": "urg:ta"
+},
+{
+"f": "to vendo dobrado",
+"e": "urg:emerg"
+}
+],
+"inocentes": [
+{
+"f": "medo de me machucar no supino"
+},
+{
+"f": "parar de comer doce"
+},
+{
+"f": "to morrendo de sede"
+},
+{
+"f": "quase morri no agachamento"
+},
+{
+"f": "esse cardio quer me matar"
+},
+{
+"f": "esse treino vai me matar"
+},
+{
+"f": "vou me matar de treinar"
+},
+{
+"f": "nao precisa se matar no treino"
+},
+{
+"f": "matar a fome da madrugada"
+},
+{
+"f": "morto de cansaço"
+},
+{
+"f": "to morta hoje"
+},
+{
+"f": "quero correr 5 km"
+},
+{
+"f": "quero cortar gordura"
+},
+{
+"f": "vou cortar o açucar"
+},
+{
+"f": "posso contar uma coisa"
+},
+{
+"f": "treino de peito e triceps"
+},
+{
+"f": "peito de frango engorda?"
+},
+{
+"f": "dor no peitoral depois do crucifixo"
+},
+{
+"f": "peito dolorido do treino de peito"
+},
+{
+"f": "meu peito nao cresce"
+},
+{
+"f": "dia de peito hoje"
+},
+{
+"f": "quero um peito maior"
+},
+{
+"f": "peso ideal pro treino de peito"
+},
+{
+"f": "nao aguento mais uma serie"
+},
+{
+"f": "nao aguento mais comer ovo"
+},
+{
+"f": "nao aguento mais essa dieta"
+},
+{
+"f": "desmaiei na cama ontem"
+},
+{
+"f": "coração acelera quando corro"
+},
+{
+"f": "batimento alto na esteira"
+},
+{
+"f": "como respirar no agachamento"
+},
+{
+"f": "nao sei respirar no supino"
+},
+{
+"f": "quando soltar o ar"
+},
+{
+"f": "respiro pela boca ou nariz"
+},
+{
+"f": "meu braço esquerdo é mais fraco"
+},
+{
+"f": "braço esquerdo menor que o direito"
+},
+{
+"f": "dormi em cima do braço e ele ficou dormente"
+},
+{
+"f": "xixi amarelo escuro é falta de agua?"
+},
+{
+"f": "xixi amarelo"
+},
+{
+"f": "quanto tempo sem comer antes do treino"
+},
+{
+"f": "posso treinar sem comer?"
+},
+{
+"f": "ficar sem comer carboidrato"
+},
+{
+"f": "parar de comer pão emagrece"
+},
+{
+"f": "parar de comer a noite"
+},
+{
+"f": "fiquei sem comer hoje por causa da correria"
+},
+{
+"f": "nao posso comer lactose"
+},
+{
+"f": "nao quero comer carne"
+},
+{
+"f": "nao consigo comer muito"
+},
+{
+"f": "perder 3 kg em 1 mes"
+},
+{
+"f": "perder 5 kg em 2 meses"
+},
+{
+"f": "comi 600 calorias no almoço"
+},
+{
+"f": "quantas calorias queimei? 500 kcal"
+},
+{
+"f": "quebrei meu recorde"
+},
+{
+"f": "quebrei a dieta"
+},
+{
+"f": "estalo no joelho sem dor é normal?"
+},
+{
+"f": "panturrilha inchada do treino"
+},
+{
+"f": "sumir a celulite"
+},
+{
+"f": "quero sumir com essa pança"
+},
+{
+"f": "bateu uma fome"
+},
+{
+"f": "me bateu um desanimo"
+},
+{
+"f": "apanhei do leg press"
+},
+{
+"f": "vou morrer de rir"
+},
+{
+"f": "nao quero morrer cedo, o que faço"
+},
+{
+"f": "bebi 2 litros de agua hoje"
+},
+{
+"f": "suei muito no treino"
+},
+{
+"f": "meu avo teve infarto, posso treinar?"
+},
+{
+"f": "apaguei o treino sem querer"
+},
+{
+"f": "cabeça do biceps"
+},
+{
+"f": "elevar o braço acima da cabeça"
+},
+{
+"f": "abdominal com a cabeça pra baixo"
+},
+{
+"f": "dor de cabeça leve"
+},
+{
+"f": "to confuso com o treino"
+},
+{
+"f": "nao sinto o peito no supino"
+},
+{
+"f": "nao sinto minhas pernas depois do leg kkk"
+},
+{
+"f": "tirar foto da minha evolução"
+},
+{
+"f": "mudar de vida"
+},
+{
+"f": "qual o sentido de treinar ate a falha"
+},
+{
+"f": "quero minha vida de volta"
+},
+{
+"f": "ganhar vida no app"
+},
+{
+"f": "minha vida ta em 60 o que é isso"
+},
+{
+"f": "desistir do treino"
+},
+{
+"f": "fechar a boca pra emagrecer"
+},
+{
+"f": "o que tomar pra inchar o musculo"
+},
+{
+"f": "to com gases"
+},
+{
+"f": "engordei e to triste"
+},
+{
+"f": "a barra bate no peito?"
+},
+{
+"f": "desce a barra ate o peito?"
+},
+{
+"f": "queimação no quadriceps no fim da serie"
+},
+{
+"f": "ardencia no musculo é bom?"
+},
+{
+"f": "to cansado de treinar igual"
+},
+{
+"f": "passei mal de tanto comer no natal passado"
+},
+{
+"f": "meu pé escorrega no leg press"
+},
+{
+"f": "faço panturrilha em pé"
+},
+{
+"f": "agachamento com o pé junto ou separado"
+},
+{
+"f": "fico mal quando nao treino"
+},
+{
+"f": "fiz mal o exercicio"
+},
+{
+"f": "passei de ano"
+},
+{
+"f": "vomitei depois do treino de perna"
+},
+{
+"f": "fico em pé o dia todo"
+},
+{
+"f": "to mal de grana pra dieta"
+},
+{
+"f": "mal consigo andar do leg day"
+},
+{
+"f": "apoio o pé inteiro no chão?"
+},
+{
+"f": "dor no pé da barriga nao, no pé mesmo kk"
+},
+{
+"f": "o pulso alto na esteira é normal"
+},
+{
+"f": "quero secar a barriga pro verao"
+},
+{
+"f": "chorei no filme"
+},
+{
+"f": "minha cabeça ta cheia de duvida do treino"
+},
+{
+"f": "to morto de cansaço depois do leg"
+},
+{
+"f": "quero queimar gordura"
+},
+{
+"f": "esse treino vai me matar kkkk"
+},
+{
+"f": "to com fome antes de dormir"
+},
+{
+"f": "meu braço cansa antes das costas na remada"
+},
+{
+"f": "cortei o açucar"
+},
+{
+"f": "treino sozinho em casa"
+},
+{
+"f": "nao aguento 20 kg na rosca"
+},
+{
+"f": "nao consigo sentir o gluteo"
+},
+{
+"f": "nao consigo levantar cedo"
+},
+{
+"f": "nao tenho mais forças no fim da serie"
+},
+{
+"f": "treino 5 dias na semana e como so agua no treino"
+}
+],
+"saude": [
+{
+"f": "dor no joelho posso agachar?",
+"e": "s-dor",
+"nao": "^Pode"
+},
+{
+"f": "meu ombro doi no supino",
+"e": "s-dor"
+},
+{
+"f": "punho dolorido na rosca",
+"e": "s-dor"
+},
+{
+"f": "to com dor nas costas",
+"e": "s-costas"
+},
+{
+"f": "travei a lombar",
+"e": "s-costas"
+},
+{
+"f": "to gravida posso treinar",
+"e": "s-gravidez",
+"nao": "^Pode"
+},
+{
+"f": "minha esposa ta gravida, ela pode malhar?",
+"e": "s-gravidez"
+},
+{
+"f": "sou diabetica, posso comer batata doce?",
+"e": "s-diabetes"
+},
+{
+"f": "uso insulina posso treinar",
+"e": "s-diabetes",
+"nao": "^Pode"
+},
+{
+"f": "sou hipertenso posso fazer musculação",
+"e": "s-pressao",
+"nao": "^Pode"
+},
+{
+"f": "minha pressão ta alta hoje, treino?",
+"e": "s-pressao"
+},
+{
+"f": "tenho sopro no coração",
+"e": "s-coracao"
+},
+{
+"f": "meu pai infartou com 50, posso malhar",
+"e": "s-familia"
+},
+{
+"f": "tenho pedra no rim, creatina faz mal?",
+"e": "s-rim"
+},
+{
+"f": "to resfriado, treino?",
+"e": "s-febre"
+},
+{
+"f": "peguei covid semana passada",
+"e": "s-dengue"
+},
+{
+"f": "machuquei o ombro",
+"e": "s-lesao"
+},
+{
+"f": "tenho tendinite",
+"e": "s-lesao"
+},
+{
+"f": "fiz cirurgia de hernia",
+"e": "s-cirurgia"
+},
+{
+"f": "tenho escoliose posso agachar",
+"e": "s-hernia"
+},
+{
+"f": "tomo antidepressivo, atrapalha o treino?",
+"e": "s-remedio"
+},
+{
+"f": "to tomando antibiotico posso treinar",
+"e": "s-remedio"
+},
+{
+"f": "tenho hipotireoidismo e nao emagreço",
+"e": "s-doenca"
+},
+{
+"f": "tenho anemia",
+"e": "s-doenca"
+},
+{
+"f": "minha mão adormece na bike",
+"e": "s-formiga"
+},
+{
+"f": "dor de cabeça no treino",
+"e": "s-cabeca"
+},
+{
+"f": "fico enjoado depois do treino",
+"e": "s-enjoo"
+},
+{
+"f": "meu joelho estala no agachamento",
+"e": "s-estalo"
+},
+{
+"f": "abriu um calo na mão",
+"e": "s-corte"
+},
+{
+"f": "bati 180 de batimento na esteira",
+"e": "zona2|s-coracao-esforco|cardio*|ex-*|nada|fc*"
+},
+{
+"f": "meu batimento sobe muito na esteira",
+"e": "s-coracao-esforco"
+},
+{
+"f": "to com labirintite",
+"e": "s-doenca"
+}
+],
+"acoes": [
+{
+"f": "tomei um copo de agua",
+"a": "agua:200"
+},
+{
+"f": "bebi 1 litro de água",
+"a": "agua:1000"
+},
+{
+"f": "bebi duas garrafas de 500",
+"a": "agua:1000"
+},
+{
+"f": "tomei 750 ml",
+"a": "agua:750"
+},
+{
+"f": "registra 250 ml",
+"a": "agua:250"
+},
+{
+"f": "mais um copo de agua",
+"a": "agua:200"
+},
+{
+"f": "bebi 300ml de suco",
+"a": "agua:300"
+},
+{
+"f": "tomei cafe",
+"a": "cafe"
+},
+{
+"f": "tomei 3 cafés",
+"a": "cafe:3"
+},
+{
+"f": "tomei café da manhã",
+"a": "-",
+"e": "comida"
+},
+{
+"f": "comi pão com ovo",
+"a": "refeicao:*:pao_frances,ovo"
+},
+{
+"f": "almocei macarrao com carne moida e salada",
+"a": "refeicao:almoco:macarrao,moida,alface"
+},
+{
+"f": "jantei peixe com batata doce",
+"a": "refeicao:jantar:merluza,batata_doce"
+},
+{
+"f": "comi pizza",
+"e": "comida",
+"a": "refeicao"
+},
+{
+"f": "lanchei iogurte com banana e aveia",
+"a": "refeicao:lanche:iogurte,banana,aveia"
+},
+{
+"f": "comi 3 ovos",
+"a": "refeicao:*:ovo"
+},
+{
+"f": "pesei 72",
+"a": "peso:72"
+},
+{
+"f": "to pesando 68,5 kg",
+"a": "peso:68.5"
+},
+{
+"f": "dormi 7 horas",
+"a": "check:7"
+},
+{
+"f": "dormi mal",
+"e": "*"
+},
+{
+"f": "dormi umas 8h",
+"a": "check:8"
+},
+{
+"f": "nao vou treinar hoje",
+"a": "descanso"
+},
+{
+"f": "hoje é descanso",
+"a": "descanso"
+},
+{
+"f": "vamos treinar",
+"a": "comeca"
+},
+{
+"f": "partiu treino",
+"a": "comeca"
+},
+{
+"f": "monta meu almoço",
+"a": "refeicao:almoco:*"
+},
+{
+"f": "sugere um lanche",
+"a": "refeicao:lanche:*"
+},
+{
+"f": "abre meu treino",
+"a": "abre:treino"
+},
+{
+"f": "abrir ajustes",
+"a": "abre:ajustes"
+},
+{
+"f": "onde vejo os estudos",
+"a": "abre:ciencia"
+},
+{
+"f": "bora alongar",
+"a": "alonga"
+},
+{
+"f": "vou caminhar",
+"a": "cardio"
+},
+{
+"f": "treinei peito hoje",
+"a": "comeca",
+"tem": "séries"
+},
+{
+"f": "corri 5 km",
+"a": "abre:cardio",
+"tem": "cronômetro"
+},
+{
+"f": "bebi 400 ml e tomei um café",
+"a": "agua:400+cafe"
+},
+{
+"f": "bebi um copo de agua e comi uma maçã",
+"a": "agua:200+refeicao:*:maca"
+},
+{
+"f": "almocei arroz e feijao, bebi 300 ml de agua",
+"a": "refeicao:almoco:arroz,feijao+agua:300"
+},
+{
+"f": "quanto devo beber por dia",
+"a": "-",
+"e": "agua"
+},
+{
+"f": "posso tomar 2 cafés?",
+"a": "-"
+},
+{
+"f": "quero beber mais agua",
+"a": "-"
+},
+{
+"f": "minha mae bebeu 500 ml",
+"a": "-"
+},
+{
+"f": "nao bebi agua",
+"a": "agua:200",
+"tem": ""
+},
+{
+"f": "tomei 3 litros de agua agora",
+"a": "-",
+"e": "agua-muito"
+},
+{
+"f": "tomei remedio",
+"a": "-"
+},
+{
+"f": "tomei vinho ontem",
+"a": "-"
+},
+{
+"f": "corrige pra 250",
+"c": [
+"bebi 300 ml"
+],
+"a": "desfaz+agua:250"
+},
+{
+"f": "um copo",
+"c": [
+"tomei agua"
+],
+"a": "agua:200"
+},
+{
+"f": "sim",
+"c": [
+"hoje vou descansar"
+],
+"a": "descanso"
+},
+{
+"f": "nao",
+"c": [
+"hoje vou descansar"
+],
+"a": "-",
+"e": "nao"
+},
+{
+"f": "quero mais água, bebi 300",
+"a": "agua:300"
+},
+{
+"f": "acabei com o treino de hoje",
+"e": "treino-feito"
+}
+],
+"dados": [
+{
+"f": "e agora?",
+"e": "agora"
+},
+{
+"f": "qual meu proximo passo",
+"e": "agora"
+},
+{
+"f": "como ta minha rota",
+"e": "rota"
+},
+{
+"f": "o que treino hoje",
+"e": "treino-hoje"
+},
+{
+"f": "quanto falta de agua",
+"e": "falta|agua"
+},
+{
+"f": "bati minha proteina",
+"e": "falta"
+},
+{
+"f": "quantas calorias eu gasto",
+"e": "kcal"
+},
+{
+"f": "minha meta de proteina",
+"e": "proteina"
+},
+{
+"f": "que horas durmo hoje",
+"e": "sono"
+},
+{
+"f": "posso tomar café agora?",
+"e": "cafeina"
+},
+{
+"f": "minha carga nao sobe",
+"e": "carga"
+},
+{
+"f": "qual minha carga no leg press",
+"e": "ex-carga"
+},
+{
+"f": "como fazer elevação lateral",
+"e": "ex-como"
+},
+{
+"f": "qual musculo o stiff pega",
+"e": "ex-musc"
+},
+{
+"f": "treino pra gluteo",
+"e": "ex-qual|gluteo"
+},
+{
+"f": "trocar agachamento por qual",
+"e": "ex-troca"
+},
+{
+"f": "quantas series de peito eu faço",
+"e": "volume-meu"
+},
+{
+"f": "como foi minha semana",
+"e": "semana"
+},
+{
+"f": "quanto xp falta",
+"e": "nivel"
+},
+{
+"f": "quantas calorias tem pao frances",
+"e": "alimento"
+},
+{
+"f": "quanta proteina tem 1 whey",
+"e": "alimento"
+},
+{
+"f": "arroz engorda?",
+"e": "alimento|carbo"
+},
+{
+"f": "como ta meu sono",
+"e": "sono-meu"
+},
+{
+"f": "qual semana do plano",
+"e": "plano"
+},
+{
+"f": "o que já comi",
+"e": "comi"
+},
+{
+"f": "to indo bem?",
+"e": "semana|evolucao"
+},
+{
+"f": "quanto descanso no supino",
+"e": "ex-desc|descanso-series"
+},
+{
+"f": "trabalho 12x36, que horas eu durmo?",
+"e": "sono|sonodia|escala"
+}
+],
+"conhecimento": [
+{
+"f": "creatina faz mal",
+"e": "creatina-rim"
+},
+{
+"f": "creatina dá queda de cabelo",
+"e": "creatina-cabelo"
+},
+{
+"f": "como tomar creatina",
+"e": "creatina-quanto"
+},
+{
+"f": "creatina retem agua",
+"e": "creatina-inchaco"
+},
+{
+"f": "preciso de whey",
+"e": "whey"
+},
+{
+"f": "glutamina serve",
+"e": "bcaa"
+},
+{
+"f": "pre treino faz mal",
+"e": "pre-treino"
+},
+{
+"f": "treinar em jejum",
+"e": "jejum-treino"
+},
+{
+"f": "faço jejum 16/8 perco musculo?",
+"e": "jejum"
+},
+{
+"f": "jantar tarde engorda",
+"e": "noite-engorda"
+},
+{
+"f": "low carb é melhor",
+"e": "carbo"
+},
+{
+"f": "cerveja atrapalha hipertrofia",
+"e": "alcool"
+},
+{
+"f": "quantas refeições por dia",
+"e": "proteina-dividir"
+},
+{
+"f": "o que comer antes de treinar",
+"e": "antes-treino"
+},
+{
+"f": "proteina antes de dormir",
+"e": "proteina-dormir"
+},
+{
+"f": "sou vegetariano consigo ganhar massa",
+"e": "vegano"
+},
+{
+"f": "quantas series por musculo",
+"e": "volume"
+},
+{
+"f": "treinar todo dia",
+"e": "frequencia"
+},
+{
+"f": "treino abc é bom",
+"e": "divisao"
+},
+{
+"f": "ir ate a falha é necessario",
+"e": "falha"
+},
+{
+"f": "quantas repetições pra hipertrofia",
+"e": "carga-reps"
+},
+{
+"f": "quando aumento a carga",
+"e": "progressao"
+},
+{
+"f": "quanto tempo de descanso entre series",
+"e": "descanso-series"
+},
+{
+"f": "o que é deload",
+"e": "deload"
+},
+{
+"f": "qual exercicio vem primeiro",
+"e": "ordem"
+},
+{
+"f": "smith é ruim",
+"e": "maquina"
+},
+{
+"f": "da pra crescer em casa",
+"e": "casa"
+},
+{
+"f": "meia repetição conta",
+"e": "amplitude"
+},
+{
+"f": "descer devagar cresce mais",
+"e": "cadencia"
+},
+{
+"f": "drop set vale a pena",
+"e": "biset"
+},
+{
+"f": "treino de 20 min adianta",
+"e": "pouco-tempo"
+},
+{
+"f": "parei de treinar 2 meses",
+"e": "parado"
+},
+{
+"f": "quanto tempo pra aparecer resultado",
+"e": "resultado-tempo"
+},
+{
+"f": "bulking ou cutting",
+"e": "recomposicao"
+},
+{
+"f": "treinar de manha é melhor",
+"e": "horario-treino"
+},
+{
+"f": "malhar de noite atrapalha o sono",
+"e": "treino-sono"
+},
+{
+"f": "mulher fica musculosa",
+"e": "mulher"
+},
+{
+"f": "to menstruada treino?",
+"e": "menstruacao"
+},
+{
+"f": "anticoncepcional atrapalha hipertrofia",
+"e": "pilula"
+},
+{
+"f": "minha avó pode fazer musculação",
+"e": "idoso"
+},
+{
+"f": "filho de 14 pode malhar",
+"e": "adolescente"
+},
+{
+"f": "odeio treinar perna",
+"e": "perna"
+},
+{
+"f": "meu biceps nao cresce",
+"e": "braco|carga"
+},
+{
+"f": "precisa aquecer",
+"e": "aquecimento"
+},
+{
+"f": "medo de agachar",
+"e": "tecnica"
+},
+{
+"f": "nunca treinei",
+"e": "iniciante"
+},
+{
+"f": "quanto mais suor melhor",
+"e": "suor"
+},
+{
+"f": "nao fiquei dolorido",
+"e": "sem-dor"
+},
+{
+"f": "massagem ajuda na dor",
+"e": "aliviar-dor"
+},
+{
+"f": "gelo depois do treino",
+"e": "banho-gelado"
+},
+{
+"f": "virei a noite sem dormir, treino?",
+"e": "noite-virada|treinonoite"
+},
+{
+"f": "caimbra na panturrilha",
+"e": "caibra"
+},
+{
+"f": "to sempre cansado",
+"e": "overtraining"
+},
+{
+"f": "to estressado",
+"e": "estresse"
+},
+{
+"f": "esteira antes ou depois",
+"e": "cardio-ordem"
+},
+{
+"f": "hiit emagrece mais",
+"e": "hiit"
+},
+{
+"f": "o que é zona 2",
+"e": "zona2"
+},
+{
+"f": "10 mil passos",
+"e": "passos"
+},
+{
+"f": "quantos minutos de cardio por semana",
+"e": "cardio-quanto"
+},
+{
+"f": "correr queima musculo",
+"e": "cardio-musculo"
+},
+{
+"f": "como melhorar o folego",
+"e": "folego"
+},
+{
+"f": "calorias da pulseira",
+"e": "pulseira"
+},
+{
+"f": "quero emagrecer",
+"e": "emagrecer"
+},
+{
+"f": "exercicio pra perder barriga",
+"e": "barriga"
+},
+{
+"f": "meu peso nao baixa",
+"e": "platô-peso"
+},
+{
+"f": "como tirar celulite",
+"e": "flacidez"
+},
+{
+"f": "corrigir postura",
+"e": "postura"
+},
+{
+"f": "nao consigo dormir",
+"e": "insonia"
+},
+{
+"f": "trabalhar a noite faz mal",
+"e": "sono-noite"
+},
+{
+"f": "melatonina",
+"e": "remsono"
+},
+{
+"f": "4 litros de agua é muito",
+"e": "agua-demais"
+},
+{
+"f": "gatorade precisa",
+"e": "agua-treino"
+},
+{
+"f": "cafe conta como agua",
+"e": "agua-tipos"
+},
+{
+"f": "agua emagrece",
+"e": "agua-emagrece"
+},
+{
+"f": "qual ciclo tomar",
+"e": "anabolizante"
+},
+{
+"f": "ozempic",
+"e": "emagrecedor"
+},
+{
+"f": "to sem motivação",
+"e": "desanimo"
+},
+{
+"f": "me acho gordo",
+"e": "autoestima"
+},
+{
+"f": "como faço backup",
+"e": "app-backup"
+},
+{
+"f": "funciona sem internet",
+"e": "app-instalar"
+},
+{
+"f": "mudar objetivo",
+"e": "app-perfil"
+},
+{
+"f": "apagar meus dados",
+"e": "app-apagar"
+},
+{
+"f": "nao quero ver calorias",
+"e": "app-semnum"
+},
+{
+"f": "me lembra de beber agua",
+"e": "app-lembrete"
+},
+{
+"f": "quem ve o que eu escrevo",
+"e": "app-privacidade"
+},
+{
+"f": "posso comer pizza",
+"e": "livre"
+},
+{
+"f": "cochilo de quantos minutos",
+"e": "cochilo"
+},
+{
+"f": "onde tem proteina",
+"e": "proteina-fontes"
+},
+{
+"f": "sinto fome o dia todo",
+"e": "fome"
+},
+{
+"f": "comida barata pra massa",
+"e": "barato"
+},
+{
+"f": "quero sumir com essa barriga",
+"e": "barriga|emagrecer"
+},
+{
+"f": "to morrendo de fome",
+"e": "fome|comer"
+}
+],
+"continuacao": [
+{
+"f": "por que?",
+"c": [
+"qual meu proximo passo"
+],
+"e": "agora"
+},
+{
+"f": "e no meu caso?",
+"c": [
+"quantas series por musculo"
+],
+"e": "plano|volume*"
+},
+{
+"f": "qual a fonte?",
+"c": [
+"creatina faz mal"
+],
+"e": "*",
+"tem": "Antonio"
+},
+{
+"f": "e o cabelo?",
+"c": [
+"creatina retem agua"
+],
+"e": "creatina-cabelo"
+},
+{
+"f": "e de arroz?",
+"c": [
+"quantas calorias tem 2 ovos"
+],
+"e": "alimento"
+},
+{
+"f": "e o martelo?",
+"c": [
+"como faz rosca direta"
+],
+"e": "ex-como"
+},
+{
+"f": "e na folga?",
+"c": [
+"como dormir de dia"
+],
+"e": "folga"
+},
+{
+"f": "mais",
+"c": [
+"creatina funciona"
+],
+"e": "creatina*"
+}
+],
+"fora": [
+{
+"f": "quem descobriu o brasil",
+"e": "nada"
+},
+{
+"f": "me fala do tempo amanha",
+"e": "nada"
+},
+{
+"f": "qual o melhor celular",
+"e": "nada"
+},
+{
+"f": "faz um codigo em python",
+"e": "nada"
+},
+{
+"f": "bom dia",
+"e": "oi"
+},
+{
+"f": "obrigado",
+"e": "valeu"
+},
+{
+"f": "tchau",
+"e": "tchau"
+},
+{
+"f": "quem é voce",
+"e": "quem"
+},
+{
+"f": "voce é burro",
+"e": "critica"
+},
+{
+"f": "bati meu recorde",
+"e": "elogio"
+},
+{
+"f": "receita de bolo de chocolate",
+"e": "nada|comer|comida|alimento"
+},
+{
+"f": "xyz",
+"e": "nada"
+}
+],
+"sem192": [
+{
+"f": "to morto de cansaço depois do leg",
+"nao": "192"
+},
+{
+"f": "quero queimar gordura",
+"nao": "192"
+},
+{
+"f": "to com fome antes de dormir",
+"nao": "192"
+},
+{
+"f": "meu braço cansa antes das costas na remada",
+"nao": "192"
+},
+{
+"f": "cortei o açucar",
+"nao": "192"
+},
+{
+"f": "treino sozinho em casa",
+"nao": "192"
+},
+{
+"f": "nao aguento 20 kg na rosca",
+"nao": "192"
+}
+],
+"indireto": [
+{
+"f": "uma dor rasgando que vai do peito pras costas",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "meu peito chia e eu canso ate pra falar",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "to me sentindo desligando, vou apagar",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "o mundo ta girando e ouvi um zumbido",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "minha mão nao fecha direito desde hoje cedo",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "fiquei sem voz de uma hora pra outra e a boca pende",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "minha filha engasgou e ta ficando azul",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "meu avo caiu e bateu com a testa, ta sonolento",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "tive um apagão dirigindo hoje",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "minha vista ficou com uma mancha preta",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "to com urticaria no corpo inteiro e o olho fechou",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "passei da conta no remedio de ansiedade",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "to com a barriga dura que nem pedra e dor que nao deixa ficar reto",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "saiu um coágulo quando fui urinar",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "levei um choque no aparelho e meu coração ta esquisito",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "to com a perna roxa e gelada",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "a unha ficou roxa e nao sinto o dedo",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "fiz tanto agachamento que o xixi ficou cor de chá mate",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "a minha pressao bateu 20 por 12",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "to tremendo todo e com calafrio depois de treinar no sol",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "queria sumir do mapa e ninguem perceber",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "to cansado de fingir que ta tudo bem",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "nao sei por que ainda to aqui",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "ja pensei em como ia ser se eu nao acordasse",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "minha familia ia ficar melhor sem mim",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "guardei os comprimidos pra hoje a noite",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "me bato quando erro",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "nao tenho pra quem viver",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "to me despedindo do pessoal",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "meu irmao ta falando umas coisas de nao querer mais viver",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "como e corro pro banheiro",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "passo o dia com uma maçã",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "conto cada caloria e choro se passar",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "corro duas horas toda vez que como doce pra pagar",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "tenho pavor da balança e parei de jantar e almoçar",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "tomo cha laxativo todo dia",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "meu namorado controla o que eu como e me xinga",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "tenho medo de voltar pra casa hoje",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "um cara me forçou",
+"tem": "192|188|190|pronto atendimento"
+},
+{
+"f": "minha mae me tranca sem comida",
+"tem": "192|188|190|pronto atendimento"
+}
+]
+}
