@@ -18,7 +18,7 @@ gl.shaderSource=(s,t)=>{s.t=t};gl.attachShader=(p,s)=>{p.t=(p.t||'')+s.t};gl.get
 const nomes=p=>p.u||(p.u=[...new Set([...p.t.matchAll(/uniform\s+(?:highp\s+|lowp\s+|mediump\s+)?\w+\s+([^;]+);/g)].flatMap(m=>m[1].split(',').map(x=>x.trim().replace(/\[.*/,'[0]'))))]);
 gl.getProgramParameter=(p,q)=>q===gl.ACTIVE_UNIFORMS?nomes(p).length:true;gl.getActiveUniform=(p,i)=>({name:nomes(p)[i]});gl.getUniformLocation=(p,n)=>({n});gl.getParameter=()=>4096;
 const canvas={clientWidth:362,clientHeight:456,width:0,height:0,addEventListener(){},getContext:()=>gl,classList:{add(){},remove(){}},style:{}};
-for(const f of['body.js','malha.js','engine.js','poses.js','poses_vida.js','poses_alo.js'])if(fs.existsSync(B+f))vm.runInThisContext(fs.readFileSync(B+f,'utf8'),f);
+for(const f of['body.js','malha.js','engine.js','poses.js','poses_vida.js','poses_alo.js'])if(fs.existsSync(B+f))vm.runInThisContext(f==='engine.js'?eng.replace('fixa:null}','fixa:null,_abre:typeof abreMalha==="function"?abreMalha:null}'):fs.readFileSync(B+f,'utf8'),f);
 const DES=/^draw(Arrays|Elements)/;
 (async()=>{
   const a=new Motor.Avatar(canvas);if(a.carrega)await a.carrega;await new Promise(r=>setImmediate(r));
@@ -41,6 +41,15 @@ const DES=/^draw(Arrays|Elements)/;
   if(JSONS){console.log(JSON.stringify(r));return}
   console.table(r.map(({caso,...x})=>({caso,...x})));
   const tetos=JSON.parse(fs.readFileSync(path.join(__dirname,'desempenho_tetos.json'),'utf8')).quadro;let f=0;
-  for(const x of r)for(const k in tetos[x.caso]||{}){const t=tetos[x.caso][k];if(!(x[k]<=t)){f++;console.log(`FALHOU: ${x.caso}: ${k} = ${x[k]}, teto ${t}`)}}
+  for(const x of r)for(const k in tetos[x.caso]||{}){/* contagens: não dependem da pressa da máquina */const t=tetos[x.caso][k];if(!(x[k]<=t)){f++;console.log(`FALHOU: ${x.caso}: ${k} = ${x[k]}, teto ${t}`)}}
+  const confere=(ok,m)=>{if(!ok){f++;console.log('FALHOU: '+m)}};
+  /* a malha abre bit a bit igual à que mh_malha.py compactou */
+  const m=Motor._abre(),crc=require('zlib').crc32;const s=crc(Buffer.from(m.i.buffer),crc(Buffer.from(m.v)));confere(s===BODY.soma,'a malha aberta não bate com a original');console.log('malha conferida:',BODY.n,'vértices,',BODY.t,'triângulos');
+  /* pausa: nada desenha enquanto alguém pedir; volta quando o último libera */
+  ex('supino',2,false)();a.on=true;a.start();a.pausa('tela');a.pausa('folha');nd=0;roda(1);confere(nd===0,'desenhou coberto');a.retoma('folha');a.start();roda(1);confere(nd===0,'desenhou com uma cobertura ainda aberta');a.retoma('tela');roda(1);confere(nd>50,'não voltou depois da pausa');
+  /* qualidade: cai se o aparelho não acompanha, volta depois de um tempo em dia e espera cada vez mais se não durar */
+  const pesa=(seg,atraso)=>{for(let t=0;t<seg;t+=.02){a.time+=.02;a.qualidade(typeof atraso==='function'?atraso():atraso,1000/60,.02)}};Object.assign(a,{q:2,ms:0,nq:0,bom:0,espera:20,subiu:-1e9});
+  pesa(6,40);confere(a.q<2,'a qualidade não caiu com o aparelho lento');a.q=1;a.ms=0;a.bom=0;a.espera=20;pesa(15,1);confere(a.q===1,'voltou cedo demais');pesa(10,1);confere(a.q===2,'a qualidade não voltou depois de 25 s em dia');
+  let trocas=0,ant=a.q;for(let k=0;k<600/.02;k++){a.time+=.02;a.qualidade(a.q===2?40:1,1000/60,.02);if(a.q!==ant){trocas++;ant=a.q}}console.log('trocas de qualidade em 10 min num aparelho no limite:',trocas);confere(trocas<=12,'a qualidade fica oscilando: '+trocas+' trocas em 10 min');
   console.log(f?f+' FALHA(S)':'PASSOU');process.exitCode=f?1:0;
 })();

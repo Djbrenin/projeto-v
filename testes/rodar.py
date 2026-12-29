@@ -11,9 +11,11 @@ from pathlib import Path
 T=Path(__file__).resolve().parent; sys.path.insert(0,str(T.parent/'ferramentas')); from caminhos import RAIZ,SAIDA
 # nome: (o que confere, argumentos no modo rápido, limite em segundos)
 NODE={'test_logic':('progressão de carga',[],60),'test_volume':('rotinas e nomes',[],60),'test_guia':('guia V e segurança',[],60),'test_escala':('escalas de plantão',[],180),
- 'test_noite':('três semanas de trabalho noturno',['rapido'],900),'movimento':('reações do avatar',[],120),'mov_ex':('exercícios e alongamentos do avatar',[],120)}
+ 'test_noite':('três semanas de trabalho noturno',['rapido'],900),'movimento':('reações do avatar',[],120),'mov_ex':('exercícios e alongamentos do avatar',[],120),
+ 'desempenho_quadro':('custo de cada quadro do avatar',[],180),'desempenho_contas':('contas com 3 anos de dados',[],180)}
 WEB={'frame':('versão dentro do Claude',[],240),'v1':('primeira vez no app',[],420),'flow':('um treino inteiro',[],420),'perfis':('perfis especiais',[],420),'noite':('trabalho noturno',[],600),
- 'noite2':('lembretes, backup e modo offline',[],420),'desk':('quatro telas, migração, pulseira e backup',[],600),'vida':('avatar em movimento',[],600),'todos':('todos os exercícios desenham',[],900)}
+ 'noite2':('lembretes, backup e modo offline',[],420),'desk':('quatro telas, migração, pulseira e backup',[],600),'vida':('avatar em movimento',[],600),'todos':('todos os exercícios desenham',[],900),
+ 'desempenho_medidas':('abertura, avatar coberto e tamanho',[],600)}
 def roda(nome,rapido=False):
     web=nome in WEB; q,arg,lim=(WEB if web else NODE)[nome]; cmd=[sys.executable,str(T/f'{nome}.py')] if web else [shutil.which('node') or 'node',str(T/f'{nome}.js')]
     env={**os.environ,'PYTHONUTF8':'1','PYTHONUNBUFFERED':'1'}; env.setdefault('TZ','America/Sao_Paulo'); t=time.time(); log=SAIDA/f'{nome}.log'
