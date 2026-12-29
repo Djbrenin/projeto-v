@@ -1,0 +1,22 @@
+# Exemplo: compilar no computador da GitHub, sem ter Mac. Não está ligado a nada.
+# Para usar, copie para .github/workflows/ios.yml do SEU repositório. Serve para saber se compila;
+# o arquivo que sai NÃO está assinado, então o iPhone não aceita instalar (veja o LEIA-ME).
+name: App do iPhone
+on: workflow_dispatch
+jobs:
+  compila:
+    runs-on: macos-latest   # precisa ter o Xcode pedido pelo Capacitor 9; confira a lista de máquinas da GitHub
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: xcodebuild -version
+      - run: python3 ferramentas/build.py
+      - run: npm ci && npm run sincroniza && npm run confere
+        working-directory: ios-nativo
+      - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+        working-directory: ios-nativo
+      - uses: actions/upload-artifact@v4
+        with: { name: projeto-v-sem-assinatura, path: ios-nativo/build/Build/Products/Release-iphoneos/App.app }

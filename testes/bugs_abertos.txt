@@ -14,9 +14,6 @@
 10 | A | Trocar de exercício apaga as séries já feitas, sem aviso
 11 | B | Cronômetro da prancha escreve nas repetições de outro exercício
 12 | B | Peso e gráfico de água trocam de dia para quem dorme depois da meia-noite
-13 | B | Atualização troca os arquivos com o app aberto, sem perguntar
-14 | B | Sinal sonoro agendado com o áudio parado toca atrasado
-15 | B | Pulseira: cada conexão soma ouvintes e a leitura conta repetida
 16 | B | Plantão de 24 h com 90 min de trajeto: mais de 28 h acordado, sem aviso
 17 | A | Depois de "Já fui liberado", um sintoma novo não acende mais o alerta
 18 | A | Navegador que bloqueia gravação: a pessoa usa o app e perde tudo, sem aviso
@@ -27,7 +24,6 @@
 23 | B | "Usar sempre" não pega quando o exercício já era uma troca
 24 | B | Toque duplo em Concluir série pula o descanso
 25 | B | Prancha pausada e retomada grava minutos de prancha
-26 | B | Pulseira desligada durante a reconexão volta a ligar sozinha
 27 | B | Editar a idade para menos de 18 mantém o caminho da noite
 28 | B | "1,5" ou "1.500" na água registra 2 ml
 29 | C | Backup torto: o botão Restaurar não faz nada e não diz nada

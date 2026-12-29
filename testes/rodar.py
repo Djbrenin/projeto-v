@@ -37,6 +37,9 @@ WEB={
  'vida':('avatar em movimento',[],600),
  'todos':('todos os exercícios desenham',[],900),
  'desempenho_medidas':('abertura, avatar coberto e tamanho',[],600),
+ 'ios_atualiza':('iPhone: modo avião e atualização',[],240),
+ 'ios_app':('iPhone: cardio, som, teclado, instalação e ponte nativa',[],300),
+ 'ios_tela':('iPhone e iPad: áreas seguras, deitado e letra grande',[],400),
 }
 def roda(nome,rapido=False):
     web=nome in WEB; q,arg,lim=(WEB if web else NODE)[nome]; cmd=[sys.executable,str(T/f'{nome}.py')] if web else [shutil.which('node') or 'node',str(T/f'{nome}.js')]

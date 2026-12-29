@@ -19,9 +19,13 @@ Opção B, Netlify
  2. Crie a conta gratuita quando pedirem, para o endereço não expirar.
 
 No iPhone
- 1. Abra o endereço no Safari.
- 2. Toque em Compartilhar > Adicionar à Tela de Início.
- 3. Abra pelo ícone uma vez com internet. A partir daí funciona no modo avião.
+ 1. Abra o endereço no Safari. Se possível, instale antes de preencher o perfil: o app da
+    Tela de Início guarda os dados separado do Safari.
+ 2. Toque em Compartilhar (quadrado com seta para cima). Não apareceu? Toque antes no
+    botão de menu da página, ao lado do endereço.
+ 3. Toque em Adicionar à Tela de Início. Não achou? No fim da lista, toque em Editar Ações.
+ 4. Deixe ligada a opção de abrir como app e toque em Adicionar.
+ 5. Abra pelo ícone uma vez com internet. A partir daí funciona no modo avião.
 
 JÁ USAVA A FORJA?
 
@@ -52,7 +56,8 @@ Ao vivo: o Safari não dá acesso ao Bluetooth para sites. Para ver os batimento
 ao vivo, abra o mesmo endereço no navegador Bluefy (App Store, grátis). Na pulseira,
 abra a lista de apps > Ajustes > Transmissões de dados de FC (HR Data Broadcasts) e,
 no app, toque em Pulseira > Conectar. Deixe o Bluefy aberto e a tela acesa.
-Se a opção não aparecer, atualize a pulseira pelo Huawei Saúde.
+Se a opção não aparecer, atualize a pulseira pelo Huawei Saúde. Se mesmo assim não
+aparecer, a pulseira não transmite: use o app Saúde.
 
 Depois do treino: Pulseira > Pelo app Saúde do iPhone mostra como montar um
 Atalho que copia os batimentos do app Saúde para cá.
@@ -67,8 +72,18 @@ Início apaga os registros: copie um backup antes.
 
 ATUALIZAR O APP
 
-Ao trocar qualquer arquivo, mude também a versão na primeira linha do sw.js.
-Sem isso, o iPhone continua abrindo a versão antiga.
+Publique todos os arquivos da pasta nova no lugar dos antigos, inclusive o sw.js. Não
+edite nada: a versão muda sozinha na construção. O app baixa a versão nova, confere
+arquivo por arquivo e mostra "Nova versão pronta". Só troca quando a pessoa toca em
+Atualizar, e nunca no meio de um treino. Os dados continuam.
+
+Se a versão nova nunca aparecer, algum arquivo não subiu ou a hospedagem está mudando
+os arquivos (compactar ou "otimizar" JavaScript e CSS). Desligue essa opção.
+
+APP NATIVO
+
+A pasta ios-nativo do projeto tem o caminho para virar app de verdade, com pulseira e
+app Saúde. Precisa de um Mac.
 
 CRÉDITOS
 
