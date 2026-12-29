@@ -10,7 +10,7 @@ import sys,os,subprocess,time,shutil
 from pathlib import Path
 T=Path(__file__).resolve().parent; sys.path.insert(0,str(T.parent/'ferramentas')); from caminhos import RAIZ,SAIDA
 # nome: (o que confere, argumentos no modo rápido, limite em segundos)
-NODE={'test_logic':('progressão de carga',[],60),'test_volume':('rotinas e nomes',[],60),'test_guia':('guia V e segurança',[],60),'test_escala':('escalas de plantão',[],180),
+NODE={'test_logic':('progressão de carga',[],60),'test_volume':('rotinas e nomes',[],60),'test_guia':('guia V e segurança',[],60),'ia_teste':('IA do V: frases, segurança, perfis e tempo',[],180),'test_escala':('escalas de plantão',[],180),
  'test_noite':('três semanas de trabalho noturno',['rapido'],900),'movimento':('reações do avatar',[],120),'mov_ex':('exercícios e alongamentos do avatar',[],120),
  'test_bugs':('bugs conhecidos das contas e do guia',[],60)}
 WEB={'bugs_web':('bugs conhecidos na tela',[],600),'frame':('versão dentro do Claude',[],240),'v1':('primeira vez no app',[],420),'flow':('um treino inteiro',[],420),'perfis':('perfis especiais',[],420),'noite':('trabalho noturno',[],600),

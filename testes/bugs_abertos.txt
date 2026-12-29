@@ -2,12 +2,7 @@
 # test_bugs.js e bugs_web.py esperam que cada um destes FALHE. Corrigiu? O teste reprova e pede para apagar a linha daqui:
 # a partir daí o mesmo caso vira teste normal e acusa se o bug voltar.
 # A = perde dado ou risco à saúde; B = função quebrada; C = visual ou texto; D = melhoria.
-1 | A | Urgência sem resposta de urgência, e alarme falso em frase inocente
-2 | A | "Posso treinar?" responde "Pode" para dor localizada, gravidez, insulina e pressão alta
-3 | A | Orienta emagrecer quem já está abaixo do peso
 4 | A | Sinal de alerta de saúde não trava treino nem cardio forte
-5 | A | Urina com sangue ou escura recebe a meta de água
-6 | A | Caloria na tela de quem não deve ver número
 7 | A | Dados ilegíveis são cobertos sem cópia
 8 | A | Um campo nulo nos dados impede abrir as telas
 9 | A | Backup colado roda código na página
