@@ -270,7 +270,7 @@ const NADA=['Essa eu não sei responder.','Isso está fora do que eu estudei.','
 function responde(S,txt,agora,conv){
   agora=agora||Date.now();conv=conv||{};const p=S.perfil,md=N.modo(p);let cx=null;
   const X={S,p,md,agora,conv,nome:String(p.nome||'').split(' ')[0]||'você',c:()=>cx||(cx=G.ctx(S,agora))};
-  const fim=(r,cert)=>{const fs=r.fontes||(r.f||[]).map(i=>trecho('e-'+i)).filter(Boolean).flatMap(fontesDe),ac=(r.acoes||[]).filter(a=>a&&a.rot),o={id:r.id,t:r.grave?r.t:semNumeros(r.t,md),fontes:fs,acoes:ac,grave:r.grave||0,certeza:cert==null?1:Math.round(cert*100)/100,origem:'local',regra:r.regra?1:0,ops:r.ops||[],lig:r.lig,tipo:r.tipo,sub:r.sub,reage:r.reage};
+  const fim=(r,cert)=>{const fs=r.fontes||(r.f||[]).map(i=>trecho('e-'+i)).filter(Boolean).flatMap(fontesDe),ac=(r.acoes||[]).filter(a=>a&&a.rot),o={id:r.id,t:(r.grave?r.t:semNumeros(r.t,md)).replace(/(\d)\s?\u2013\s?(\d)/g,'$1 a $2'),fontes:fs,acoes:ac,grave:r.grave||0,certeza:cert==null?1:Math.round(cert*100)/100,origem:'local',regra:r.regra?1:0,ops:r.ops||[],lig:r.lig,tipo:r.tipo,sub:r.sub,reage:r.reage};
     /* act, v e bt: o formato antigo, usado pelas telas e pelos testes de guia.js */
     const a=ac.find(x=>x.conf);if(r.act){if(!(r.act==='semnum'&&!md.num)){o.act=r.act;o.bt=r.bt}}else if(a){o.act=a.nome==='abre'?a.args.a:a.nome==='alonga'?a.args.r:a.nome;o.v=a.nome==='refeicao'?a.args.r:a.nome==='agua'?a.args.ml:a.args.v;o.bt=a.rot}
     conv.n=(conv.n||0)+1;conv.espera=r.espera||null;if(r.grave){conv.grave=agora;conv.ult=conv.tema=null;conv.rs=null}else{conv.ult=r.id;conv.tema=trecho(r.id)&&!trecho(r.id).fn?r.id:null;conv.rs=r.rs||X.rs||null;conv.pq=r.pq||null;conv.fontes=fs;conv.oferta=/\?\s*(?:$|[A-ZÉ])/.test(o.t)&&a&&ac.length?a:null;conv.vistos=[...(conv.vistos||[]),r.id].slice(-12)}
@@ -307,7 +307,7 @@ function responde(S,txt,agora,conv){
   const y=conhece(q,rs,X);const inexp=y&&y[2]&&y[2][0]&&y[1]<.78&&!/^(?:ex-|volume-meu|alimento)/.test((y[0]||{}).id||'')&&semExplicar(q,y[2][0][2]);
   if(y&&y[0]&&y[1]>=CFG.certo/* nota mínima para responder sem perguntar de novo */&&!inexp)return fim(y[0],y[1]);
   /* não entendi, mas a frase fala de corpo ou de sofrimento: aviso antes de qualquer sugestão */
-  if(inexp||SOFRE.test(q)||q.match(FORTE))return fim({id:'nada-cuidado',t:'Não sei se entendi direito, e isso pode ser importante. Se você está passando mal agora, com dor no peito, falta de ar, desmaio, fraqueza de um lado ou algo que assusta, ligue 192. Se o que pesa é por dentro, o CVV ouve no 188, de graça, a qualquer hora. Quer me contar de outro jeito?',lig:['192','188'],ops:[]},0);
+  if(inexp||SOFRE.test(q)||q.match(FORTE)||!/\?/.test(txt)&&ps.length&&/ (?:estou|sinto|fiquei|mim|comigo|nao consigo) /.test(q)&&!HIPO.test(q)&&!/ (?:cachorro|gato|celular|carro|casa|chefe|faculdade|escola|prova|jogo|time) /.test(q))return fim({id:'nada-cuidado',t:'Não sei se entendi direito, e isso pode ser importante. Se você está passando mal agora, com dor no peito, falta de ar, desmaio, fraqueza de um lado ou algo que assusta, ligue 192. Se o que pesa é por dentro, o CVV ouve no 188, de graça, a qualquer hora. Quer me contar de outro jeito?',lig:['192','188'],ops:[]},0);
   /* quase entendi: pergunto em vez de chutar */
   const l=y&&y[2]?y[2].filter(x=>x[1]>.3&&!x[0].id.startsWith('e-')).slice(0,2):[];
   if(l.length)return fim({id:'nada',t:`Não tenho certeza se entendi. Você quer saber sobre ${l.map(x=>'"'+x[0].t+'"').join(' ou ')}?`,ops:l.map(x=>x[0].p)},l[0][1]);
@@ -323,7 +323,7 @@ function conhece(q,rs,X){
     if(m&&(/ (?:series|serie|volume) /.test(q)&&/ (?:quantas|quanto|meu|minha|faco|semana) /.test(q)&&/ (?:faco|estou|tenho|meu|minha|fiz) /.test(q)||/ (?:exercicios?|treinar?|treino|crescer|aumentar|fortalecer|melhor|bom|boa) /.test(q)&&nota<.6&&!/ (?:quantas vezes|pode|todo dia|emagrec\w+) /.test(q)))return[sobreMus(m,q,X),.7];
     if(/ (?:caloria|calorias|kcal|proteina|proteinas|carboidrato|gordura|macros|engorda|engordam|valor|nutricional|quanto tem|saudavel|faz bem) /.test(q)&&!/ (?:preciso|por dia|meta|falta|ja comi|devo|minha|queim\w+|gast\w+) /.test(q)){const a=alimentos(q,X.S);if(a.its.length&&(nota<.72||/ tem /.test(q)))return[sobreAli(a,X,q),.8]}}
   else if(/ (?:quantas?|quanto) (?:calorias?|kcal|proteinas?|gordura|carboidrato) tem /.test(q)){const a=alimentos(q,X.S);if(a.its.length)return[sobreAli(a,X,q),.9]}
-  if(!t)return null;if(SOCIAL.includes(t[0].id)&&nota<.88||t[0].id.startsWith('e-')&&nota<(rs.length>1?.6:.8))return[null,0,l.filter(x=>!SOCIAL.includes(x[0].id))];const r=t[0].fn?pessoal(t[0].id,q,X):deTrecho(t[0],X);return[r,nota,l]}
+  if(!t)return null;if(SOCIAL.includes(t[0].id)&&nota<.88||/^(?:quem|piada|elogio|critica)$/.test(t[0].id)&&nota<.7||t[0].id.startsWith('e-')&&nota<(rs.length>1?.7:.8))return[null,0,l.filter(x=>!SOCIAL.includes(x[0].id))];const r=t[0].fn?pessoal(t[0].id,q,X):deTrecho(t[0],X);return[r,nota,l]}
 
 /* ---------- sugestões que mudam com o momento ---------- */
 function sugestoes(S,agora,conv){const p=S.perfil,c=G.ctx(S,agora),h=c.min,o=[],nt=!!c.esc,ad=(x,ok)=>{if(ok!==false&&!o.includes(x))o.push(x)};

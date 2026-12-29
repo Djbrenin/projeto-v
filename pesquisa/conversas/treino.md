@@ -130,7 +130,7 @@ V: pouco-tempo, descanso-series
 
 ## pouco-tempo
 T: Pouco tempo para treinar
-P: so tenho 30 minutos | treino rapido | treino curto funciona | nao tenho tempo pra treinar | treino de 15 minutos adianta | quanto tempo de treino | treino de 1 hora | treino muito longo | tempo minimo de treino | faltou tempo | minimo de treino pra manter | qual o minimo que preciso treinar | menor treino possivel | so posso 2 vezes na semana
+P: so tenho 30 minutos | treino rapido | treino curto funciona | nao tenho tempo pra treinar | treino de 15 minutos adianta | quanto tempo de treino | treino de 1 hora | treino muito longo | treino de 2 horas é demais | tempo minimo de treino | faltou tempo | minimo de treino pra manter | qual o minimo que preciso treinar | menor treino possivel | so posso 2 vezes na semana
 R: Dá certo. Faça um exercício de perna, um de puxar e um de empurrar. Quatro séries por músculo na semana já sustentam progresso. Hoje, se apertar, faça só os dois primeiros exercícios do plano: aparecer conta.
 F: iversen-2021
 X: regra

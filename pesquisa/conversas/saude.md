@@ -5,9 +5,8 @@ A IA chega aqui por regra (`app/ia.js`), não por semelhança: qualquer sinal de
 ## s-dor
 T: Dor em uma articulação
 P: dor no joelho | dor no ombro
-R: Dor em um ponto não se treina por cima. Pare o que dói, troque por algo que não provoque a dor e deixe essa região quieta por uns dias. Se ela dura mais de uma semana, acorda você, vem com inchaço ou piora a cada série, procure um médico ou fisioterapeuta. Quer treinar outra parte hoje?
+R: Dor em um ponto não se treina por cima. Pare o que dói, troque por algo que não provoque a dor e deixe essa região quieta por uns dias. Se ela dura mais de uma semana, acorda você, vem com inchaço ou piora a cada série, procure um médico ou fisioterapeuta. Outra parte do corpo dá para treinar, se não doer.
 X: regra
-A: ir-treino = Ver o treino
 V: tecnica
 
 ## s-costas
@@ -31,7 +30,6 @@ P: hernia de disco | escoliose
 R: Com problema de coluna já diagnosticado, quem define o que você faz é o médico ou o fisioterapeuta. Muita gente treina, com exercícios escolhidos para o caso dela. Leve seu plano na consulta e pergunte o que manter, trocar e evitar. Eu ajusto as trocas aqui com você.
 F: hayden-2021
 X: regra
-A: ir-treino = Ver o plano para mostrar
 
 ## s-cirurgia
 T: Depois de cirurgia
