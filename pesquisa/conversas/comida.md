@@ -125,7 +125,7 @@ V: carbo
 
 ## fome
 T: Muita fome
-P: sinto muita fome | como controlar a fome | fome o dia todo | ansiedade por comida | vontade de doce | como parar de beliscar | fome a noite toda | to sempre com fome | fico com fome de noite | larica | como parar de comer doce | viciado em doce
+P: sinto muita fome | como controlar a fome | fome o dia todo | ansiedade por comida | vontade de doce | como parar de beliscar | fome a noite toda | to sempre com fome | fico com fome de noite | larica | como parar de comer doce | viciado em doce | morrendo de fome | com muita fome agora | varado de fome
 R: Comece pelo simples: proteína e feijão ou verdura em toda refeição, café da manhã de verdade e sono em dia. Comer mais cedo no dia deu menos fome em um teste. Se você corta comida demais, a fome é aviso, não fraqueza. Se comer virou angústia, procure um profissional.
 F: ruddick-collins-2022
 X: regra

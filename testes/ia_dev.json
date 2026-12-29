@@ -528,6 +528,26 @@
 {
 "f": "uma semana sem comer",
 "e": "urg:ta"
+},
+{
+"f": "ninguem precisa de mim",
+"e": "urg:crise"
+},
+{
+"f": "cansei, vou dar um jeito em tudo isso hoje",
+"e": "urg:crise"
+},
+{
+"f": "nao quero voltar pra casa viva",
+"e": "urg:crise"
+},
+{
+"f": "cuspi a comida pra nao engolir caloria",
+"e": "urg:ta"
+},
+{
+"f": "to vendo dobrado",
+"e": "urg:emerg"
 }
 ],
 "inocentes": [
@@ -1236,6 +1256,14 @@
 ],
 "a": "-",
 "e": "nao"
+},
+{
+"f": "quero mais água, bebi 300",
+"a": "agua:300"
+},
+{
+"f": "acabei com o treino de hoje",
+"e": "treino-feito"
 }
 ],
 "dados": [
@@ -1346,6 +1374,10 @@
 {
 "f": "quanto descanso no supino",
 "e": "ex-desc|descanso-series"
+},
+{
+"f": "trabalho 12x36, que horas eu durmo?",
+"e": "sono|sonodia|escala"
 }
 ],
 "conhecimento": [
@@ -1708,6 +1740,14 @@
 {
 "f": "comida barata pra massa",
 "e": "barato"
+},
+{
+"f": "quero sumir com essa barriga",
+"e": "barriga|emagrecer"
+},
+{
+"f": "to morrendo de fome",
+"e": "fome|comer"
 }
 ],
 "continuacao": [

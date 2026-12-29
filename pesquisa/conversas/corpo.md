@@ -13,7 +13,7 @@ V: barriga, hiit
 
 ## barriga
 T: Abdominal tira barriga?
-P: abdominal seca a barriga | como perder barriga | perder gordura localizada | exercicio pra barriga | tirar a pochete | tirar gordura do braço | culote | gordura nas costas | como ter tanquinho | barriga chapada | abdominal emagrece | papada | perder barriga so caminhando | exercicio pra secar barriga | gordura abdominal
+P: abdominal seca a barriga | como perder barriga | perder gordura localizada | exercicio pra barriga | tirar a pochete | tirar gordura do braço | culote | gordura nas costas | como ter tanquinho | barriga chapada | abdominal emagrece | papada | perder barriga so caminhando | exercicio pra secar barriga | gordura abdominal | sumir com a barriga | acabar com a barriga | me livrar da barriga
 R: Abdominal fortalece, mas não é ele que seca a barriga. A gordura sai do corpo todo, com comida e movimento. Um teste pequeno viu perda um pouco maior no tronco com quase uma hora de abdômen por dia, então o assunto segue em aberto. Na prática, seu tempo rende mais em treino completo.
 F: brobakken-2023, wewege-2017
 X: regra

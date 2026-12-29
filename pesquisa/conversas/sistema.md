@@ -51,7 +51,7 @@ P: quanta proteina por dia | minha meta de proteina | quantas gramas de proteina
 P: quanto devo pesar | qual meu peso ideal | quanto posso ganhar por mes | quanto devo perder por semana | como esta meu peso | tendencia do meu peso | estou ganhando peso | quanto ganhar de peso
 
 ## sono
-P: que horas devo dormir | quantas horas preciso dormir | hora de dormir | que horas eu durmo hoje | dormir 6 horas é suficiente | quanto sono eu preciso | 7 horas de sono bastam | to dormindo 5 horas | quantas horas de sono pra crescer
+P: que horas devo dormir | quantas horas preciso dormir | hora de dormir | que horas eu durmo hoje | dormir 6 horas é suficiente | quanto sono eu preciso | 7 horas de sono bastam | to dormindo 5 horas | quantas horas de sono pra crescer | trabalho a noite que horas eu durmo | que horas eu durmo na escala 12x36
 
 ## sono-meu
 P: como esta meu sono | meu sono esta bom | quantas horas tenho dormido | media do meu sono | estou dormindo pouco | dormi bem essa semana
