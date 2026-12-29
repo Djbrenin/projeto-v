@@ -3,7 +3,7 @@
 Aqui não há resposta escrita: `Fn` diz qual função de `app/ia.js` responde. O `id` das que já existiam em `G.INT` é o mesmo.
 
 ## agora
-P: o que eu faço agora | qual o proximo passo | o que falta hoje | por onde começo hoje | e agora | o que fazer | me guia | me diz o que fazer | qual a prioridade | o que é mais importante hoje
+P: qual o proximo passo | o que falta hoje | por onde começo hoje | e agora | o que fazer | me guia | me diz o que fazer | qual a prioridade | o que é mais importante hoje
 
 ## rota
 P: minha rota de hoje | como fica meu dia | qual minha agenda | meus horarios de hoje | planeja meu dia | me fala o plano do dia | cronograma de hoje | o que ja fiz hoje
@@ -12,13 +12,13 @@ P: minha rota de hoje | como fica meu dia | qual minha agenda | meus horarios de
 P: o que eu como agora | o que comer | sugestao de comida | estou com fome o que como | o que eu janto | o que almoçar | o que comer no cafe da manha | me da uma receita | ideia de lanche | cardapio de hoje | o que tem pra comer
 
 ## falta
-P: quanto falta pra bater a meta | falta quanta proteina | ainda posso comer quantas calorias | quanto falta de caloria | bati a proteina hoje | como estou de proteina | quantas calorias sobram | falta muita coisa pra bater os macros | quanto falta de agua
+P: quanto falta pra bater a meta | falta quanta proteina | ainda posso comer quantas calorias | quanto falta de caloria | bati a proteina hoje | bati minha proteina | bati minha meta de proteina | como estou de proteina | quantas calorias sobram | falta muita coisa pra bater os macros | quanto falta de agua
 
 ## comi
 P: o que ja comi hoje | quanto comi hoje | quantas calorias ja comi | resumo da comida de hoje | minhas refeiçoes de hoje | passei das calorias hoje
 
 ## kcal
-P: quantas calorias preciso por dia | qual minha meta de calorias | qual meu gasto calorico | taxa metabolica | meu metabolismo | quanto devo comer por dia | meus macros | superavit calorico | deficit calorico | qual meu tdee
+P: quantas calorias preciso por dia | qual minha meta de calorias | qual meu gasto calorico | quantas calorias eu gasto | quantas calorias eu gasto por dia | taxa metabolica | meu metabolismo | quanto devo comer por dia | meus macros | superavit calorico | deficit calorico | qual meu tdee
 
 ## agua
 P: quanta agua preciso beber | quantos litros por dia | minha meta de agua | quanto de agua ja bebi | estou bebendo pouca agua | estou com sede | agua por dia | cor do xixi | urina amarela escura

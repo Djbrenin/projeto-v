@@ -90,7 +90,7 @@ V: volume, biset
 
 ## maquina
 T: Máquina ou peso livre
-P: maquina ou peso livre | maquina funciona | halter ou barra | smith ou livre | barra guiada | treinar so em maquina | peso livre é melhor | halter ou maquina
+P: maquina ou peso livre | maquina funciona | halter ou barra | smith ou livre | treinar no smith | barra guiada | treinar so em maquina | peso livre é melhor | halter ou maquina
 R: Os dois funcionam: músculo e força cresceram de forma parecida em 13 estudos. A força sobe mais no que você treina. Se está começando ou sozinho, máquina dá segurança. Escolha o que você faz bem e sem dor.
 F: haugen-2023
 X: regra
@@ -130,7 +130,7 @@ V: pouco-tempo, descanso-series
 
 ## pouco-tempo
 T: Pouco tempo para treinar
-P: so tenho 30 minutos | treino rapido | treino curto funciona | nao tenho tempo pra treinar | treino de 15 minutos | quanto tempo de treino | treino de 1 hora | treino muito longo | tempo minimo de treino | faltou tempo
+P: so tenho 30 minutos | treino rapido | treino curto funciona | nao tenho tempo pra treinar | treino de 15 minutos adianta | quanto tempo de treino | treino de 1 hora | treino muito longo | tempo minimo de treino | faltou tempo
 R: Dá certo. Faça um exercício de perna, um de puxar e um de empurrar. Quatro séries por músculo na semana já sustentam progresso. Hoje, se apertar, faça só os dois primeiros exercícios do plano: aparecer conta.
 F: iversen-2021
 X: regra
@@ -213,7 +213,7 @@ V: maquina, frequencia
 
 ## adolescente
 T: Musculação na adolescência
-P: adolescente pode malhar | musculação atrapalha o crescimento | tenho 15 anos posso treinar | tenho 14 anos posso malhar | idade minima pra academia | menor de idade pode treinar | musculação deixa baixinho | com quantos anos pode malhar
+P: adolescente pode malhar | musculação atrapalha o crescimento | tenho 15 anos posso treinar | tenho 14 anos posso malhar | idade minima pra academia | menor de idade pode treinar | meu filho pode malhar | musculação deixa baixinho | com quantos anos pode malhar
 R: Pode fazer parte da vida ativa de adolescentes: a Academia Americana de Pediatria apoia, com orientação. Eu não tenho estudo lido sobre altura. O que vale: profissional por perto, técnica antes de carga, nada de disputa de peso máximo. Dieta e suplemento, só com profissional.
 F: stricker-2020, oms-2020
 X: regra
@@ -272,7 +272,7 @@ V: tecnica
 
 ## iniciante
 T: Por onde começar
-P: nunca treinei como começo | sou iniciante | primeiro dia de academia | como começar a treinar | por onde começar na musculação | vergonha de ir na academia | nao sei usar os aparelhos | comecar do zero
+P: nunca treinei como começo | nunca treinei na vida | sou iniciante | primeiro dia de academia | como começar a treinar | por onde começar na musculação | vergonha de ir na academia | nao sei usar os aparelhos | comecar do zero
 R: Comece com 2 ou 3 dias de corpo inteiro, poucas séries e cargas que sobram. Nas primeiras semanas o alvo é aprender o movimento e criar o hábito. Ninguém nasce sabendo, e todo mundo lá já foi iniciante. Eu te levo exercício por exercício.
 F: acsm-2026
 X: regra

@@ -83,7 +83,7 @@ T: Termogênico e remédio para emagrecer
 P: termogenico funciona | remedio pra emagrecer | ozempic | mounjaro | sibutramina | cha pra emagrecer | cha seca barriga | queimador de gordura | clembuterol | clenbuterol | monjaro emagrece | caneta emagrecedora | detox funciona | suco detox | shake pra emagrecer
 R: Não indico nenhum. Remédio para emagrecer, inclusive caneta, é só com médico, que avalia riscos e acompanha. Chá, detox e termogênico eu não recomendo: não tenho estudo lido que mostre que valem a pena. O que eu sei ajudar é rotina, comida e treino.
 X: regra
-V: emagrecer, humor
+V: emagrecer, autoestima
 
 ## anabolizante
 T: Anabolizante

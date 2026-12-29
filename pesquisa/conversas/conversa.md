@@ -47,7 +47,7 @@ A: ver-rota = Ver minha rota
 
 ## elogio
 T: Conquista
-P: bati meu recorde | consegui treinar hoje | subi a carga | to orgulhoso | completei a semana | terminei o treino | emagreci | cresci | consegui fazer barra | nunca treinei tao bem
+P: bati meu recorde | consegui treinar hoje | subi a carga | to orgulhoso | completei a semana | terminei o treino | emagreci | cresci | consegui fazer barra | o treino de hoje foi otimo
 Fn: elogio
 
 ## quem
