@@ -11,7 +11,7 @@ V: creatina-quanto, creatina-rim
 
 ## creatina-quanto
 T: Quanto de creatina e quando
-P: quantas gramas de creatina por dia | dose de creatina | como tomar creatina | creatina antes ou depois do treino | que hora tomar creatina | precisa fazer saturação de creatina | tenho que saturar creatina | creatina todo dia ou so quando treina | tomo creatina no dia de descanso | preciso ciclar creatina | tem que dar pausa na creatina | creatina com agua ou suco
+P: quantas gramas de creatina por dia | dose de creatina | como tomar creatina | creatina antes ou depois do treino | que hora tomar creatina | precisa fazer saturação de creatina | tenho que saturar creatina | creatina todo dia ou so quando treina | tomo creatina no dia de descanso | preciso ciclar creatina | tem que dar pausa na creatina | creatina com agua ou suco | creatina com café | creatina com bebida | posso misturar creatina
 R: De 3 a 5 g por dia bastam, sem fase de saturação. Tome todo dia, também no descanso, na hora que for mais fácil lembrar. O horário é escolha prática: o que conta é não esquecer.
 S: Dose de suplemento é com quem te acompanha.
 F: antonio-2021
@@ -45,7 +45,7 @@ V: creatina
 
 ## whey
 T: Preciso de whey?
-P: whey é necessario | preciso tomar whey | whey ou comida | qual whey comprar | whey funciona | posso trocar whey por ovo | sem whey da pra crescer | quando tomar whey | whey antes ou depois | whey isolado ou concentrado | hipercalorico vale a pena
+P: whey é necessario | preciso tomar whey | whey ou comida | qual whey comprar | whey funciona | posso trocar whey por ovo | sem whey da pra crescer | quando tomar whey | whey antes ou depois | whey isolado ou concentrado | hipercalorico vale a pena | trocar refeição por whey | whey no lugar da janta | whey engorda | tomar whey sem treinar
 R: Não precisa. Whey é só um jeito prático de completar a proteína do dia. Se a comida já dá conta, ele não acrescenta nada. A hora exata em volta do treino pesa pouco.
 F: issn-2017, morton-2018
 H: prot
@@ -62,7 +62,7 @@ V: whey
 
 ## bcaa
 T: BCAA e glutamina
-P: bcaa funciona | tomar bcaa | bcaa serve pra que | glutamina funciona | aminoacido vale a pena | leucina funciona | beta alanina | zma funciona | colageno ajuda no treino | tribulus funciona | multivitaminico precisa | omega 3 ajuda a crescer | vitamina d treino
+P: bcaa funciona | tomar bcaa | bcaa serve pra que | glutamina funciona | aminoacido vale a pena | leucina funciona | beta alanina | zma funciona | colageno ajuda no treino | tribulus funciona | multivitaminico precisa | omega 3 ajuda a crescer | vitamina d treino | tomar sol vitamina d | suplemento pra imunidade | magnesio funciona | maca peruana | testosterona natural como aumentar
 R: Não tenho na minha biblioteca um estudo lido que mostre ganho claro com isso, então não recomendo. Se a proteína do dia está em ordem, com comida, o básico já está feito. Vitamina e outros suplementos fazem sentido quando um exame ou um profissional indica.
 F: issn-2017
 X: regra

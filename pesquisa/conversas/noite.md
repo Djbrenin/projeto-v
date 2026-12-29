@@ -2,7 +2,7 @@
 
 ## insonia
 T: Não consigo dormir
-P: nao consigo dormir | insonia | demoro pra dormir | acordo no meio da noite | sono leve | como dormir melhor | dicas pra dormir | acordo cansado | durmo mal | fico rolando na cama | celular antes de dormir
+P: nao consigo dormir | insonia | demoro pra dormir | acordo no meio da noite | sono leve | como dormir melhor | dicas pra dormir | acordo cansado | durmo mal | fico rolando na cama | celular antes de dormir | durmo tarde | nao pego no sono | alongar antes de dormir ajuda | mexo no celular na cama
 R: Horário parecido todo dia, quarto escuro, silencioso e fresco, luz baixa e celular longe na última hora. Não dormiu? Levante um pouco com luz baixa e volte quando o sono vier. Se vai mal mais de três vezes por semana, por várias semanas, procure um médico.
 F: shriane-2023
 X: regra

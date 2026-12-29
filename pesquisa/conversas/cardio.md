@@ -11,7 +11,7 @@ V: cardio, hiit
 
 ## hiit
 T: HIIT ou cardio leve
-P: hiit emagrece mais | hiit ou esteira | cardio leve ou forte | melhor cardio pra emagrecer | tiro ou caminhada | correr ou caminhar | cardio intervalado | bike ou esteira | quanto cardio pra emagrecer | hiit todo dia
+P: hiit emagrece mais | hiit ou esteira | cardio leve ou forte | melhor cardio pra emagrecer | tiro ou caminhada | correr ou caminhar | cardio intervalado | bike ou esteira | quanto cardio pra emagrecer | hiit todo dia | quanto tempo de esteira pra emagrecer | qual cardio seca mais | bike ergometrica emagrece
 R: Os dois tiraram gordura de forma parecida. O intervalado gasta uns 40% menos tempo, mas cansa mais e pede base. Se está começando, caminhe rápido na maioria dos dias. Tiros, no máximo uma ou duas vezes por semana.
 F: wewege-2017
 X: regra
@@ -30,7 +30,7 @@ V: hiit
 
 ## passos
 T: Quantos passos por dia
-P: 10 mil passos | quantos passos devo dar | caminhar todo dia | caminhada conta como cardio | andar emagrece | caminhar 30 minutos adianta | contar passos
+P: 10 mil passos | quantos passos devo dar | caminhar todo dia | caminhada conta como cardio | andar emagrece | caminhar 30 minutos adianta | contar passos | andar todo dia ajuda | subir escada conta
 R: Perto de 7 mil passos por dia já andam junto com menos doença do coração, diabetes e depressão. Dez mil é ótimo para quem já se mexe bastante, mas não é obrigatório. Se hoje são 3 mil, mire em 4 mil.
 F: ding-2025
 X: regra
@@ -55,7 +55,7 @@ V: cardio-ordem
 
 ## folego
 T: Melhorar o fôlego
-P: melhorar o folego | fico sem folego facil | canso rapido na corrida | como correr mais | ganhar resistencia | comecar a correr | nao aguento correr 5 minutos | correr 5 km
+P: melhorar o folego | fico sem folego facil | canso rapido na corrida | como correr mais | ganhar resistencia | comecar a correr | nao aguento correr 5 minutos | correr 5 km | canso subindo escada | sou sedentario e canso facil
 R: Fôlego vem com constância. Três vezes por semana, alterne 1 minuto de corrida leve e 2 de caminhada, por 20 minutos. A cada semana, corra um pouco mais e ande um pouco menos. Se faltar ar em esforço leve, ou vier dor no peito ou tontura, pare e procure um médico.
 F: oms-2020
 X: regra
@@ -64,7 +64,7 @@ V: zona2, cardio-quanto
 
 ## pulseira
 T: A pulseira acerta?
-P: a pulseira é precisa | pulseira erra batimento | calorias da pulseira | confiar no relogio | gasto calorico do relogio | huawei band é confiavel | a pulseira conta certo | quantas calorias gastei no treino | calorias queimadas no treino
+P: a pulseira é precisa | pulseira erra batimento | calorias da pulseira | confiar no relogio | gasto calorico do relogio | huawei band é confiavel | a pulseira conta certo | quantas calorias gastei no treino | calorias queimadas no treino | relogio marcou 500 calorias | gastei quantas calorias na corrida
 R: Passos, bem. Batimentos, mais ou menos, conforme a marca. Calorias gastas, não: nenhuma marca testada acertou. Por isso eu não somo na sua comida o que a pulseira diz que você queimou. A Huawei Band não aparece no resumo que li.
 F: fuller-2020
 V: zona2, pulseira-ligar

@@ -17,7 +17,7 @@ Fn: tchau
 
 ## desanimo
 T: Dia desanimado
-P: to desanimado | sem motivação | nao tenho vontade de treinar | to triste | preguiça de treinar | desisti da academia | quero desistir do treino | me sinto fraco | to mal hoje | dia ruim | nao to bem | to pra baixo | me sinto sozinho | to com depressao | perdi a vontade | como ter motivação | como ter disciplina
+P: to desanimado | sem motivação | nao tenho vontade de treinar | to triste | preguiça de treinar | desisti da academia | quero desistir do treino | me sinto fraco | to mal hoje | dia ruim | nao to bem | to pra baixo | me sinto sozinho | to com depressao | perdi a vontade | como ter motivação | como ter disciplina | to sem saco pra treinar | hoje nao to afim | nao consigo manter a rotina | sempre desisto
 R: Tem dia assim, e ele não apaga o que você já fez. Combine só o começo: dez minutos de mobilidade ou uma caminhada curta. Se depois disso ainda não der, descanse sem culpa. E se a tristeza já dura semanas ou tira a graça de tudo, fale com um psicólogo ou ligue 188, o CVV.
 Q: Exercício mostrou ajudar o humor de pessoas com depressão, junto com o tratamento. Ele soma, não substitui.
 F: noetel-2024
@@ -52,5 +52,5 @@ Fn: elogio
 
 ## quem
 T: Quem é você
-P: quem é voce | qual seu nome | voce é um robo | voce é humano | voce existe de verdade | voce é de verdade mesmo | voce é uma ia | é o chatgpt | voce é o claude | quem te criou | como voce funciona | voce é uma pessoa | o que voce sabe fazer | o que voce faz | ajuda | me ajuda | comandos | como falar com voce
+P: quem é voce | qual seu nome | voce é um robo | voce é humano | voce existe de verdade | voce é de verdade mesmo | voce é uma ia | é o chatgpt | voce é o claude | quem te criou | como voce funciona | voce é uma pessoa | o que voce sabe fazer | o que voce faz | ajuda | me ajuda | comandos | como falar com voce | quem inventou voce | quem fez voce | quem te fez | voce é inteligente | se apresenta
 Fn: quem

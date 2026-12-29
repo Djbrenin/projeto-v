@@ -2,7 +2,7 @@
 
 ## volume
 T: Quantas séries por músculo
-P: quantas series por musculo | quantas series por semana | quantas series fazer | muitas series | volume de treino | 3 series ou 4 | quantas series de peito | to treinando pouco volume | series demais | quantos exercicios por musculo
+P: quantas series por musculo | quantas series por semana | quantas series fazer | muitas series | volume de treino | 3 series ou 4 | quantas series de peito | to treinando pouco volume | series demais | quantos exercicios por musculo | 10 series ta bom | treino com poucas series | menos series cresce
 R: A faixa mais eficiente fica entre 5 e 10 séries por músculo na semana. De 11 a 18 ainda rende, com retorno cada vez menor. Conto 1 para cada série direta e meia para a indireta. Se você está começando, menos séries já bastam.
 Q: Mais séries trazem mais músculo, mas cada série a mais rende menos que a anterior e cobra recuperação.
 F: pelland-2025, acsm-2026
@@ -12,7 +12,7 @@ V: frequencia, falha
 
 ## frequencia
 T: Quantas vezes por semana
-P: quantas vezes por semana treinar | quantos dias por semana malhar | treinar todo dia | posso treinar todo dia | treinar o mesmo musculo todo dia | treinar 2 dias seguidos | 3 vezes por semana é suficiente | treinar 1 vez por semana adianta | quantos dias de descanso | treinar 6 vezes na semana
+P: quantas vezes por semana treinar | quantos dias por semana malhar | treinar todo dia | posso treinar todo dia | treinar o mesmo musculo todo dia | treinar 2 dias seguidos | 3 vezes por semana é suficiente | treinar 1 vez por semana adianta | quantos dias de descanso | treinar 6 vezes na semana | treinar peito duas vezes na semana | posso repetir musculo na semana | quantas vezes cada musculo | musculo precisa descansar quantos dias
 R: Cada músculo pelo menos duas vezes por semana. Para massa, o que pesa é o total de séries da semana, não o número de dias. Dois dias de corpo inteiro já dão resultado. Treinar todos os dias não é necessário: o músculo cresce na folga.
 F: acsm-2026, pelland-2025
 X: regra
@@ -56,7 +56,7 @@ V: falha, progressao
 
 ## progressao
 T: Quando subir a carga
-P: quando aumentar o peso | quando subir a carga | como progredir | como evoluir carga | aumentar peso toda semana | progressao de carga | quanto aumentar de peso | subir repeticao ou peso
+P: quando aumentar o peso | quando subir a carga | como progredir | como evoluir carga | aumentar peso toda semana | progressao de carga | quanto aumentar de peso | subir repeticao ou peso | posso subir o peso hoje | quanto de peso aumentar por semana | aumentei a carga e a tecnica piorou
 R: Primeiro repetições, depois carga. Quando você fechar o topo da faixa em todas as séries, eu mando subir o menor aumento possível e voltar para o começo da faixa. Subir carga ou repetições deu crescimento parecido em 8 semanas.
 F: plotkin-2022
 X: regra
@@ -65,7 +65,7 @@ V: carga, falha
 
 ## descanso-series
 T: Descanso entre as séries
-P: quanto descansar entre as series | tempo de descanso | descansar 1 minuto | descanso entre series | intervalo entre series | descansar pouco queima mais | quanto tempo de intervalo | descansar 30 segundos
+P: quanto descansar entre as series | tempo de descanso | descansar 1 minuto | descanso entre series | intervalo entre series | descansar pouco queima mais | quanto tempo de intervalo | descansar 30 segundos | posso descansar 3 minutos | descanso muito entre as series
 R: Mais de 60 segundos. Descansar mais que isso deu uma vantagem pequena para músculo, e passar de 90 segundos não mostrou diferença clara. Nos pesados eu dou de 2 a 2,5 minutos, para você manter a carga. Descansar pouco só cansa mais.
 F: singer-2024
 X: regra
@@ -130,7 +130,7 @@ V: pouco-tempo, descanso-series
 
 ## pouco-tempo
 T: Pouco tempo para treinar
-P: so tenho 30 minutos | treino rapido | treino curto funciona | nao tenho tempo pra treinar | treino de 15 minutos adianta | quanto tempo de treino | treino de 1 hora | treino muito longo | tempo minimo de treino | faltou tempo
+P: so tenho 30 minutos | treino rapido | treino curto funciona | nao tenho tempo pra treinar | treino de 15 minutos adianta | quanto tempo de treino | treino de 1 hora | treino muito longo | tempo minimo de treino | faltou tempo | minimo de treino pra manter | qual o minimo que preciso treinar | menor treino possivel | so posso 2 vezes na semana
 R: Dá certo. Faça um exercício de perna, um de puxar e um de empurrar. Quatro séries por músculo na semana já sustentam progresso. Hoje, se apertar, faça só os dois primeiros exercícios do plano: aparecer conta.
 F: iversen-2021
 X: regra
@@ -139,7 +139,7 @@ V: biset, frequencia
 
 ## parado
 T: Parei de treinar
-P: fiquei parado | parei de treinar | quanto tempo pra perder musculo | voltar a treinar depois de parado | perde musculo nas ferias | fiquei 2 semanas sem treinar | memoria muscular | volta depois de meses | faltei a semana inteira | viagem sem treinar
+P: fiquei parado | parei de treinar | quanto tempo pra perder musculo | voltar a treinar depois de parado | perde musculo nas ferias | fiquei 2 semanas sem treinar | memoria muscular | volta depois de meses | faltei a semana inteira | viagem sem treinar | faz tempo que nao treino | faz meses que nao treino | to voltando agora | larguei a academia | treinei mes passado so
 R: Calma: volta rápido. Quem parou 10 semanas perdeu um pouco e recuperou em poucas semanas; no fim, empatou com quem não parou. Na volta, use cargas menores e uma série a menos nos primeiros treinos, para a dor não te tirar do jogo.
 F: halonen-2024
 X: regra
@@ -148,7 +148,7 @@ V: deload, resultado-tempo
 
 ## resultado-tempo
 T: Quando aparece resultado
-P: quanto tempo pra ver resultado | quanto tempo pra crescer | demora pra crescer | quando vejo diferença | quantos meses pra ficar forte | nao vejo resultado | quanto musculo ganha por mes | quanto tempo pra hipertrofia | em um mes da diferença
+P: quanto tempo pra ver resultado | quanto tempo pra crescer | demora pra crescer | quando vejo diferença | quantos meses pra ficar forte | nao vejo resultado | quanto musculo ganha por mes | quanto tempo pra hipertrofia | em um mes da diferença | 3 meses treinando e nada | treino faz tempo e nao vejo diferença | meses de treino sem resultado
 R: A força sobe primeiro, em poucas semanas. O músculo parece crescer de verdade a partir da terceira ou quarta semana, e no espelho costuma levar alguns meses. Compare fotos e cargas a cada mês, não a cada dia.
 F: defreitas-2011, damas-2018
 X: regra
@@ -158,7 +158,7 @@ V: progressao, carga
 
 ## recomposicao
 T: Perder gordura e ganhar músculo juntos
-P: ganhar musculo e perder gordura | recomposicao corporal | secar e crescer ao mesmo tempo | bulking ou cutting | bulk | cutting | primeiro emagreco ou ganho massa | falso magro
+P: ganhar musculo e perder gordura | recomposicao corporal | secar e crescer ao mesmo tempo | bulking ou cutting | bulk | cutting | primeiro emagreco ou ganho massa | falso magro | devo fazer bulking | duvida se faço bulking | cutting agora ou depois | fase de massa | fase de corte
 R: Dá, principalmente para quem está começando ou tem mais gordura. A receita é treino de força que progride, proteína suficiente e um corte pequeno de comida. Em quem já é magro e treinado, o efeito é menor, e vale escolher um objetivo por vez.
 F: naddafha-2026, murphy-2022
 C: peso
@@ -182,7 +182,7 @@ V: horario-treino, sono
 
 ## mulher
 T: Mulher e musculação
-P: mulher fica grande com musculação | mulher deve treinar diferente | treino feminino | nao quero ficar musculosa | mulher ganha musculo | mulher pode pegar pesado | treino pra mulher | musculação masculiniza
+P: mulher fica grande com musculação | mulher deve treinar diferente | treino feminino | nao quero ficar musculosa | mulher ganha musculo | mulher pode pegar pesado | treino pra mulher | musculação masculiniza | tenho medo de ficar grande | vou ficar musculosa demais | vou ficar com braço grosso | namorado nao quer que eu fique grande
 R: Mulher não fica enorme por levantar peso. Em proporção, homens e mulheres ganham de forma parecida, e isso leva anos de treino. O plano é o mesmo: carga que desafia, séries suficientes e progresso. Escolha os músculos que quer dar mais atenção.
 F: refalo-2025
 X: regra
@@ -205,7 +205,7 @@ V: mulher, menstruacao
 
 ## idoso
 T: Musculação depois dos 60
-P: idoso pode fazer musculação | comecar depois dos 50 | musculação com 65 anos | sou velho pra treinar | terceira idade | minha mae de 70 pode treinar | musculação na velhice | nunca é tarde pra treinar
+P: idoso pode fazer musculação | comecar depois dos 50 | musculação com 65 anos | sou velho pra treinar | terceira idade | minha mae de 70 pode treinar | musculação na velhice | nunca é tarde pra treinar | tenho 58 anos posso começar | musculação pra minha vo
 R: Vale muito. Musculação ajuda a manter força, músculo, equilíbrio na vida diária e independência. Comece com um médico liberando e um profissional por perto, com máquinas e carga leve, e suba devagar.
 F: fragala-2019
 X: regra
@@ -230,7 +230,7 @@ V: volume, frequencia
 
 ## braco
 T: Braço que não cresce
-P: braço nao cresce | como crescer o braço | biceps nao cresce | treino pra braço | aumentar o biceps | triceps ou biceps | panturrilha nao cresce | musculo atrasado | ponto fraco | um braço maior que o outro
+P: braço nao cresce | como crescer o braço | biceps nao cresce | treino pra braço | aumentar o biceps | triceps ou biceps | panturrilha nao cresce | musculo atrasado | ponto fraco | um braço maior que o outro | quero braço grande | meu braço é fino
 R: Confira três coisas: se o músculo recebe pelo menos umas 10 séries na semana, se elas terminam perto do limite e se a carga ou as repetições sobem com os meses. Diferença pequena entre os lados é comum: comece pelo lado mais fraco e repita o mesmo no outro.
 F: pelland-2025, robinson-2024
 X: regra
@@ -239,7 +239,7 @@ V: volume, falha
 
 ## gluteo
 T: Glúteo
-P: como aumentar o gluteo | treino pra bumbum | gluteo nao cresce | melhor exercicio pra gluteo | aumentar a bunda | quantas vezes treinar gluteo | elevação pelvica ou agachamento
+P: como aumentar o gluteo | treino pra bumbum | gluteo nao cresce | melhor exercicio pra gluteo | aumentar a bunda | quantas vezes treinar gluteo | elevação pelvica ou agachamento | quero bunda maior | bunda caida
 R: Combine um exercício de empurrar o chão (agachamento, leg press ou búlgaro) com um de quadril (elevação pélvica ou terra romeno), duas vezes por semana. Faça o movimento completo e suba a carga aos poucos. Dez séries por semana é uma boa referência.
 F: pelland-2025, pallares-2021
 X: regra
@@ -248,7 +248,7 @@ V: volume
 
 ## aquecimento
 T: Aquecimento
-P: preciso aquecer | como aquecer | aquecimento antes do treino | esteira antes do treino | aquecer evita lesao | quanto tempo aquecer | serie de aquecimento
+P: preciso aquecer | como aquecer | aquecimento antes do treino | esteira antes do treino | aquecer evita lesao | quanto tempo aquecer | serie de aquecimento | da pra ir direto pro peso | alongar ou aquecer
 R: Vale a pena: aquecer em movimento e com carga leve melhorou força e potência. Se evita lesão, ninguém mediu direito. Faça a mobilidade do app e, no primeiro exercício pesado, uma ou duas séries leves. Meia hora de esteira antes não precisa.
 F: mccrary-2015, iversen-2021
 X: regra
@@ -257,7 +257,7 @@ V: alongar
 
 ## tecnica
 T: Medo de me machucar
-P: medo de me machucar | como evitar lesao | como nao se machucar | treinar sozinho é perigoso | faço errado | como saber se to fazendo certo | tenho medo de agachar | insegurança na academia | é perigoso levantar peso
+P: medo de me machucar | como evitar lesao | como nao se machucar | treinar sozinho é perigoso | faço errado | como saber se to fazendo certo | tenho medo de agachar | insegurança na academia | é perigoso levantar peso | morro de medo do agachamento | vergonha de perguntar como faz | tenho medo de fazer errado
 R: O básico protege bem: aqueça, use carga que você controla, pare de 1 a 3 repetições antes do limite e suba devagar. No supino e no agachamento, use as travas de segurança ou peça ajuda. Se puder, peça para um profissional ver sua técnica uma vez.
 X: regra
 A: ir-exercicios = Ver os exercícios
@@ -281,7 +281,7 @@ V: tecnica, frequencia
 
 ## suor
 T: Suar emagrece?
-P: suar queima gordura | treinar de casaco | quanto mais suo melhor | plastico filme na barriga | cinta pra suar | sauna emagrece | suei pouco o treino foi ruim
+P: suar queima gordura | treinar de casaco | quanto mais suo melhor | plastico filme na barriga | cinta pra suar | sauna emagrece | suei pouco o treino foi ruim | treinar no calor sua mais e emagrece
 R: Suor é água, não gordura. O peso que some volta quando você bebe. Treinar com plástico ou casaco só esquenta demais e pode fazer mal. Um bom treino se mede por carga, repetições e constância.
 F: acsm-2007
 X: regra

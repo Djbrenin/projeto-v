@@ -2,7 +2,7 @@
 
 ## emagrecer
 T: Como emagrecer
-P: como emagrecer | quero emagrecer | como perder gordura | quero secar | como perder peso | dieta pra emagrecer | como definir | perder 5 kg | emagrecer rapido | nao consigo emagrecer | quanto tempo pra emagrecer | treino pra emagrecer | preciso perder peso
+P: como emagrecer | quero emagrecer | como perder gordura | quero secar | como perder peso | dieta pra emagrecer | como definir | perder 5 kg | emagrecer rapido | nao consigo emagrecer | quanto tempo pra emagrecer | treino pra emagrecer | preciso perder peso | quero ficar definido | quero ficar seco | quero perder uns quilos | preciso secar | to acima do peso
 R: Devagar e com força: um corte pequeno de comida, proteína em toda refeição, musculação para segurar o músculo, caminhada e sono. Perder uns 0,7% do peso por semana preservou mais músculo do que perder o dobro. Pressa cobra caro.
 S: Aqui eu não uso metas de peso. O que ajuda qualquer pessoa: comida de verdade, proteína em toda refeição, força duas ou três vezes por semana, caminhada e sono. Se o peso preocupa você, leve isso a quem te acompanha.
 Q: Um corte de umas 500 kcal por dia já impediu o ganho de músculo em quem treinava. Por isso eu limito o corte a 15% do seu gasto.
@@ -13,7 +13,7 @@ V: barriga, hiit
 
 ## barriga
 T: Abdominal tira barriga?
-P: abdominal seca a barriga | como perder barriga | perder gordura localizada | exercicio pra barriga | tirar a pochete | tirar gordura do braço | culote | gordura nas costas | como ter tanquinho | barriga chapada | abdominal emagrece | papada
+P: abdominal seca a barriga | como perder barriga | perder gordura localizada | exercicio pra barriga | tirar a pochete | tirar gordura do braço | culote | gordura nas costas | como ter tanquinho | barriga chapada | abdominal emagrece | papada | perder barriga so caminhando | exercicio pra secar barriga | gordura abdominal
 R: Abdominal fortalece, mas não é ele que seca a barriga. A gordura sai do corpo todo, com comida e movimento. Um teste pequeno viu perda um pouco maior no tronco com quase uma hora de abdômen por dia, então o assunto segue em aberto. Na prática, seu tempo rende mais em treino completo.
 F: brobakken-2023, wewege-2017
 X: regra

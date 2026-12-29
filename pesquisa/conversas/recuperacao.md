@@ -23,7 +23,7 @@ V: aliviar-dor
 
 ## noite-virada
 T: Dormi pouco: e o músculo?
-P: sono e hipertrofia | dormir pouco perde musculo | dormi mal posso treinar | virei a noite e o treino | sono influencia no ganho | quem dorme pouco cresce | durmo 5 horas por noite atrapalha
+P: sono e hipertrofia | dormir pouco perde musculo | dormi mal posso treinar | virei a noite e o treino | sono influencia no ganho | quem dorme pouco cresce | durmo 5 horas por noite atrapalha | treinar com sono | treino com sono | treinar sem dormir direito
 R: Atrapalha. Uma noite sem dormir baixou em 18% a construção de proteína no músculo. Dormir 6 horas ou menos derrubou o desempenho em 7,6%, em média. Hoje, treine mais leve e mais cedo, e compense na próxima noite.
 F: lamon-2021, craven-2022
 H: sono
@@ -39,7 +39,7 @@ V: agua
 
 ## overtraining
 T: Cansaço que não passa
-P: overtraining | to sempre cansado | treinei demais | cansaço cronico | nao recupero | perdi rendimento | fadiga | corpo pesado todo dia | sem energia pra nada
+P: overtraining | to sempre cansado | treinei demais | cansaço cronico | nao recupero | perdi rendimento | fadiga | corpo pesado todo dia | sem energia pra nada | meu corpo nao aguenta | acordo cansado todo dia do treino | to esgotado
 R: Primeiro o simples: some seu sono, veja se está comendo o suficiente e tire uma semana mais leve. Comer muito menos do que o corpo gasta, por muito tempo, prejudica saúde e desempenho. Se o cansaço passa de duas ou três semanas mesmo descansando, marque um médico.
 F: mountjoy-2023
 X: regra

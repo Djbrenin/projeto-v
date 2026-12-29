@@ -28,14 +28,14 @@ V: proteina-fontes
 
 ## carbo
 T: Carboidrato
-P: carboidrato engorda | cortar carboidrato | low carb funciona | dieta cetogenica | posso comer arroz | arroz e feijao engorda | pao engorda | quanto de carboidrato | tenho que cortar o pao | melhor dieta pra emagrecer | low carb ou low fat | batata doce ou arroz | macarrao engorda
+P: carboidrato engorda | cortar carboidrato | low carb funciona | dieta cetogenica | posso comer arroz | arroz e feijao engorda | pao engorda | quanto de carboidrato | tenho que cortar o pao | melhor dieta pra emagrecer | low carb ou low fat | batata doce ou arroz | macarrao engorda | arroz integral ou branco | tapioca ou pao | quanto carbo antes do treino
 R: Carboidrato não engorda sozinho. Em 12 meses, cortar carboidrato ou cortar gordura deu perda de peso parecida. A melhor dieta é a que você consegue manter. Arroz, feijão, raiz e fruta ajudam no treino.
 F: gardner-2018, henselmans-2022
 V: emagrecer, noite-engorda
 
 ## antes-treino
 T: O que comer antes do treino
-P: o que comer antes do treino | comida pre treino | quanto tempo antes do treino comer | posso treinar de barriga cheia | comer banana antes do treino | lanche antes de treinar | treinar logo depois de comer
+P: o que comer antes do treino | comida pre treino | quanto tempo antes do treino comer | posso treinar de barriga cheia | comer banana antes do treino | lanche antes de treinar | treinar logo depois de comer | treino as 6 da manha o que como | o que comer no pre treino
 R: Uma refeição leve uma ou duas horas antes basta: fruta com aveia, pão com ovo, iogurte. Se já almoçou bem, não precisa de mais nada. Carregar no carboidrato não melhorou treinos de até 10 séries por músculo. De barriga cheia, espere um pouco mais.
 F: henselmans-2022
 X: regra
@@ -83,7 +83,7 @@ V: livre, fibra
 
 ## fibra
 T: Fibra, fruta e verdura
-P: quanta fibra comer | quanta fruta por dia | nao gosto de salada | preciso comer verdura | fruta engorda | fruta tem muito açucar | intestino preso | prisao de ventre | como comer mais legumes
+P: quanta fibra comer | quanta fruta por dia | nao gosto de salada | preciso comer verdura | fruta engorda | fruta tem muito açucar | intestino preso | prisao de ventre | como comer mais legumes | qual fruta é melhor | salada todo dia precisa
 R: Mire em 400 g de frutas e verduras e 25 g de fibra por dia: umas cinco porções, mais feijão. Quem come mais fibra tem menos doença do coração e diabetes. Não gosta de salada? Ponha legumes no arroz, no feijão e na carne moída. Fruta inteira é boa escolha.
 S: Umas cinco porções de frutas e verduras no dia, mais feijão, já cobrem bem. Quem come mais fibra tem menos doença do coração e diabetes. Não gosta de salada? Ponha legumes no arroz, no feijão e na carne moída.
 F: oms-alimentacao, reynolds-2019
@@ -107,7 +107,7 @@ V: ultraprocessados
 
 ## alcool
 T: Bebida alcoólica
-P: beber cerveja atrapalha o treino | alcool corta o efeito do treino | posso beber no fim de semana | cerveja engorda | beber e treinar | tomar vinho | ressaca treinar | bebida corta a creatina | posso beber depois de treinar
+P: beber cerveja atrapalha o treino | alcool corta o efeito do treino | posso beber no fim de semana | cerveja engorda | beber e treinar | tomar vinho | ressaca treinar | bebida corta a creatina | posso beber depois de treinar | treinar depois de beber | beber no sabado e treinar | posso beber uma cervejinha
 R: Muito álcool depois do treino atrapalha: a construção de proteína no músculo caiu de 24% a 37% em um teste. A dose era altíssima, umas 12. Uma cerveja não foi testada. O caminho prático é beber pouco, longe do treino, e com água e comida junto. De ressaca, não treine pesado.
 F: parr-2014
 X: regra
@@ -125,7 +125,7 @@ V: carbo
 
 ## fome
 T: Muita fome
-P: sinto muita fome | como controlar a fome | fome o dia todo | ansiedade por comida | vontade de doce | como parar de beliscar | fome a noite toda | to sempre com fome
+P: sinto muita fome | como controlar a fome | fome o dia todo | ansiedade por comida | vontade de doce | como parar de beliscar | fome a noite toda | to sempre com fome | fico com fome de noite | larica | como parar de comer doce | viciado em doce
 R: Comece pelo simples: proteína e feijão ou verdura em toda refeição, café da manhã de verdade e sono em dia. Comer mais cedo no dia deu menos fome em um teste. Se você corta comida demais, a fome é aviso, não fraqueza. Se comer virou angústia, procure um profissional.
 F: ruddick-collins-2022
 X: regra

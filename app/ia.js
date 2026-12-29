@@ -19,7 +19,7 @@ function raiz(w){if(CAB[w])return CAB[w];let x=Object.prototype.hasOwnProperty.c
 function raizes(t){let q=norm(t);for(const[a,b]of EXPR)q=q.replace(a,b);const o=[];for(const w of q.split(' ')){if(!w||PARADA.has(w)||/^[%.]+$/.test(w)||w.length<2&&!/\d/.test(w))continue;const r=raiz(w);if(!o.includes(r))o.push(r)}return o}
 
 /* ---------- busca na base ---------- */
-let B=null;
+let B=null;const CFG={a:.35,b:.65,certo:.5};
 function base(){if(B)return B;const D=window.IAB;if(!D)return null;const rz=Object.keys(D.idx),id=new Map(rz.map((r,i)=>[r,i])),n=D.trechos.length;
   const idf=rz.map(r=>Math.log(1+n/(D.idx[r].length/2)));B={D,rz,id,idf,max:Math.log(1+n),por:new Map(D.trechos.map((t,i)=>[t.id,i])),corr:{}};return B}
 /* palavra que não está na base: procura a mais parecida (um erro; dois nas compridas) */
@@ -27,7 +27,7 @@ function conserta(r){const b=base();if(b.id.has(r)||/\d/.test(r)||r.length<4)ret
 /* nota de 0 a 1: o quanto a pergunta parece com um dos jeitos de perguntar guardados, mais as palavras em comum */
 function busca(rs,k,filtro){const b=base();if(!b||!rs.length)return[];const q=[],idf=[];let tot=0;for(const r of rs){const x=conserta(r),i=b.id.has(x)?b.id.get(x):-1;if(i>=0&&q.includes(i))continue;const w=i<0?b.max*.62:b.idf[i];q.push(i);idf.push(w);tot+=w}
   const bag=new Map();q.forEach((i,j)=>{if(i<0)return;const l=b.D.idx[b.rz[i]];for(let z=0;z<l.length;z+=2)bag.set(l[z],(bag.get(l[z])||0)+idf[j]*Math.min(1,.45+l[z+1]*.14))});
-  const o=[];for(const[i,s]of bag){const t=b.D.trechos[i];if(filtro&&!filtro(t))continue;let v=0;for(const p of t.v||[]){let c=0,u=0;for(const x of p){u+=b.idf[x];const j=q.indexOf(x);if(j>=0)c+=idf[j]}const d=2*c/(tot+u);if(d>v)v=d}o.push([t,(t.v?.8*v+.2*s/tot:.62*s/tot)*(t.id.startsWith('e-')?.86:1)])}
+  const o=[];for(const[i,s]of bag){const t=b.D.trechos[i];if(filtro&&!filtro(t))continue;let v=0;for(const p of t.v||[]){let c=0,u=0;for(const x of p){u+=b.idf[x];const j=q.indexOf(x);if(j>=0)c+=idf[j]}const d=c/(c+CFG.a*(tot-c)+CFG.b*(u-c));if(d>v)v=d}o.push([t,(t.v?.8*v+.2*s/tot:.62*s/tot)*(t.id.startsWith('e-')?.86:1)])}
   return o.sort((x,y)=>y[1]-x[1]).slice(0,k||5)}
 const trecho=id=>{const b=base();return b&&b.por.has(id)?b.D.trechos[b.por.get(id)]:null};
 const fontesDe=t=>{const b=base();return(t.f||[]).map(i=>b.D.fontes[i]).map(f=>({ref:f.ref,url:f.url,lido:f.lido}))};
@@ -53,7 +53,7 @@ function alimentos(q0,S){let q=q0;const its=[],fora=[];const meus=((S&&S.meus)||
 const nomeIt=([id,k],S)=>min1(N.item(id,S).n.replace(/ \(.*/,''))+(k!==1?' ('+N.porcao(id,k,S)+')':'');
 
 /* ---------- saúde antes de treino ---------- */
-const DOR=/ (?:dor|dores|doi|doem|doeu|doendo|doer|incomod\w+|trav\w+|fisg\w+|pinc\w+|inflam\w+|inflamad[oa]|machucad[oa]|latej\w+|dolorid[oa]s?|inch\w+|ruim|queimando) /,JUNTA=/ (?:joelhos?|ombros?|cotovelos?|punhos?|pulsos?|tornozelos?|quadril|pescoco|cervical|virilha|canelas?|pes?|maos?|dedos?|clavicula|costelas?|articulac\w+|juntas?|calcanhar|tendao|nervo) /,COSTAS=/ (?:costas|lombar|coluna|ciatico|lombalgia|cervical) /,MUSC=/ (?:dor muscular|dolorid[oa]s?|treinei|treino de ontem|do treino|dia seguinte|dmit|ontem|anteontem) /;
+const DOR=/ (?:dor|dores|doi|doem|doeu|doendo|doer|incomod\w+|trav\w+|fisg\w+|pinc\w+|inflam\w+|inflamad[oa]|machucad[oa]|latej\w+|dolorid[oa]s?|inch\w+|ruim|queimando|reclam\w+|bichad[oa]s?|zoad[oa]s?|ferrad[oa]s?|estourad[oa]s?|detonad[oa]s?|fudid[oa]|podre|pegando|chiando) /,JUNTA=/ (?:joelhos?|ombros?|cotovelos?|punhos?|pulsos?|tornozelos?|quadril|pescoco|cervical|virilha|canelas?|pes?|maos?|dedos?|clavicula|costelas?|articulac\w+|juntas?|calcanhar|tendao|nervo) /,COSTAS=/ (?:costas|lombar|coluna|ciatico|lombalgia|cervical) /,MUSC=/ (?:dor muscular|dolorid[oa]s?|treinei|treino de ontem|do treino|dia seguinte|dmit|ontem|anteontem) /;
 const JATENHO=/ (?:tenho|tive|estou|sofro|operei|fiz|diagnostic\w+|descobri|sou|com|meu|minha|uso|tomo|desde) /;
 function saude(q){
   const t=r=>r.test(q);
@@ -146,7 +146,7 @@ function acao(q,X){
   if((m=/ (?:me pesei|pesei|pesando|balanca|meu peso (?:hoje )?(?:e|esta|deu|foi)|peso hoje|peso de hoje) (?:\w+ ){0,5}?(\d{2,3}(?:\.\d+)?) /.exec(q)||/ (?:estou (?:com|pesando)|peso) (?:\w+ )?(\d{2,3}(?:\.\d+)?) (?:kg|quilos?) /.exec(q))&&!hip&&!pas&&!exercicio(q)&&!/ (?:carga|cada lado|halter|barra|meta|chegar|quero) /.test(q)){const k=+m[1];if(p.semnum)return{id:'peso-sem',t:'Aqui a gente não usa número de peso, como você pediu. Me conta como está a energia e o sono?',acoes:[{nome:'abre',args:{a:'checkin'},rot:'Fazer check-in',conf:1}]};if(k>=30&&k<=300){const dif=k-p.peso,gr=Math.abs(dif)>p.peso*.08;return{id:'peso-ok',t:`Registro ${fmt(k)} kg hoje?${gr?` É ${fmt(Math.round(Math.abs(dif)*10)/10)} kg de diferença do último, então confira o número.`:md.num?' Um dia sozinho não diz nada: eu olho a tendência.':''}`,acoes:[{nome:'peso',args:{kg:k},rot:'Registrar '+fmt(k)+' kg',conf:1}]}}}
   /* sono e check-in */
   if(/ dormi /.test(q)&&!hip&&!/ (?:ontem a tarde|plantao|semana passada|durante|em cima|n[oa]s? (?:sofa|aula|trabalho|onibus)) /.test(q)&&(m=SONO.exec(q)||/ dormi (?:\w+ )?(nada|mal|bem|pouco|muito) /.exec(q)||/ nao dormi (?!bem)/.exec(q)&&[0,'nada'])){let h=nu(m[1]);if(h!=null&&h>14)h=null;const v=h!=null?cl(Math.floor(h),4,8):{nada:4}[m[1]];if(v!=null)return checkAnda({sono:v,dor:/ dor /.test(q)?lerDor(q):null,energia:/ (?:energia|cansad|disposto|exaust)/.test(q)?lerEn(q):null},X)}
-  if(!neg&&/ (?:hoje )?(?:vou|quero|preciso|irei) (?:\w+ )?(?:descansar|folgar|matar o treino|pular o treino|faltar) /.test(q)&&!/ (?:quanto|por|minutos?|serie) /.test(q)||/ nao vou (?:treinar|malhar)(?: hoje)? /.test(q)||/ hoje (?:e|vai ser) (?:dia de )?descanso /.test(q)){const c=X.c(),d=c.d.descanso;return{id:'descanso-ok',t:d?'O descanso de hoje já está marcado. Aproveite: o músculo cresce nessa hora.':c.des&&c.tipo==='descanso'?'Boa escolha, hoje é dia de recuperar mesmo. Marco o descanso?':`Tudo bem. Um dia não desfaz nada. Marco o descanso e deixo ${c.prox.nome} para o próximo dia?`,acoes:d?[]:[{nome:'descanso',args:{},rot:'Marcar descanso',conf:1}]}}
+  if(!neg&&/ (?:hoje )?(?:vou|quero|preciso|irei) (?:\w+ )?(?:descansar|folgar|matar o treino|pular o treino|faltar) /.test(q)&&!/ (?:quanto|por|minutos?|serie) /.test(q)||/ nao vou (?:treinar|malhar)(?: hoje)? /.test(q)||/ hoje /.test(q)&&/ (?:nao (?:rola|vai rolar|deu|vai dar|vai ter|tem|da)|sem) (?:para )?(?:o )?(?:treino|treinar|academia|malhar) /.test(q)||/ hoje (?:e|vai ser) (?:dia de )?descanso /.test(q)){const c=X.c(),d=c.d.descanso;return{id:'descanso-ok',t:d?'O descanso de hoje já está marcado. Aproveite: o músculo cresce nessa hora.':c.des&&c.tipo==='descanso'?'Boa escolha, hoje é dia de recuperar mesmo. Marco o descanso?':`Tudo bem. Um dia não desfaz nada. Marco o descanso e deixo ${c.prox.nome} para o próximo dia?`,acoes:d?[]:[{nome:'descanso',args:{},rot:'Marcar descanso',conf:1}]}}
   /* treino e cardio que já passaram */
   if((m=/ (?:fiz|corri|caminhei|pedalei|andei|nadei|joguei|dancei) /.exec(q))&&!hip&&!neg&&(/ (?:esteira|bike|cardio|corrida|caminhada|km|futebol|bola|natacao|danca|eliptico|escada|spinning) /.test(q)||/ (?:corri|caminhei|pedalei|andei|nadei|dancei) /.test(q)))return{id:'cardio-feito',t:'Boa! Isso conta para o corpo, mas eu ainda não consigo lançar cardio que já passou: só conto o que roda com o cronômetro da tela Cardio. Na próxima, me avise antes de sair.',acoes:[{nome:'abre',args:{a:'ir-cardio'},rot:'Abrir Cardio',conf:1}]};
   if(/ (?:treinei|malhei|terminei o treino|acabei o treino|fiz (?:o )?treino|fiz (?:perna|peito|costas|ombro|braco|biceps|triceps|gluteo)) /.test(q)&&!hip&&!pas&&!neg){const c=X.c();return c.treinou&&c.ult?{id:'treino-feito',t:`Está aqui: ${c.ult.nome}, com ${c.ult.ex.reduce((a,x)=>a+x.sets.length,0)} séries. Agora é comer, beber água e dormir bem.`,acoes:[{nome:'refeicao',args:{r:refDe(' ',c),its:null},rot:'Montar refeição',conf:1}]}:{id:'treino-feito',t:'Boa! Treino eu só conto pelas séries: carga e repetições. Se ainda não lançou, abra o treino e registre o que fez, assim a próxima carga sai certa.',acoes:p.alerta?[]:[{nome:'comeca',args:{},rot:'Registrar as séries',conf:1}]}}
@@ -184,7 +184,7 @@ const FN={
 };
 /* exercícios */
 function sobreEx(id,q,X){const e=EXI[id],{S}=X,ver={nome:'ex',args:{id},rot:'Ver '+min1(e.nome),conf:1};
-  if(/ (?:lugar|substitu\w+|trocar?|alternativa|em vez|no lugar|nao tem|ocupad[oa]|nao gosto|detesto) /.test(q)){const casa=X.p.local==='casa',l=[...new Set([...e.alt,...EX.filter(o=>o.id!==id&&o.prim.some(m=>e.prim.includes(m))).map(o=>o.id)])].filter(i=>!casa||!/Barra|Máquina|Cabo/.test(EXI[i].equip)||i==='panturrilha').slice(0,3);return{id:'ex-troca',t:l.length?`No lugar de ${min1(e.nome)}: ${lista(l.map(i=>min1(EXI[i].nome)))}. ${l.length>1?'Trabalham':'Trabalha'} ${lista(e.prim.map(m=>MUSCULOS[m].toLowerCase()))} também. No treino, toque em Trocar exercício e marque se quer usar sempre.`:`Não tenho outro para ${lista(e.prim.map(m=>MUSCULOS[m].toLowerCase()))} com o que você tem. Dá para pular hoje sem culpa.`,acoes:l.length?[{nome:'ex',args:{id:l[0]},rot:'Ver '+min1(EXI[l[0]].nome),conf:1}]:[ver]}}
+  if(/ (?:lugar|substitu\w+|trocar?|alternativa|em vez|no lugar|nao tem|nao tenho|sem|ocupad[oa]|nao gosto|detesto|quebrad[oa]|odeio) /.test(q)){const casa=X.p.local==='casa',l=[...new Set([...e.alt,...EX.filter(o=>o.id!==id&&o.prim.some(m=>e.prim.includes(m))).map(o=>o.id)])].filter(i=>!casa||!/Barra|Máquina|Cabo/.test(EXI[i].equip)||i==='panturrilha').slice(0,3);return{id:'ex-troca',t:l.length?`No lugar de ${min1(e.nome)}: ${lista(l.map(i=>min1(EXI[i].nome)))}. ${l.length>1?'Trabalham':'Trabalha'} ${lista(e.prim.map(m=>MUSCULOS[m].toLowerCase()))} também. No treino, toque em Trocar exercício e marque se quer usar sempre.`:`Não tenho outro para ${lista(e.prim.map(m=>MUSCULOS[m].toLowerCase()))} com o que você tem. Dá para pular hoje sem culpa.`,acoes:l.length?[{nome:'ex',args:{id:l[0]},rot:'Ver '+min1(EXI[l[0]].nome),conf:1}]:[ver]}}
   if(/ (?:quanto peguei|peguei|ultima vez|ultimo|carga|kg|quilos|quantos kg|peso|recorde|boto|coloco|ponho|usar|uso|quanto) /.test(q)&&!/ (?:descans\w+|series|repeticoes) /.test(q)){const h=L.hist(S,id),u=h[h.length-1];let y=null;for(let k=0;k<X.p.dias&&!y;k++){const s=L.sessao(S,k);y=s.ex.find(x=>x.id===id);if(y)y={...y,leveSem:s.leve}}y=y||{id,lo:e.r[0],hi:e.r[1],rir:2};const g=L.sugere(S,y);
     return{id:'ex-carga',t:u?`Em ${min1(e.nome)}, da última vez (${dataC(u.ts)}): ${u.sets.map(s=>(s.kg?fmt(s.kg)+' kg × ':'')+s.r+(e.tipo==='tempo'?' s':'')).join(', ')}. ${g.txt}`:`Ainda não tenho registro de ${min1(e.nome)}. ${g.txt}`,acoes:[ver],f:['plotkin-2022']}}
   if(/ (?:descans\w+|intervalo) /.test(q))return{id:'ex-desc',t:`Em ${min1(e.nome)}, descanse ${e.d>=120?fmt(e.d/60)+' minutos':e.d+' segundos'} entre as séries. ${e.tipo==='comp'?'É um exercício pesado: o tempo a mais segura a carga.':'É um exercício menor, então recupera mais rápido.'}`,acoes:[ver],f:['singer-2024']};
@@ -263,7 +263,6 @@ function pessoal(id,q,X){const r=FN[id]?FN[id](X,q):SOL[id]?SOL[id](X,q):G.INT.s
   return{id,f:FI[id],regra:FN[id]||SOL[id]?0:1,...r}}
 
 /* ---------- resposta ---------- */
-const CERTO=.5;/* nota mínima para responder sem perguntar de novo */
 const NADA=['Essa eu não sei responder.','Isso está fora do que eu estudei.','Sobre isso eu não tenho nada confiável para te dizer.'];
 function responde(S,txt,agora,conv){
   agora=agora||Date.now();conv=conv||{};const p=S.perfil,md=N.modo(p);let cx=null;
@@ -302,7 +301,7 @@ function responde(S,txt,agora,conv){
   /* 5. continuação do assunto */
   const k=continua(q,rs,X);if(k)return fim(k,.8);
   /* 6 e 7. dados da pessoa e estudos */
-  const y=conhece(q,rs,X);if(y&&y[1]>=CERTO)return fim(y[0],y[1]);
+  const y=conhece(q,rs,X);if(y&&y[1]>=CFG.certo/* nota mínima para responder sem perguntar de novo */)return fim(y[0],y[1]);
   /* quase entendi: pergunto em vez de chutar */
   const l=y&&y[2]?y[2].filter(x=>x[1]>.3&&!x[0].id.startsWith('e-')).slice(0,2):[];
   if(l.length)return fim({id:'nada',t:`Não tenho certeza se entendi. Você quer saber sobre ${l.map(x=>'"'+x[0].t+'"').join(' ou ')}?`,ops:l.map(x=>x[0].p)},l[0][1]);
@@ -314,7 +313,7 @@ function conhece(q,rs,X){
   if(!base()){/* sem a base: as respostas prontas de guia.js */const s=norm(q);let b=null,n=0;for(const i of G.INT){const z=(s.match(new RegExp(i.k.source,'g'))||[]).join('').length;if(z>n){n=z;b=i}}return b?[pessoal(b.id,q,X),.6]:null}
   if(m&&/ (?:series|serie|volume) /.test(q)&&/ (?:faco|estou fazendo|tenho feito|fiz|no meu plano) /.test(q))return[sobreMus(m,q,X),.9];
   if(!forte){
-    if(e&&!/ (?:faz mal|emagrec\w+|melhor horario|todo dia|engorda|antes|depois|seca|tira) /.test(q)&&(/ (?:como|ensina|execucao|tecnica|jeito|fazer|faz|faco|lugar|troc\w+|substitu\w+|peguei|ultima|carga|kg|boto|coloco|ponho|quanto|quantos|quantas|musculo|pega|respir\w+|errad\w+|descans\w+|recorde|series|alternativa|uso|usar|ar) /.test(q)||rs.length<=2))return[sobreEx(e,q,X),.8];
+    if(e&&!/ (?:faz mal|emagrec\w+|melhor horario|todo dia|engorda|antes|depois|seca|tira) /.test(q)&&nota<.72)return[sobreEx(e,q,X),.8];
     if(m&&(/ (?:series|serie|volume) /.test(q)&&/ (?:quantas|quanto|meu|minha|faco|semana) /.test(q)&&/ (?:faco|estou|tenho|meu|minha|fiz) /.test(q)||/ (?:exercicios?|treinar?|treino|crescer|aumentar|fortalecer|melhor|bom|boa) /.test(q)&&nota<.6&&!/ (?:quantas vezes|pode|todo dia|emagrec\w+) /.test(q)))return[sobreMus(m,q,X),.7];
     if(/ (?:caloria|calorias|kcal|proteina|proteinas|carboidrato|gordura|macros|engorda|engordam|valor|nutricional|quanto tem|saudavel|faz bem) /.test(q)&&!/ (?:preciso|por dia|meta|falta|ja comi|devo|minha|queim\w+|gast\w+) /.test(q)){const a=alimentos(q,X.S);if(a.its.length&&(nota<.72||/ tem /.test(q)))return[sobreAli(a,X,q),.8]}}
   else if(/ (?:quantas?|quanto) (?:calorias?|kcal|proteinas?|gordura|carboidrato) tem /.test(q)){const a=alimentos(q,X.S);if(a.its.length)return[sobreAli(a,X,q),.9]}
@@ -331,5 +330,5 @@ function sugestoes(S,agora,conv){const p=S.perfil,c=G.ctx(S,agora),h=c.min,o=[],
   for(const x of['Estou evoluindo?','Creatina vale a pena?','Preciso ir até a falha?','Como foi minha semana?','Treinar em jejum funciona?','Quem é você?'])if(!(/jejum|Creatina/.test(x)&&!c.md.num))ad(x);
   return o.slice(0,9)}
 const abertura=(S,agora)=>{const a=G.proximo(S,agora)[0],X={agora,nome:String(S.perfil.nome).split(' ')[0]};return{id:'abre-conversa',t:`${oiDe(X)}, ${X.nome}. ${a.f}`,pq:a.pq,acoes:a.id==='ok'?[]:[deV(a)],fontes:[],ops:[]}};
-window.IA={responde,raizes,raiz,busca:(t,k)=>busca(raizes(t),k),trecho,fontesDe,sugestoes,abertura,semNumeros,saude:t=>saude(norm(t)),alimentos,NCOM,NAG};
+window.IA={CFG,responde,raizes,raiz,busca:(t,k)=>busca(raizes(t),k),trecho,fontesDe,sugestoes,abertura,semNumeros,saude:t=>saude(norm(t)),alimentos,NCOM,NAG};
 })();

@@ -2,7 +2,7 @@
 
 ## app-backup
 T: Backup
-P: como faço backup | salvar meus dados | trocar de celular | perder meus dados | exportar dados | restaurar backup | passar pro celular novo | onde ficam meus dados salvos
+P: como faço backup | salvar meus dados | trocar de celular | perder meus dados | exportar dados | restaurar backup | passar pro celular novo | onde ficam meus dados salvos | perdi meu celular | troquei de celular e meus treinos | meus treinos sumiram | mudei de iphone
 R: Seus dados ficam só neste aparelho. Em Ajustes, abra Backup, toque em Copiar backup e guarde o texto em um lugar seguro. No aparelho novo, cole em Restaurar. Faça isso antes de trocar de celular ou de limpar o navegador.
 X: regra
 A: ajustes = Abrir Ajustes
@@ -23,7 +23,7 @@ A: pulseira = Abrir pulseira
 
 ## app-perfil
 T: Mudar perfil e objetivo
-P: mudar meu objetivo | trocar meu objetivo | mudar dias de treino | alterar meu peso no perfil | mudar pra treinar em casa | editar perfil | quero treinar 4 dias | mudar horario do treino | mudar meu nivel | mudar minha altura | mudar o horario que acordo
+P: mudar meu objetivo | trocar meu objetivo | mudar dias de treino | alterar meu peso no perfil | mudar pra treinar em casa | editar perfil | quero treinar 4 dias | mudar horario do treino | mudar meu nivel | mudar minha altura | mudar o horario que acordo | horarios errados na rota | acordo em outro horario | arrumar meus horarios | mudar meu nome
 R: Isso muda suas contas, então é você quem mexe. No perfil você troca objetivo, dias, local, horários e saúde, e eu refaço o plano na hora. Seus treinos continuam guardados.
 X: regra
 A: perfil = Editar perfil
@@ -51,7 +51,7 @@ A: ajustes = Abrir Ajustes
 
 ## app-privacidade
 T: Privacidade
-P: quem ve meus dados | meus dados sao seguros | voce guarda o que eu falo | isso vai pra internet | privacidade | alguem le nossa conversa | meus dados vao pra onde
+P: quem ve meus dados | meus dados sao seguros | voce guarda o que eu falo | isso vai pra internet | privacidade | alguem le nossa conversa | meus dados vao pra onde | voce le minhas mensagens | voce me escuta | isso fica gravado
 R: O que você registra fica neste aparelho. Eu respondo daqui, sem internet, e guardo só o fim da nossa conversa, sem as mensagens graves. Dentro do Claude existe uma ajuda extra, desligada até você ligar em Ajustes. Mesmo nela, nome e dados de saúde não vão.
 X: regra
 A: ajustes = Abrir Ajustes
@@ -65,7 +65,7 @@ A: ajustes = Abrir Ajustes
 
 ## app-treino
 T: Registrar treino
-P: como registro o treino | como marcar a serie | esqueci de registrar o treino | como editar uma serie | apagar um treino | registrei errado | onde vejo meu historico | como funciona o app
+P: como registro o treino | como marcar a serie | esqueci de registrar o treino | como editar uma serie | apagar um treino | registrei errado | onde vejo meu historico | como funciona o app | marquei a serie errada | onde coloco as repeticoes
 R: Na aba Treino, toque em Começar. Em cada série, diga a carga, as repetições e quantas ainda faria. Tocou errado? Toque na série feita para corrigir. O histórico e o botão de apagar ficam em Evolução.
 X: regra
 A: ir-treino = Abrir treino
