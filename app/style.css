@@ -146,6 +146,10 @@ ul.err{margin:0;padding:0;list-style:none;display:grid;gap:6px}ul.err li{display
 .toast{position:fixed;left:50%;bottom:calc(var(--sb) + 100px);transform:translateX(-50%);z-index:90;display:flex;gap:16px;align-items:center;background:#d5fbff;color:#021318;font-weight:600;padding:13px 20px;border-radius:18px;box-shadow:0 12px 40px #000a;max-width:calc(100vw - 28px);width:max-content;animation:tst .36s var(--sv)}.toast button{color:#04505f;text-decoration:underline;text-underline-offset:3px;font-weight:600;min-height:30px}@keyframes tst{from{opacity:0;transform:translate(-50%,18px)}}.toast.vai{opacity:0;transition:opacity .24s}
 @media(min-width:700px){.sheet{align-items:center;padding:24px}.sheet>.win{border-radius:28px}}
 
+/* faixa fixa: nada está sendo guardado. --fx é a altura dela, para nenhuma tela ficar por baixo */
+.faixa{position:fixed;inset:0 0 auto;z-index:55;display:flex;gap:14px;align-items:center;justify-content:center;padding:calc(var(--st) + 10px) 16px 10px;background:#ffb3a8;color:#240400;font-size:15px;line-height:1.3;font-weight:600}.faixa button{flex:none;min-height:44px;padding:0 12px;border-radius:12px;background:#240400;color:#ffe3de;font-weight:600}
+body{padding-top:var(--fx,0)}.full{border-top:var(--fx,0) solid #0000}
+
 /* entrada das telas: só ao navegar, na direção da aba */
 .entra>*{animation:ent .46s var(--sv)}.entra.dir{--dx:26px}.entra.esq{--dx:-26px}@keyframes ent{from{opacity:0;transform:translateX(var(--dx))}}
 .entra .xpb i,.entra .slot i,.entra .vol b,.entra .mac i,.entra .tubo{animation:enche 1s var(--sv)}@keyframes enche{from{--v:0%}}.entra .med .ar{animation:arco 1.1s var(--sv)}@keyframes arco{from{--q:0}}.entra .cols i{animation:colu .7s var(--sv)}@keyframes colu{from{height:0}}

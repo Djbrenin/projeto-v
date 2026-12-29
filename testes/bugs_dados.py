@@ -27,6 +27,10 @@ with servidor() as sv,sync_playwright() as pw:
         t=p.inner_text('.sheet'); confere('1 treino' in t and not p.query_selector('.sheet [data-x=r]') and len(p.evaluate(copia))==1,'registro com defeito saiu sem cópia ou sem aviso: '+t[:200])
     # lixo puro
     with app(b,sv,'nada disso é json') as p: confere('Não consegui ler nada' in p.inner_text('.sheet') and p.evaluate(copia)==['nada disso é json'],'texto ilegível sem cópia ou aviso'); p.click('.sheet [data-fecha]:not(.pega)'); confere(p.query_selector('#fp') is not None,'o cadastro não abriu depois do aviso')
+    # memória cheia: a faixa fica, também no treino, e some quando a gravação volta
+    with app(b,sv,st(diario=CK),js=[CHEIO]) as p:
+        p.evaluate('window.__cheio=1'); p.click('main [data-a=comeca]'); p.clock.run_for(9000); confere(bool(p.query_selector('.faixa')) and p.evaluate("(()=>{const f=document.querySelector('.faixa').getBoundingClientRect(),t=document.querySelector('.full .top').getBoundingClientRect();return t.top>=f.bottom&&document.elementFromPoint(30,f.top+12).closest('.faixa')!=null})()"),'a faixa sumiu ou cobre o alto da tela do treino'); p.screenshot(path=SAIDA/'faixa_treino.png')
+        p.click('[data-a=nao-grava]'); p.click('.sheet [data-x]'); confere(bool(p.query_selector('.faixa')),'a faixa sumiu sem gravar'); p.screenshot(path=SAIDA/'faixa_folha.png'); p.clock.run_for(5000); p.evaluate('window.__cheio=0'); p.click('.sheet [data-x]'); p.clock.run_for(400); confere(not p.query_selector('.faixa') and p.evaluate(fica+'.atual!=null'),'a gravação voltou e a faixa ficou, ou o treino não foi guardado'); confere(not p.er,'erros: '+str(p.er))
     #MAIS
     b.close()
 fim()
