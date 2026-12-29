@@ -67,4 +67,65 @@ class Fotos:
         h=max(i.height for i in ims); S=Image.new('RGB',((W+12)*cols,(h+12)*-(-len(ims)//cols)),'#888')
         for k,i in enumerate(ims): S.paste(i,(k%cols*(W+12),k//cols*(h+12)))
         S.save(SAIDA/out)
+# ---- testes rápidos de função: relógio falso de verdade, sem 3D (10 vezes mais rápido), um aparelho por caso ----
+SEM3D="(()=>{const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return /webgl/.test(t)?null:g.call(this,t,...a)}})()"
+PESSOA=dict(nome='Ana',idade=30,altura=170,peso=70,sexo='f',objetivo='massa',nivel='int',dias=3,local='academia',treinoH='18:00',acorda='07:00',dorme='23:00',rotina='pe',clima='quente',dieta='tudo',evita=[],turno='dia',criado=1,remedio=False,med=False)
+def st(px=None,**k):
+    """Estado de quem trabalha de dia. st(dict(idade=15),treinos=[...]) troca partes do perfil e do estado."""
+    s=dict(v=1,perfil={**PESSOA,**(px or {})},plano=dict(ciclo=1,semana=1,idx=0),treinos=[],cardio=[],diario={},corpo=[],fcr=[],trocas={},atual=None,prefs=dict(som=False,voz=False),along=[],meus=[],guia=dict(kcalAj=0,rev=None,foco=None)); s.update(k); return s
+def em(d=29,h=15,m=20,mes=12,ano=2026): return datetime.datetime(ano,mes,d,h,m,tzinfo=BR)
+def ms(*a,**k): return int(em(*a,**k).timestamp()*1000)
+CK={'2026-12-29':{'check':{'sono':8,'dor':0,'energia':5}}}   # check-in de hoje já feito: o treino começa direto
+AVISOS="[...document.querySelectorAll('.toast')].map(x=>x.firstChild.textContent)"
+@contextlib.contextmanager
+def app(b,sv,s,quando=None,js=(),W=390,H=844,tz='America/Sao_Paulo',relogio=True,tresd=False,calmo=True,agente=None,espera=True):
+    """Abre o app em um aparelho novo e devolve a página. O relógio é falso e anda com pg.clock.run_for(ms) ou fast_forward(ms).
+
+    pg.er junta os erros da página. tresd=True liga o avatar (lento). s=None abre sem dados."""
+    cx=b.new_context(viewport={'width':W,'height':H},locale='pt-BR',timezone_id=tz,service_workers='block',has_touch=True,reduced_motion='reduce' if calmo else 'no-preference',**({'user_agent':agente} if agente else {}))
+    if relogio: cx.clock.install(time=quando or em())
+    if not tresd: cx.add_init_script(SEM3D)
+    for j in js: cx.add_init_script(j)
+    if s is not None: semeia(cx,s)
+    pg=cx.new_page(); pg.er=[]; ouve(pg,pg.er); pg.set_default_timeout(4000 if not tresd else 30000); pg.goto(sv.url)
+    if espera:
+        try: pg.wait_for_function('window.PV',timeout=4000 if not tresd else 60000)
+        except Exception: pass
+    try: yield pg
+    finally: cx.close()
+# ---- bugs conhecidos: testes/bugs_abertos.txt diz quais devem falhar ----
+def bugs_abertos():
+    import re
+    o={}
+    for l in (pathlib.Path(__file__).parent/'bugs_abertos.txt').read_text(encoding='utf-8').splitlines():
+        m=re.match(r'\s*(\d+)\s*\|\s*([ABCD])\s*\|\s*(.+)',l)
+        if m: o[int(m[1])]=(m[2],m[3].strip())
+    return o
+class Bugs:
+    """Cada caso é uma função com @bugs(número): devolve a lista do que saiu errado (vazia = comportamento certo).
+
+    Número em bugs_abertos.txt: tem de falhar; se passar, o teste reprova e pede para apagar a linha. Número fora da lista: tem de passar."""
+    def __init__(self): self.l=[]
+    def __call__(self,n):
+        def d(f): self.l.append((n,f)); return f
+        return d
+    def roda(self,*a):
+        so={int(x) for x in sys.argv[1:] if x.isdigit()}; ab=bugs_abertos(); r={}
+        for n,f in self.l:
+            if so and n not in so: continue
+            try: e=f(*a) or []
+            except Exception as x: e=['o roteiro parou: '+str(x).split('\n')[0][:200]]; (traceback.print_exc(limit=-2) if so else None)
+            r.setdefault(n,[f,[]])[1].extend([e] if isinstance(e,str) else e)
+        c=0
+        for n,(f,e) in sorted(r.items()):
+            g,t=ab.get(n,('',(f.__doc__ or '').strip()))
+            for x in e:
+                if n in ab: print(f'   #{n} {x}')
+                else: confere(False,f'bug #{n} voltou ({t}): {x}')
+            if n in ab:
+                if not e: confere(False,f'o bug #{n} não acontece mais ({t}). Apague a linha {n} de testes/bugs_abertos.txt e marque como corrigido em testes/BUGS.md')
+                elif any(x.startswith('o roteiro parou') for x in e): confere(False,f'bug #{n}: o roteiro do teste quebrou, conserte o teste')
+                else: c+=1; print(f'bug #{n} aberto ({g}): {t}')
+            elif not e: print(f'bug #{n} corrigido: passou')
+        print(f'{c} bugs conhecidos ainda abertos')
 def tamanho(): return (int(sys.argv[1]) if len(sys.argv)>1 else 390),(int(sys.argv[2]) if len(sys.argv)>2 else 844)

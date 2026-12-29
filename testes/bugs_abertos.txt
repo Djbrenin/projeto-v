@@ -1,0 +1,49 @@
+# Bugs confirmados e ainda sem correção. Uma linha por bug: número | gravidade | título. O texto completo está em BUGS.md.
+# test_bugs.js e bugs_web.py esperam que cada um destes FALHE. Corrigiu? O teste reprova e pede para apagar a linha daqui:
+# a partir daí o mesmo caso vira teste normal e acusa se o bug voltar.
+# A = perde dado ou risco à saúde; B = função quebrada; C = visual ou texto; D = melhoria.
+1 | A | Urgência sem resposta de urgência, e alarme falso em frase inocente
+2 | A | "Posso treinar?" responde "Pode" para dor localizada, gravidez, insulina e pressão alta
+3 | A | Orienta emagrecer quem já está abaixo do peso
+4 | A | Sinal de alerta de saúde não trava treino nem cardio forte
+5 | A | Urina com sangue ou escura recebe a meta de água
+6 | A | Caloria na tela de quem não deve ver número
+7 | A | Dados ilegíveis são cobertos sem cópia
+8 | A | Um campo nulo nos dados impede abrir as telas
+9 | A | Backup colado roda código na página
+10 | A | Trocar de exercício apaga as séries já feitas, sem aviso
+11 | B | Cronômetro da prancha escreve nas repetições de outro exercício
+12 | B | Peso e gráfico de água trocam de dia para quem dorme depois da meia-noite
+13 | B | Atualização troca os arquivos com o app aberto, sem perguntar
+14 | B | Sinal sonoro agendado com o áudio parado toca atrasado
+15 | B | Pulseira: cada conexão soma ouvintes e a leitura conta repetida
+16 | B | Plantão de 24 h com 90 min de trajeto: mais de 28 h acordado, sem aviso
+17 | A | Depois de "Já fui liberado", um sintoma novo não acende mais o alerta
+18 | A | Navegador que bloqueia gravação: a pessoa usa o app e perde tudo, sem aviso
+19 | A | Memória cheia: o aviso de que nada está sendo guardado some no mesmo instante
+20 | A | Duas abas abertas: a última a gravar apaga o que a outra registrou
+21 | B | Barra fixa sem carga: quem não faz 5 repetições é mandado pôr 2,5 kg
+22 | B | "Volte para 50 kg" para quem já usa 50 kg: a carga não desce, nem na semana leve
+23 | B | "Usar sempre" não pega quando o exercício já era uma troca
+24 | B | Toque duplo em Concluir série pula o descanso
+25 | B | Prancha pausada e retomada grava minutos de prancha
+26 | B | Pulseira desligada durante a reconexão volta a ligar sozinha
+27 | B | Editar a idade para menos de 18 mantém o caminho da noite
+28 | B | "1,5" ou "1.500" na água registra 2 ml
+29 | C | Backup torto: o botão Restaurar não faz nada e não diz nada
+30 | C | Backup aceita idade 5, peso 0 ou negativo e semana 9
+31 | C | Nome com sinais de HTML vira HTML no painel do V
+32 | C | Repetições em branco gravam a sugestão
+33 | C | FC de repouso fora da faixa some sem aviso
+34 | C | Abrir o check-in cria dia vazio, e dia vazio conta para a revisão da semana
+35 | C | Sem 3D, o aviso se repete a cada passo do alongamento
+36 | C | Cardio pausado: botão "Continuar" com o tempo correndo
+37 | C | A qualidade do 3D cai e nunca volta
+38 | C | Um exercício desconhecido faz o backup inteiro ser recusado
+39 | D | O arquivo de backup salvo fica na memória
+40 | C | Horário de verão: 0h a 1h vai para dois dias antes
+41 | C | Treino terminado no dia seguinte mostra 1440 min
+42 | A | Pão de queijo sem aviso para quem tem alergia a ovo
+43 | C | Antes do meio-dia, hoje fica fora da "semana até agora"
+44 | C | Perfil aceita acordar e dormir no mesmo horário, e a rota sai trocada
+45 | C | Botões menores que 44 px
