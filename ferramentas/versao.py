@@ -21,7 +21,7 @@ def versoes():
     s=le(RAIZ/'CHANGELOG.md'); ms=list(CAB.finditer(s)); r=[]
     for i,m in enumerate(ms):
         c=s[m.end():ms[i+1].start() if i+1<len(ms) else len(s)].strip(); a=re.search(r'### No app\n(.*?)(?=\n### |\Z)',c,re.S)
-        r.append({'v':'.'.join(m.groups()[:3]),'d':m[4],'t':m[5],'texto':c,'app':[re.sub(r' \(#[^)]*\)','',x[2:]).strip() for x in (a[1] if a else '').splitlines() if x.startswith('- ')]})
+        r.append({'v':'.'.join(m.groups()[:3]),'d':m[4],'t':m[5],'texto':c,'app':[re.sub(r' \(erros? \d[^)]*\)','',x[2:]).strip() for x in (a[1] if a else '').splitlines() if x.startswith('- ')]})
     return r
 def para_app(n=4): return [{k:x[k] for k in('v','d','t','app')} for x in versoes() if x['app']][:n]
 def erros():
@@ -51,7 +51,9 @@ def confere(etiqueta=None):
         t=re.findall(r'`([\w-]+\.(?:py|js))',e[5])
         if e[4]!='aberto' and not t: f.append(f'erro {e[0]}: corrigido sem teste que o vigie')
         f+=[f'erro {e[0]}: não existe o teste {x}' for x in t if not (RAIZ/'testes'/x).exists() and not (RAIZ/'ferramentas'/x).exists()]
-    citados={int(n) for x in vs for a,b in re.findall(r'#(\d+)(?: a #(\d+))?',x['texto']) for n in range(int(a),int(b or a)+1)}
+    ab=sum(e[4:5]==('aberto',) for e in es); resumo=f'**{len(es)} erros registrados: {len(es)-ab} corrigidos e {ab} em aberto.**'
+    if resumo not in le(RAIZ/'documentos/ERROS.md'): f.append(f'o resumo no topo de ERROS.md precisa ser: {resumo}')
+    citados={int(n) for x in vs for a,b in re.findall(r'\berros? (\d+)(?: a (\d+))?',x['texto']) for n in range(int(a),int(b or a)+1)}
     f+=links()+[f'o CHANGELOG.md cita o erro #{n}, que não está em ERROS.md' for n in sorted(citados-set(ns))]
     return f
 def selo(v): return f'vers%C3%A3o-{v}-0b7285'
@@ -69,13 +71,16 @@ def pagina(p,l):
     o='# Versões do Projeto V\n\nO app de cada versão, pronto para baixar. Esta página fica no ramo `versoes`; o projeto está no [ramo principal]('+CASA+').\n\n| Versão | O que trouxe | App | Código |\n|---|---|---|---|\n'
     for i,x in enumerate(l[::-1]): o+=f"| **{x['v']}**{' (atual)' if not i else ''} | {vs[x['v']]['t'][0].upper()+vs[x['v']]['t'][1:]} | [baixar]({CASA}/raw/versoes/{x['v']}/{x['zip']}) | [ver]({CASA}/tree/{x['commit']}) |\n"
     grava(p/'README.md',o+'\nO que mudou em cada uma: [CHANGELOG]('+CASA+'/blob/main/CHANGELOG.md). Como o app era e como ficou, com fotos: [EVOLUCAO]('+CASA+'/blob/main/documentos/EVOLUCAO.md).\n\n**Antes de voltar para uma versão antiga, salve um backup.** Ela pode não entender dados gravados por uma mais nova.'+RODAPE+'\n')
+def notas(t):
+    """texto da versão para a página dela no GitHub: links completos, e cada erro citado leva ao histórico"""
+    t=re.sub(r'\]\((?!https?:)([^)]+)\)',rf']({CASA}/blob/main/\1)',t); return re.sub(r'\berros? \d+(?: a \d+)?',lambda m:f'[{m[0]}]({CASA}/blob/main/documentos/ERROS.md)',t)+RODAPE+'\n'
 def lanca(pasta):
     p=Path(pasta); vs={x['v']:x for x in versoes()}; l=json.loads(le(p/'lista.json')); tem=lambda v:subprocess.run(['gh','release','view','v'+v],cwd=RAIZ,capture_output=True).returncode==0; ruim=[]
     if atual() not in [x['v'] for x in l]: sys.exit(f'A {atual()} ainda não foi arquivada no ramo versoes. Rode "versao.py arquiva" antes de lançar.')
     for x in l:
         v=x['v']
         if tem(v): print(f'{v}: já existe'); continue
-        n=RAIZ/'notas.md'; grava(n,re.sub(r'\]\((?!https?:)([^)]+)\)',rf']({CASA}/blob/main/\1)',vs[v]['texto'])+RODAPE+'\n')
+        n=RAIZ/'notas.md'; grava(n,notas(vs[v]['texto']))
         r=subprocess.run(['gh','release','create','v'+v,str(p/v/x['zip']),'--target',x['commit'],'--title',f"Projeto V {v}: {vs[v]['t']}",'--notes-file',str(n),*(['--latest'] if v==atual() else ['--latest=false'])],cwd=RAIZ,capture_output=True,text=True)
         print(f'{v}: '+('criada' if not r.returncode else 'NÃO criada. '+r.stderr.strip()[:300]))
         if r.returncode: ruim.append(v); print(f'::warning::A página da versão {v} não foi criada: {r.stderr.strip()[:200]}')

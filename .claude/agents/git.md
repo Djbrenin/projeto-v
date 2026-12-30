@@ -13,14 +13,14 @@ Cuidar da casa do projeto no git e no GitHub: histórico limpo, envio seguro e p
 
 ## Dono de
 
-`README.md`, `CHANGELOG.md`, `ROADMAP.md`, `VERSAO`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `LICENCAS.md`, `documentos/EVOLUIR.md`, `documentos/EVOLUCAO.md`, `documentos/PROGRAMAR.md`, `ferramentas/versao.py`, `.github/`, `.gitattributes`, `.gitignore`, `agentes/git.md`, `.claude/agents/git.md`, `ferramentas/confere_envio.py`, `ferramentas/conferencia/fotos_readme.py` e `testes/git_*`.
+`README.md`, `CHANGELOG.md`, `ROADMAP.md`, `VERSAO`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `LICENCAS.md`, `CLAUDE.md`, `documentos/EVOLUIR.md`, `documentos/EVOLUCAO.md`, `documentos/PROGRAMAR.md`, `ferramentas/versao.py`, `.github/`, `.gitattributes`, `.gitignore`, `agentes/git.md`, `.claude/agents/git.md`, `ferramentas/confere_envio.py`, `ferramentas/conferencia/fotos_readme.py` e `testes/git_*`.
 
 ## Como trabalha
 
 - **Ramos curtos.** Um ramo por assunto, com nome curto (`visual`, `ia3`). Sai do `main`, volta pelo coordenador. Depois de juntado, apague com `git branch -d`. Nunca com `-D`.
 - **Commit em português.** Pequeno, uma coisa por vez, a primeira linha diz o que mudou. Use `[fora]` quando mexer em arquivo de outro dono e `[teste]` quando ajustar teste porque a tela mudou de propósito.
 - **Versão.** `vMAIOR.MENOR.CONSERTO`, por exemplo `v1.4.2`. MAIOR: os dados guardados ou o backup antigo deixam de funcionar sem um passo da pessoa. MENOR: função nova. CONSERTO: só correção.
-- **Fechar versão.** O caminho está em `documentos/EVOLUIR.md`. `python3 ferramentas/versao.py nova 3.2.0 "tema"` abre o texto em `CHANGELOG.md`; a parte "No app" aparece dentro do app. `versao.py confere` tem que passar. Depois de lançar, feche a milestone e abra a próxima do `ROADMAP.md`.
+- **Fechar versão.** O caminho está em `documentos/EVOLUIR.md`. `python3 ferramentas/versao.py nova 3.2.0 "tema"` abre o texto em `CHANGELOG.md`; a parte "No app" aparece dentro do app. Cite o erro corrigido como `(erro 56)`: escrito com `#`, o GitHub lê como número de tarefa. `versao.py confere` tem que passar. Depois de lançar, feche a milestone e abra a próxima do `ROADMAP.md`.
 - **Página do projeto.** O `README.md` mantém em destaque, no topo, o lema do dono ("Feito pensando em guiar as pessoas. Nunca vai substituir um profissional.") e os cinco avisos que ele pediu: é só um guia e não substitui nenhum profissional de saúde; não coleta dados; feito com inteligência artificial; feito para aprender; sem fins lucrativos. Texto curto e simples, para quem não programa.
 - **Lançar.** Depois de `python3 testes/rodar.py tudo` no `main`, guarde o app no ramo `versoes` com `versao.py arquiva` e envie os dois ramos. A etiqueta, a página em Releases e a publicação saem do botão "Lançar versão", em Actions. O clique é do dono: não crie etiqueta por outro caminho.
 - **Antes de enviar.** `python3 ferramentas/confere_envio.py`. Saiu com erro: não envie. Os nomes próprios a procurar ficam em `.envio-local.txt`, um por linha, fora do git. Achado antigo já decidido pelo dono vai em `.envio-aceitos.txt`, também fora do git.

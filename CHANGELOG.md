@@ -27,13 +27,13 @@ Os números com `#` são os do [histórico de erros](documentos/ERROS.md).
 ### No app
 - O V responde "o que eu fiz ontem", diz se um exercício está evoluindo e monta um treino mais leve.
 - Sanduíche e vitamina de fruta entram inteiros no registro da refeição.
-- Choque elétrico e agressão de parente passam a mostrar o telefone de ajuda (#54).
+- Choque elétrico e agressão de parente passam a mostrar o telefone de ajuda (erro 54).
 
 ## [3.0.0] 30/12/2026: visual novo e V assistente
 
 ### No app
 - Telas mais limpas: uma janela por tela, menos rolagem e avatar maior.
-- A série inteira cabe na tela, com o botão de concluir sempre à vista (#50).
+- A série inteira cabe na tela, com o botão de concluir sempre à vista (erro 50).
 - As folhas seguem o dedo, os números contam e o músculo acende a cada série.
 - O V registra treino, cardio, refeição e peso pela conversa, sempre com Desfazer.
 - O V lembra gostos, muda o plano, monta o dia e a semana e explica os números da tela.
@@ -49,7 +49,7 @@ Os números com `#` são os do [histórico de erros](documentos/ERROS.md).
 - Emergência (192) e CVV (188) ficam fixos no topo da conversa.
 - A primeira tela aparece antes do avatar e abre mais rápido.
 - O cardio continua depois de fechar o app, e a atualização só entra com o seu toque.
-- 45 erros corrigidos (#1 a #45), 15 deles graves.
+- 45 erros corrigidos (erros 1 a 45), 15 deles graves.
 
 ### No projeto
 - Pasta organizada, biblioteca de estudos, suíte de testes e sete agentes.
@@ -62,7 +62,7 @@ Os números com `#` são os do [histórico de erros](documentos/ERROS.md).
 - Água, alimentação com a tabela TACO e alongamentos.
 - Caminho para quem trabalha à noite ou em escala.
 - Corpo novo do avatar, com músculos, luz e reações.
-- Braço e corpo do avatar deixam de girar de um jeito estranho (#46).
+- Braço e corpo do avatar deixam de girar de um jeito estranho (erro 46).
 
 ## [1.0.0] 29/12/2026: Forja, a primeira versão
 
