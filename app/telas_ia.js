@@ -50,8 +50,9 @@ function painelV(txt,pronta){
   const f=folha,g=$('#vlog',w),sg=$('#vsug',w),st=$('#iast',w);f.classList.add('ias');
   /* o teclado do celular cobre a parte de baixo: a folha acompanha a área que sobra */
   const vv=window.visualViewport,cabe=()=>{if(!f.isConnected){vv.removeEventListener('resize',cabe);vv.removeEventListener('scroll',cabe);return}const k=innerHeight-vv.height>120;f.classList.toggle('tec',k);f.style.setProperty('--vh',k?vv.height+'px':'100%');f.style.setProperty('--vt',k?vv.offsetTop+'px':'0px');if(k)g.scrollTop=g.scrollHeight};if(vv){vv.addEventListener('resize',cabe);vv.addEventListener('scroll',cabe)}
-  const fim=()=>{g.scrollTo({top:g.scrollHeight,behavior:parado?'auto':'smooth'})};
-  const sugere=l=>{const o=(l&&l.length?l:IA.sugestoes(S,Date.now(),C.cv).slice(0,7));sg.innerHTML=o.map(x=>`<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('');sg.scrollLeft=0};
+  /* resposta mais alta que a conversa: mostra o começo dela, não o fim */
+  const fim=()=>{const u=g.lastElementChild,t=u&&u.classList.contains('iab')&&u.offsetHeight>g.clientHeight-40?u.offsetTop-g.offsetTop-8:g.scrollHeight;g.scrollTo({top:t,behavior:parado?'auto':'smooth'})};
+  const sugere=l=>{const o=(l&&l.length?l:$('#pn')&&S.atual?IAF.exemplos(S):IA.sugestoes(S,Date.now(),C.cv).slice(0,7));sg.innerHTML=o.map(x=>`<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('');sg.scrollLeft=0};
   const status=()=>{st.textContent=S.prefs.iaNuvem&&iaPode()?'Com ajuda do Claude':'Só neste aparelho'};
   /* balão do V: texto, botões, ligações de emergência e fontes recolhidas */
   const balao=(r,velho)=>{const b=document.createElement('div');b.className='iab'+(r.grave?' grave':'');const l0=IA.LINHA,av2=r.t.endsWith(l0),tx=av2?r.t.slice(0,-l0.length):r.t;b.innerHTML=`<p class="tx"></p>${htmlCartao(r.cartao)}${htmlPlano(r.plano)}${htmlLista(r.lista)}${av2?`<p class="ia192">${l0.trim()}</p>`:''}${(r.lig||[]).length?`<div class="ial">${r.lig.map((n,i)=>`<a class="btn ${i?'sec':'hot'}" href="tel:${n}">Ligar ${n}</a>`).join('')}</div>`:''}<div class="iaa"></div>${htmlFontes(r.fontes,r.regra&&!r.grave)}`;g.append(b);

@@ -56,7 +56,7 @@ V: falha, progressao
 
 ## progressao
 T: Quando subir a carga
-P: quando aumentar o peso | quando subir a carga | como progredir | como evoluir carga | aumentar peso toda semana | progressao de carga | quanto aumentar de peso | subir repeticao ou peso | posso subir o peso hoje | quanto de peso aumentar por semana | aumentei a carga e a tecnica piorou
+P: quando aumentar o peso | quando subir a carga | como progredir | como evoluir carga | aumentar peso toda semana | progressao de carga | quanto aumentar de peso | subir repeticao ou peso | posso subir o peso hoje | quanto de peso aumentar por semana | aumentei a carga e a tecnica piorou | quero um treino mais pesado | quero aumentar a intensidade | meu treino esta facil
 R: Primeiro repetições, depois carga. Quando você fechar o topo da faixa em todas as séries, eu mando subir o menor aumento possível e voltar para o começo da faixa. Subir carga ou repetições deu crescimento parecido em 8 semanas.
 F: plotkin-2022
 X: regra

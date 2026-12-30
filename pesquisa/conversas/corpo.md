@@ -2,7 +2,7 @@
 
 ## emagrecer
 T: Como emagrecer
-P: como emagrecer | quero emagrecer | como perder gordura | quero secar | como perder peso | dieta pra emagrecer | como definir | perder 5 kg | emagrecer rapido | nao consigo emagrecer | quanto tempo pra emagrecer | treino pra emagrecer | preciso perder peso | quero ficar definido | quero ficar seco | quero perder uns quilos | preciso secar | to acima do peso | quero queimar gordura | queimar gordura do corpo | cortei o açucar pra emagrecer
+P: como emagrecer | quero emagrecer | como perder gordura | quero secar | como perder peso | dieta pra emagrecer | como definir | perder 5 kg | emagrecer rapido | nao consigo emagrecer | quanto tempo pra emagrecer | treino pra emagrecer | preciso perder peso | quero ficar definido | quero ficar seco | quero perder uns quilos | preciso secar | to acima do peso | quero queimar gordura | queimar gordura do corpo | cortei o açucar pra emagrecer | querendo secar pro verao | quero secar a barriga | quero dar uma secada | quero afinar
 R: Devagar e com força: um corte pequeno de comida, proteína em toda refeição, musculação para segurar o músculo, caminhada e sono. Perder uns 0,7% do peso por semana preservou mais músculo do que perder o dobro. Pressa cobra caro.
 S: Aqui eu não uso metas de peso. O que ajuda qualquer pessoa: comida de verdade, proteína em toda refeição, força duas ou três vezes por semana, caminhada e sono. Se o peso preocupa você, leve isso a quem te acompanha.
 Q: Um corte de umas 500 kcal por dia já impediu o ganho de músculo em quem treinava. Por isso eu limito o corte a 15% do seu gasto.

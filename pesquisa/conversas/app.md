@@ -9,7 +9,7 @@ A: ajustes = Abrir Ajustes
 
 ## app-instalar
 T: Instalar no iPhone
-P: como instalar | instalar no iphone | colocar na tela de inicio | funciona sem internet | usar offline | tem na app store | baixar o app | versao android
+P: como instalar | instalar no iphone | colocar na tela de inicio | funciona sem internet | usar offline | tem na app store | baixar o app | versao android | funciona sem internet | precisa de internet pra funcionar | uso no modo aviao
 R: Abra o endereço do app no Safari, toque em Compartilhar e em Adicionar à Tela de Início. Abra uma vez com internet, e depois ele funciona no modo avião. Os passos estão em Ajustes.
 X: regra
 A: ajustes = Abrir Ajustes
@@ -44,14 +44,14 @@ A: semnum = Desligar números
 
 ## app-lembrete
 T: Lembretes
-P: me lembra de beber agua | lembrete de treino | colocar alarme | notificação | me avisa a hora de comer | ativar lembrete | alarme pra dormir
+P: me lembra de beber agua | lembrete de treino | colocar alarme | notificação | me avisa a hora de comer | ativar lembrete | alarme pra dormir | me manda um lembrete | me acorda as 6 | me avisa quando for a hora | poe um despertador
 R: Eu não consigo tocar alarme com o app fechado. Em Ajustes, Lembretes no Calendário cria os avisos com os seus horários, e o Calendário do iPhone toca na hora certa.
 X: regra
 A: ajustes = Abrir Ajustes
 
 ## app-privacidade
 T: Privacidade
-P: quem ve meus dados | meus dados sao seguros | voce guarda o que eu falo | isso vai pra internet | privacidade | alguem le nossa conversa | meus dados vao pra onde | voce le minhas mensagens | voce me escuta | isso fica gravado
+P: quem ve meus dados | meus dados sao seguros | voce guarda o que eu falo | isso vai pra internet | privacidade | alguem le nossa conversa | meus dados vao pra onde | voce le minhas mensagens | voce me escuta | isso fica gravado | posso confiar em voce com meus dados
 R: O que você registra fica neste aparelho. Eu respondo daqui, sem internet, e guardo só o fim da nossa conversa, sem as mensagens graves. Dentro do Claude existe uma ajuda extra, desligada até você ligar em Ajustes. Mesmo nela, nome e dados de saúde não vão.
 X: regra
 A: ajustes = Abrir Ajustes

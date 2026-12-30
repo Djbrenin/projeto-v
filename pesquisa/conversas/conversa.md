@@ -2,7 +2,7 @@
 
 ## oi
 T: Oi
-P: oi | ola | eai | e ai | opa | bom dia | boa tarde | boa noite | fala v | salve | oi v tudo bem | tudo bem | como voce esta | hey | koe
+P: oi | ola | eai | e ai | opa | bom dia | boa tarde | boa noite | fala v | salve | oi v tudo bem | tudo bem | como voce esta | hey | koe | fala beleza | tudo certo | como vai voce | coe v
 Fn: oi
 
 ## valeu
@@ -35,7 +35,7 @@ V: desanimo
 
 ## critica
 T: Reclamação
-P: voce é burro | voce nao entende nada | resposta errada | nao foi isso que eu perguntei | que resposta ruim | app ruim | isso nao ajudou | esta errado | voce nao serve pra nada | nao entendi | explica melhor | como assim
+P: voce é burro | voce nao entende nada | resposta errada | nao foi isso que eu perguntei | que resposta ruim | app ruim | isso nao ajudou | esta errado | voce nao serve pra nada | nao entendi | explica melhor | como assim | nao era isso | nao foi isso que eu disse | isso esta errado | entendeu errado
 Fn: critica
 
 ## piada
@@ -47,7 +47,7 @@ A: ver-rota = Ver minha rota
 
 ## elogio
 T: Conquista
-P: bati meu recorde | consegui treinar hoje | subi a carga | to orgulhoso | completei a semana | terminei o treino | emagreci | cresci | consegui fazer barra | o treino de hoje foi otimo
+P: bati meu recorde | consegui treinar hoje | subi a carga | to orgulhoso | completei a semana | terminei o treino | emagreci | cresci | consegui fazer barra | o treino de hoje foi otimo | bati recorde hoje | estou feliz com o treino
 Fn: elogio
 
 ## quem

@@ -98,9 +98,9 @@ const pode=(a,p)=>a&&!(p.nao||(window.N.fora?window.N.fora():[])).includes(a.id)
 /* escolhe o prato e acerta as porções de proteína e de carboidrato para a meta da refeição */
 const MAXQ={macarrao:1.5,pao_frances:2,pao_int:2,ovo:3,atum:1,amendoim:1,caju:1.5,whey:1,cuscuz:2,batata_doce:2,batata:2.5,mandioca:2,tofu:2,pts:1.5,aveia:2,leite:1.5,leite_soja:2,iogurte:2,tapioca:2,frango:1.5,merluza:1.5,patinho:1.5,moida:1.5,musculo:1.5,lombo:1.5,sardinha:1.5,arroz:2.5,arroz_int:2.5,queijo_minas:2,ricota:2,banana:2,maca:2,lentilha:2,feijao:2};
 const EXTRA={cafe:[['leite',1],['leite_soja',1],['banana',1]],lanche:[['banana',1],['leite',1],['leite_soja',1]],prato:[['azeite',1],['laranja',1],['banana',1]]};
-function sugere(p,ref,kM,pM,n,seed){
-  const tipo=ref==='cafe'||ref==='ceia'?'cafe':ref==='lanche'||ref==='noite'?'lanche':'prato',o=[],ex=EXTRA[tipo].filter((x,i,a)=>pode(ALI[x[0]],p)&&!(x[0]==='leite_soja'&&pode(ALI.leite,p)&&p.dieta!=='vegan')).slice(0,2),cb=[[],...ex.map(x=>[x]),ex.length>1?ex:null].filter(Boolean);
-  for(const[t,nome,its]of T){if(t!==tipo||!its.every(i=>pode(ALI[i[0]],p)))continue;let b=null;
+function sugere(p,ref,kM,pM,n,seed,so){/* so: prato montado com o que a pessoa tem, no lugar da lista */
+  const tipo=ref==='cafe'||ref==='ceia'?'cafe':ref==='lanche'||ref==='noite'?'lanche':'prato',o=[],ex=EXTRA[tipo].filter((x,i,a)=>pode(ALI[x[0]],p)&&!(x[0]==='leite_soja'&&pode(ALI.leite,p)&&p.dieta!=='vegan')).slice(0,2),cb=[[],...ex.map(x=>[x]),ex.length>1?ex:null].filter(Boolean).slice(0,so?1:9);
+  for(const[t,nome,its]of so||T){if(!so&&t!==tipo||!its.every(i=>pode(ALI[i[0]],p)))continue;let b=null;
     for(const mp of[.5,1,1.5,2,3])for(const mc of[.5,1,1.5,2,2.5])for(const x of cb){if(x.some(y=>its.some(i=>i[0]===y[0])))continue;const l=[...its.map(([id,q,f])=>[id,Math.min(MAXQ[id]||9,Math.max(.5,Math.round(q*(f==='p'?mp:f==='c'?mc:1)*2)/2))]),...x],s=soma(l),e=Math.abs(s.k-kM)/Math.max(200,kM)+1.1*Math.max(0,pM-s.p)/Math.max(10,pM)+.35*Math.max(0,s.p-pM*1.5)/Math.max(10,pM)+.05*Math.abs(mp-1)+.04*Math.abs(mc-1)+.05*x.length;if(!b||e<b.e)b={e,its:l,s}}
     if(b){if(p.dieta==='tudo'&&its.some(i=>['leite_soja','tofu','pts'].includes(i[0])))b.e+=.15;o.push({nome,...b})}}
   o.sort((a,b)=>a.e-b.e);const v=o.slice();if(seed!=null&&v.length>3){const boas=v.filter(x=>x.e<v[0].e+.22),r=boas.map((_,i)=>boas[(i+seed)%boas.length]);return[...r,...v.filter(x=>!boas.includes(x))].slice(0,n||3)}return v.slice(0,n||3);

@@ -8,7 +8,7 @@ P: qual o proximo passo | o que falta hoje | por onde começo hoje | e agora | o
 
 ## rota
 T: Como fica meu dia?
-P: minha rota de hoje | como fica meu dia | qual minha agenda | meus horarios de hoje | planeja meu dia | me fala o plano do dia | cronograma de hoje | o que ja fiz hoje | meus horarios | que horas é cada coisa | qual a proxima parada
+P: minha rota de hoje | como fica meu dia | qual minha agenda | meus horarios de hoje | planeja meu dia | me fala o plano do dia | cronograma de hoje | o que ja fiz hoje | meus horarios | que horas é cada coisa | qual a proxima parada | o que tem pra hoje | o que falta fazer hoje | qual a programacao de hoje
 
 ## comer
 T: O que eu como agora?
@@ -39,13 +39,13 @@ P: posso treinar hoje | devo treinar hoje | melhor treinar ou descansar | cansad
 
 ## plano
 T: Em que semana do plano eu estou?
-P: em que semana eu estou | qual meu ciclo | como é meu plano | quantos dias treino por semana | qual minha divisao | quando acaba o ciclo | quando é a semana leve | explica meu plano de treino
+P: em que semana eu estou | qual meu ciclo | como é meu plano | quantos dias treino por semana | qual minha divisao | quando acaba o ciclo | quando é a semana leve | explica meu plano de treino | quantos dias faltam pro fim do ciclo | quanto falta pra acabar o ciclo | em que fase eu estou
 
 ## semana
 P: como foi minha semana | resumo da semana | quantos treinos fiz essa semana | como estou indo | relatorio semanal | revisao | estou indo bem | quanto treinei esse mes | quantas vezes treinei na semana | quantos dias eu treinei | treinei quantas vezes | to cumprindo o plano
 
 ## evolucao
-P: estou evoluindo | minha evolucao | estou ficando mais forte | quanto evolui | meu progresso | minhas cargas subiram | meus recordes | qual meu recorde | meus resultados
+P: estou evoluindo | minha evolucao | estou ficando mais forte | quanto evolui | meu progresso | minhas cargas subiram | meus recordes | qual meu recorde | meus resultados | quanto eu levantava no comeco | quanto eu ganhei de forca | valeu a pena treinar esses meses
 
 ## carga
 T: Minha carga não sobe. E agora?
@@ -115,7 +115,7 @@ T: Dor muscular depois do treino
 P: estou com dor muscular | musculo dolorido | dor do treino de ontem | todo dolorido | posso treinar com dor muscular | dmit | perna doendo do treino | mal consigo andar do treino de perna
 
 ## livre
-P: posso comer pizza | posso comer doce | dia do lixo | posso comer hamburguer | posso comer churrasco | refeição livre | comer besteira no fim de semana | posso comer chocolate | estraguei a dieta | sai da dieta | rodizio | comi besteira ontem | exagerei no fim de semana | posso comer um brigadeiro | festa hoje o que faço
+P: posso comer pizza | posso comer doce | dia do lixo | posso comer hamburguer | posso comer churrasco | refeição livre | comer besteira no fim de semana | posso comer chocolate | estraguei a dieta | sai da dieta | rodizio | comi besteira ontem | exagerei no fim de semana | posso comer um brigadeiro | festa hoje o que faço | quero algo doce | vontade de doce | me deu vontade de comer besteira
 
 ## fcr
 T: Como está minha frequência de repouso?
