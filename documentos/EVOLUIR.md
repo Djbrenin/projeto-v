@@ -25,6 +25,7 @@ flowchart LR
 | Pull request | o pedido para juntar um ramo à principal |
 | Tag (etiqueta) | o selo com o número da versão |
 | Release | a página da versão, com o app para baixar |
+| Actions | os robôs que testam e publicam |
 
 ## Passo a passo
 
@@ -39,18 +40,22 @@ flowchart LR
    python3 ferramentas/confere_envio.py
    ```
 6. **Pedir para juntar.** Abra o pull request. Os testes de navegador rodam sozinhos. Só junta se tudo passar.
-7. **Fechar a versão.** Só quem cuida do projeto:
+7. **Abrir a versão.** O comando muda o número e abre o texto em [CHANGELOG.md](../CHANGELOG.md):
    ```
    python3 ferramentas/versao.py nova 3.2.0 "no iPhone de verdade"
    ```
-   O comando abre o texto da versão em [CHANGELOG.md](../CHANGELOG.md). Escreva o que mudou, em linguagem simples: a parte "No app" aparece dentro do app, em Ajustes. Depois:
+   Escreva o que mudou, em linguagem simples. A parte "No app" aparece dentro do app, em Ajustes.
+8. **Provar e arquivar.** Com tudo juntado na principal:
    ```
    python3 ferramentas/versao.py confere
    python3 testes/rodar.py tudo
-   git tag v3.2.0
-   git push origin main v3.2.0
+   git clone -b versoes https://github.com/Djbrenin/projeto-v ../versoes
+   python3 ferramentas/versao.py arquiva ../versoes
    ```
-   A etiqueta faz o GitHub montar o app e criar a página da versão.
+   Envie a principal e o ramo `versoes`.
+9. **Lançar.** No GitHub, abra [Actions, Lançar versão](https://github.com/Djbrenin/projeto-v/actions/workflows/lancar.yml) e clique em **Run workflow**. O robô testa, cria a etiqueta e a página da versão e, com o Pages ligado, publica o app. Esse clique é só do dono.
+
+Quem usa o Claude Code não precisa digitar nada disso: peça "use o agente git para lançar a versão 3.2.0" e faça só o clique do passo 9.
 
 ## Que número usar
 
@@ -69,4 +74,4 @@ flowchart LR
 
 ## Se uma versão sair com problema
 
-Não apague a versão. Registre o erro, corrija e lance a seguinte. Quem usa pode voltar baixando a anterior em [Releases](https://github.com/Djbrenin/projeto-v/releases).
+Não apague a versão. Registre o erro, corrija e lance a seguinte. Quem usa pode voltar baixando a anterior no [arquivo das versões](https://github.com/Djbrenin/projeto-v/tree/versoes).

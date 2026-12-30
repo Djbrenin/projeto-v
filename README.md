@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Djbrenin/projeto-v/releases"><img alt="Versão mais nova" src="https://img.shields.io/github/v/release/Djbrenin/projeto-v?label=vers%C3%A3o&color=0b7285"></a>
+  <a href="https://github.com/Djbrenin/projeto-v/tree/versoes"><img alt="Versão atual" src="https://img.shields.io/badge/vers%C3%A3o-3.1.0-0b7285"></a>
   <a href="https://github.com/Djbrenin/projeto-v/actions/workflows/testes.yml"><img alt="Resultado dos testes" src="https://github.com/Djbrenin/projeto-v/actions/workflows/testes.yml/badge.svg?branch=main"></a>
   <img alt="Feito com inteligência artificial" src="https://img.shields.io/badge/feito_com-intelig%C3%AAncia_artificial-6741d9">
   <img alt="Sem fins lucrativos" src="https://img.shields.io/badge/sem-fins_lucrativos-2b8a3e">
@@ -81,7 +81,7 @@ Cada pasta tem uma explicação dentro dela.
 
 | Quero... | Onde |
 |---|---|
-| baixar o app ou uma versão antiga | [Releases](https://github.com/Djbrenin/projeto-v/releases) |
+| baixar o app ou uma versão antiga | [arquivo das versões](https://github.com/Djbrenin/projeto-v/tree/versoes) |
 | saber o que mudou em cada versão | [CHANGELOG.md](CHANGELOG.md) |
 | ver como o app era e como ficou | [documentos/EVOLUCAO.md](documentos/EVOLUCAO.md) |
 | ver os erros que já aconteceram | [documentos/ERROS.md](documentos/ERROS.md) |

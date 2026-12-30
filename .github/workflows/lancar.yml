@@ -1,0 +1,90 @@
+# O botão "Lançar versão": testa, cria a página de cada versão em Releases e, se o Pages estiver ligado, publica o app.
+# Só roda quando quem cuida do projeto aperta o botão, em Actions.
+# As ações estão presas pelo código exato da versão indicada ao lado.
+name: Lançar versão
+
+on:
+  workflow_dispatch:
+    inputs:
+      completo:
+        description: Rodar todos os testes de tela (demora mais)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lancar
+  cancel-in-progress: false
+
+jobs:
+  testes:
+    name: Testes
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/testes.yml
+    with:
+      grupo: ${{ inputs.completo && 'tudo' || 'essencial' }}
+
+  versoes:
+    name: Páginas das versões
+    needs: testes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: versoes
+          path: arquivo-das-versoes
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - run: python3 ferramentas/versao.py confere
+      - name: Criar as páginas que faltam
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ferramentas/versao.py lanca arquivo-das-versoes
+
+  montar:
+    name: Montar o app para o Pages
+    needs: versoes
+    if: github.event.repository.has_pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm install --no-save --no-audit --no-fund esbuild@0.28.2
+      - run: python3 ferramentas/build.py
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: entrega/projeto-v
+
+  publicar:
+    name: Publicar o app
+    needs: montar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

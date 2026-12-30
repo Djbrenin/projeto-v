@@ -1,6 +1,7 @@
 """Roda os testes e diz o que passou.
 
     python3 testes/rodar.py rapido           testes de node, sem navegador (menos de 2 min)
+    python3 testes/rodar.py essencial        os rápidos e os de tela que não podem falhar antes de lançar uma versão
     python3 testes/rodar.py tudo             constrói, roda os de node completos e os de navegador, um por vez
     python3 testes/rodar.py frame noite2     só os que você disser
     python3 testes/rodar.py lista            mostra os nomes
@@ -55,6 +56,7 @@ WEB={   # os .py; git_confere não abre navegador
  'bugs_dados':('cópia, recuperação, aviso de gravação e duas abas',[],240),
  'bugs_saude':('sinal de alerta trava o treino',[],120),
 }
+ESSENCIAL=['novidades','frame','v1','flow','juncao3','ia_faz','bugs_dados','bugs_saude','ios_atualiza','git_subpasta']
 def roda(nome,rapido=False):
     web=nome in WEB; q,arg,lim=(WEB if web else NODE)[nome]; cmd=[sys.executable,str(T/f'{nome}.py')] if web else [shutil.which('node') or 'node',str(T/f'{nome}.js')]
     env={**os.environ,'PYTHONUTF8':'1','PYTHONUNBUFFERED':'1'}; env.setdefault('TZ','America/Sao_Paulo'); t=time.time(); log=SAIDA/f'{nome}.log'
@@ -76,7 +78,7 @@ def main(a):
     if a[0]=='lista':
         for n,(q,*_) in{**NODE,**WEB}.items(): print(f"{n:12} {'navegador' if n in WEB else 'node':10} {q}")
         return 0
-    rap=a==['rapido']; nomes=[*NODE] if rap else [*NODE,*WEB] if a==['tudo'] else [Path(x).stem for x in a]
+    rap=a in(['rapido'],['essencial']); nomes=[*NODE] if a==['rapido'] else [*NODE,*ESSENCIAL] if a==['essencial'] else [*NODE,*WEB] if a==['tudo'] else [Path(x).stem for x in a]
     ruins=[n for n in nomes if n not in NODE and n not in WEB]
     if ruins: print('Não conheço:',', '.join(ruins),'\nUse: python3 testes/rodar.py lista'); return 2
     t=time.time()

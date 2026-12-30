@@ -1,6 +1,6 @@
 # Versões
 
-Tudo o que mudou, da mais nova para a mais antiga. Cada versão tem uma etiqueta no git e um pacote em [Releases](https://github.com/Djbrenin/projeto-v/releases), com o app pronto para baixar.
+Tudo o que mudou, da mais nova para a mais antiga. O app de cada uma, pronto para baixar, está no [arquivo das versões](https://github.com/Djbrenin/projeto-v/tree/versoes).
 
 O número é `MAIOR.MENOR.CONSERTO`:
 
@@ -20,7 +20,7 @@ Os números com `#` são os do [histórico de erros](documentos/ERROS.md).
 ### No projeto
 - O projeto passa a morar no GitHub, com versões anteriores, histórico de erros e plano das próximas.
 - `ferramentas/versao.py` abre e confere cada versão: número, texto deste arquivo, erros e testes têm que bater.
-- Os testes rodam sozinhos a cada envio, e cada etiqueta nova gera um pacote para baixar.
+- Os testes rodam sozinhos a cada envio, e um botão no GitHub lança a versão nova.
 
 ## [3.0.1] 30/12/2026: o V entende melhor o dia a dia
 

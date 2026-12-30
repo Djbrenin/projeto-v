@@ -24,4 +24,4 @@ Se você está passando mal agora, não escreva aqui: ligue **192**. Sofrimento 
 
 ## Versões com suporte
 
-Só a mais nova recebe correções. Todas estão em [Releases](https://github.com/Djbrenin/projeto-v/releases).
+Só a mais nova recebe correções. Todas estão no [arquivo das versões](https://github.com/Djbrenin/projeto-v/tree/versoes).

@@ -12,24 +12,19 @@ O iPhone só instala um app da web que tenha endereço. O **Pages** é a parte d
 
 1. Abra https://github.com/Djbrenin/projeto-v/settings/pages.
 2. Em **Build and deployment**, na opção **Source**, escolha **GitHub Actions**.
-3. À esquerda, clique em **Environments** e depois em **github-pages**. Se não existir, clique em **New environment** e use exatamente esse nome.
-4. Em **Deployment branches and tags**, escolha **Selected branches and tags**.
-5. Clique em **Add deployment branch or tag rule**, deixe o tipo **Branch**, escreva `main` e confirme (se já existir, pule).
-6. Repita com o tipo **Tag** e escreva `v*`. Sem isso, o GitHub recusa a publicação feita por etiqueta.
 
-Fontes: [criar um site no Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site) e [ambientes de publicação](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments).
+Fonte: [configurar o Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
-## 2. Publicar
+## 2. Lançar
 
-1. Abra https://github.com/Djbrenin/projeto-v/actions e, à esquerda, clique em **Publicar o app**.
+1. Abra [Actions, Lançar versão](https://github.com/Djbrenin/projeto-v/actions/workflows/lancar.yml).
 2. Clique em **Run workflow**, deixe `main` e confirme.
 
-O robô roda todos os testes antes. Pode passar de uma hora.
+O robô testa o app, cria a página de cada versão em **Releases** e publica o app.
 
-- **Bolinha verde:** publicou. O endereço é `https://djbrenin.github.io/projeto-v/`.
+- **Bolinha verde:** deu certo. O endereço é `https://djbrenin.github.io/projeto-v/`.
 - **Bolinha vermelha:** algo falhou e **nada mudou** no app publicado. Copie o nome do passo que falhou e peça ajuda ao Claude.
-
-Depois disso, cada versão nova é publicada sozinha.
+- **Pages ainda desligado:** as versões são criadas, e a parte de publicar é pulada.
 
 ## 3. Instalar no iPhone
 
@@ -61,4 +56,4 @@ O iPhone guarda os dados separados para cada endereço. O app no endereço novo 
 
 ## Usar outro lugar em vez do Pages
 
-A pasta de dentro do `projeto-v-app.zip`, que está em cada [versão](https://github.com/Djbrenin/projeto-v/releases), é o app pronto. Dá para colocar em qualquer hospedagem com `https`.
+A pasta de dentro do `projeto-v-app.zip`, que está no [arquivo das versões](https://github.com/Djbrenin/projeto-v/tree/versoes), é o app pronto. Dá para colocar em qualquer hospedagem com `https`.
