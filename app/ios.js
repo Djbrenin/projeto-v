@@ -50,7 +50,7 @@ doc.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('but
 const olho=new MutationObserver(camadas);
 function camadas(){const n=abertas(),raiz=$('#raiz');
   if(n.s===ant.s&&n.f===ant.f&&(!raiz||raiz.inert===!!(n.f||n.s))){arruma();return}
-  R.classList.toggle('camada',!!(n.s||n.f));if(raiz)raiz.inert=!!(n.f||n.s);if(n.f)n.f.inert=!!n.s;const b=$('body>.avi');if(b)b.inert=!!(n.f||n.s);
+  R.classList.toggle('camada',!!(n.s||n.f));if(raiz)raiz.inert=!!(n.f||n.s);if(n.f)n.f.inert=!!n.s;
   if(n.s&&n.s!==ant.s){olho.observe(n.s,{attributes:true,attributeFilter:['class']});const w=$('[role=dialog]',n.s),h=w&&$('h2',w);if(w&&!w.hasAttribute('aria-label'))w.setAttribute('aria-label',h?h.textContent:'Painel');enfeita(n.s)}
   else if(!n.s&&(ant.s||ant.f!==n.f)){const at=doc.activeElement;/* o foco não pode ficar perdido no corpo da página */
     if(!at||at===doc.body){let alvo=null;if(n.f&&n.f!==ant.f)alvo=ant.f&&$('.leg h2',n.f)||$('h2',n.f);else if(clicou&&clicou.isConnected&&clicou.offsetParent)alvo=clicou;else alvo=n.f?$('h2',n.f):$('#m');
@@ -73,16 +73,17 @@ function voltou(){if(pend){clearTimeout(pend);pend=0;guarda=!!(history.state&&hi
   const{f,s}=abertas();if(s)$('.pega',s).click();else if(f){const v=$('[data-vt]',f);if(v&&v.offsetParent)v.click();else{const b=$('.top .ico[data-a]',f)||$('[data-a=fim]',f);if(b)b.click()}}
   setTimeout(sinc,0)}
 
-/* ---------- avisos discretos, um por vez, acima da barra de abas ---------- */
+/* ---------- avisos discretos, um por vez, dentro da página Hoje (#avi) ---------- */
 const fila={};let barra=null,passou=false;
 const livre=()=>{const a=abertas();return!!(A&&A.S().perfil&&$('#raiz')&&!a.f&&!a.s&&!kb&&!A.ocupado())};
 function avisa(id,o){fila[id]=o;arruma()}
-function tira(id){delete fila[id];if(barra&&barra.dataset.id===id){barra.remove();barra=null;R.style.removeProperty('--avi')}}
-function arruma(){if(barra&&!barra.isConnected)barra=null;const id=['versao','backup','inst'].find(k=>fila[k]);
-  if(barra&&(barra.dataset.id!==id||A.ocupado())){barra.remove();barra=null;R.style.removeProperty('--avi')}
-  if(barra||!id||!livre())return;const o=fila[id];barra=doc.createElement('aside');barra.className='avi';barra.dataset.id=id;barra.setAttribute('aria-label','Aviso do app');
-  const p=doc.createElement('p');p.textContent=o.t;const c=doc.createElement('div');for(const[r,f,s]of o.b){const b=doc.createElement('button');b.type='button';b.className=s?'lk':'btn sml';b.textContent=r;b.onclick=()=>{tira(id);f()};c.append(b)}
-  barra.append(p,c);doc.body.append(barra);R.style.setProperty('--avi',barra.offsetHeight+8+'px');if(!passou){passou=true;anuncia(o.t)}}
+function tira(id){delete fila[id];if(barra&&barra.dataset.id===id)some()}
+function some(){const l=barra.parentElement;barra.remove();barra=null;if(l)l.hidden=true}
+function arruma(){if(barra&&!barra.isConnected)barra=null;const id=['versao','backup','inst'].find(k=>fila[k]),lugar=$('#avi');
+  if(barra&&(barra.dataset.id!==id||A.ocupado()))some();
+  if(barra||!id||!lugar||!livre())return;const o=fila[id];barra=doc.createElement('aside');barra.className='avi';barra.dataset.id=id;barra.setAttribute('aria-label','Aviso do app');
+  const p=doc.createElement('p');p.textContent=o.t;const c=doc.createElement('div');for(const[r,f,s]of o.b){const b=doc.createElement('button');b.type='button';b.className=s?'lk':'btn sec sml';b.textContent=r;b.onclick=()=>{tira(id);f()};c.append(b)}
+  barra.append(p,c);lugar.append(barra);lugar.hidden=false;if(!passou){passou=true;anuncia(o.t)}}
 
 /* ---------- instalar na Tela de Início ---------- */
 const PASSOS_INST=['Toque em <b>Compartilhar</b>, o quadrado com a seta para cima. Se ele não aparecer, toque antes no botão de menu da página, ao lado do endereço.','Role a lista e toque em <b>Adicionar à Tela de Início</b>. Não achou? Vá até o fim da lista, toque em <b>Editar Ações</b> e adicione.','Deixe ligada a opção de <b>abrir como app</b> e toque em <b>Adicionar</b>.','Abra pelo ícone novo uma vez com internet. Depois ele funciona no modo avião.'];
@@ -185,5 +186,5 @@ function liga(x){A=x;if(temHist){try{history.scrollRestoration='manual';if(histo
   doc.addEventListener('visibilitychange',()=>{if(!doc.hidden)volta();else try{if(fala_)fala_.cancel()}catch(e){}});
   setTimeout(()=>{ligaSW();abertura();if(A.S().perfil){firma();relembra()}},300);
   setTimeout(()=>{if(A.S().perfil){vejaBackup();vejaInstalar()}},5000)}
-return{liga,ajuda,anuncia,congelou,fala,bluetooth,entrega:compartilha,lembra,saude,acesa,nativo,instalado,atualiza,procura,get sw(){return sw},_:{aplicaLetra,mede,eventos,safari,abertas,arruma,vejaInstalar,vejaBackup}}
+return{liga,arruma,ajuda,anuncia,congelou,fala,bluetooth,entrega:compartilha,lembra,saude,acesa,nativo,instalado,atualiza,procura,get sw(){return sw},_:{aplicaLetra,mede,eventos,safari,abertas,arruma,vejaInstalar,vejaBackup}}
 })();
