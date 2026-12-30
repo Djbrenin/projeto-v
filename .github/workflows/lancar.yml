@@ -51,10 +51,30 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 ferramentas/versao.py lanca arquivo-das-versoes
 
+  pages:
+    name: Ver se o Pages está ligado
+    needs: versoes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pages: read
+    outputs:
+      tipo: ${{ steps.ver.outputs.tipo }}
+    steps:
+      - id: ver
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tipo=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null) || tipo=desligado
+          echo "tipo=$tipo" >> "$GITHUB_OUTPUT"
+          if [ "$tipo" != workflow ]; then
+            echo "::notice::As versões foram criadas, mas o app não foi publicado: falta ligar o Pages. Em Settings, Pages, na opção Source, escolha GitHub Actions. Depois rode este botão de novo."
+          fi
+
   montar:
     name: Montar o app para o Pages
-    needs: versoes
-    if: github.event.repository.has_pages
+    needs: pages
+    if: needs.pages.outputs.tipo == 'workflow'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

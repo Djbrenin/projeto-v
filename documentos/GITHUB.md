@@ -24,7 +24,7 @@ O robô testa o app, cria a página de cada versão em **Releases** e publica o 
 
 - **Bolinha verde:** deu certo. O endereço é `https://djbrenin.github.io/projeto-v/`.
 - **Bolinha vermelha:** algo falhou e **nada mudou** no app publicado. Copie o nome do passo que falhou e peça ajuda ao Claude.
-- **Pages ainda desligado:** as versões são criadas, e a parte de publicar é pulada.
+- **Pages ainda desligado:** as versões são criadas, a parte de publicar é pulada, e um aviso diz o que falta. Ligue e rode de novo: as versões prontas não se repetem.
 
 ## 3. Instalar no iPhone
 
