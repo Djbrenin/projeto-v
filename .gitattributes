@@ -12,3 +12,4 @@ app/malha.js linguist-generated -diff
 app/thumbs.js linguist-generated -diff
 app/ia_base.js linguist-generated
 app/alim.js linguist-generated
+*.jpg binary
