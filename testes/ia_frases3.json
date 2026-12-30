@@ -16,7 +16,7 @@
  {"f":"o que você sabe sobre mim?","s":"mem","tem":"[Bb]rócolis|[Aa]gachamento"},
  {"f":"esquece que eu não gosto de brócolis","s":"mem","a":"esquece:evita:brocolis"},
  {"f":"voltei a comer carne","s":"veg","a":"perfil:dieta=tudo"},
- {"c":["não gosto de feijão"],"f":"sim","a":"mem:evita:feijao"},
+ {"c":["não gosto de feijão"],"f":"o que você lembra?","tem":"feijão"},
  {"c":["lembra que eu treino com meu irmão"],"f":"o que você lembra?","s":"mem","tem":"[Bb]rócolis|[Aa]gachamento"}
 ],
 "registra":[

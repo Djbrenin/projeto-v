@@ -24,7 +24,7 @@ function idsDaSessao(S,k){
   const p=S.perfil,[nome,xs]=ROTINAS[p.local][p.dias][k%p.dias],nat=nativos(p);
   return{nome,ids:xs.map(x=>trocado(S,doPlano(p,x),nat)).filter((x,i,a)=>a.indexOf(x)===i)};
 }
-function sessao(S,k,opt){
+function sessao(S,k,opt){if(opt&&opt.casa)S={...S,perfil:{...S.perfil,local:'casa'}};/* só hoje, em casa */
   const p=S.perfil,sem=S.plano.semana,{nome,ids}=idsDaSessao(S,k),rec=opt&&opt.recupera;
   const ex=ids.map(id=>{const e=EXI[id];
     let n=nSeries(p.nivel,sem,e),rir=rirAlvo(p.nivel,sem);if(rec){n=Math.max(1,n-1);rir=Math.min(4,rir+1)}
