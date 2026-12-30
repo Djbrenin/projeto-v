@@ -13,10 +13,10 @@ O esbuild é opcional: sem ele a entrega sai igual, só que uns 35 KB maior. Par
 """
 import base64,shutil,os,re,sys,hashlib,zipfile,subprocess
 from caminhos import APP,FONTES,ICONES,ENTREGA,RAIZ,principal,le,grava
-import arte,abertura
+import abertura
 b=lambda p:base64.b64encode(p.read_bytes()).decode()
 ff=''.join(f"@font-face{{font-family:'{n}';font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{b(FONTES/(f+'.woff2'))}) format('woff2')}}\n" for n,w,f in(('Barlow',500,'b500'),('Barlow',600,'b600'),('Saira Condensed',500,'s500'),('Saira Condensed',600,'s600')))
-css=le(APP/'style.css').replace('/*FONTES*/',ff).replace('/*ARTE*/',arte.css)
+css=le(APP/'style.css').replace('/*FONTES*/',ff)
 # a ordem é a de carregamento; precisa ser a mesma de app/index.html e a lista de app/sw.js
 JS=['body.js','engine.js','poses.js','poses_vida.js','poses_alo.js','alim.js','data.js','logic.js','nutri.js','escala.js','along.js','guia.js','ia_base.js','ia.js','ia_faz.js','ios.js','app.js','malha.js','thumbs.js']
 # entram dentro de app.js, no marcador /*TELAS*/
