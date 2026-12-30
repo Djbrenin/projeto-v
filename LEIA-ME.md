@@ -40,4 +40,4 @@ Para pôr no iPhone, siga `app/LEIA-ME.txt`, que também vai dentro do zip.
 
 ## Agentes
 
-Abra esta pasta no Claude Code e chame pelo nome, por exemplo: "use o agente testes para conferir a tela de água". São oito: coordenador, organizador, ia, visual, testes, bugs, desempenho e ios.
+Abra esta pasta no Claude Code e chame pelo nome, por exemplo: "use o agente testes para conferir a tela de água". São nove: coordenador, organizador, git, ia, visual, testes, bugs, desempenho e ios.
