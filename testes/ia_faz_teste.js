@@ -42,3 +42,10 @@ if(require.main!==module)return;
 if(arg==='frases'){nota(F3,'120 pedidos',1);process.exit()}if(arg==='nova'){nota(F3N,'guardados',1);process.exit()}
 if(arg&&arg!=='rapido'){let l=process.argv.slice(2),s;if(/^s=/.test(l[0]))s=l.shift().slice(2);const S=pessoa(s),cv={};for(const m of l){const r=fala(S,cv,m,AG);console.log('>',m,'\n  ',r.id,r.certeza,r.acoes.map(a=>txt(a).join('+')+(a.conf?'':'!')+` "${a.rot}"`).join(' | '),r.ops.length?'ops:'+JSON.stringify(r.ops):'','\n  ',r.t);if(r.cartao)console.log('   CARTÃO',r.cartao.t,JSON.stringify(r.cartao.l),r.cartao.nota||'');if(r.plano)console.log(r.plano.map(x=>`   ${x.h||''} ${x.t}: ${x.s||''}`).join('\n'));if(r.lista)console.log('   LISTA',r.lista.join('; '))}process.exit()}
 nota(F3,'120 pedidos',1);
+let falhas=0;const cobra=(ok,m)=>{if(!ok){falhas++;if(falhas<60)console.log('FALHOU:',m)}return ok};
+/* 1. sugestão nunca vem vazia, e tocar nela responde sobre aquilo */
+{let n=0;const fr=['qual a capital da frança','não sei o que quero','acordo às cinco','me fala do tempo','coisa estranha isso aí','quero um negócio novo','xyz abc',...['ia_dev','ia_frases','ia_frases2'].flatMap(f=>Object.values(require('./'+f+'.json')).filter(Array.isArray).flat().map(x=>x.f))];
+for(const s of['comum','usado','treino'])for(const f of fr){const cv={},r=IA.responde(pessoa(s),f,AG,cv);for(const o of r.ops){n++;cobra(typeof o==='string'&&o.trim().length>1,`sugestão vazia em "${f}": ${JSON.stringify(r.ops)}`)}cobra(r.acoes.every(a=>a.rot&&a.rot.trim()),`botão vazio em "${f}"`);for(const o of IA.sugestoes(pessoa(s),AG,cv))cobra(typeof o==='string'&&o.trim().length>1,'sugestão vazia depois de "'+f+'"')}
+for(const t of IAB.trechos)if(!/^[xs]$/.test(t.g)&&!t.id.startsWith('e-')){const r=IA.responde(pessoa(),t.t,AG,{});cobra(r.id===t.id||r.id==='s-dor',`tocar em "${t.t}" respondeu ${r.id}, não ${t.id}`)}
+console.log('sugestões conferidas:',n)}
+console.log(falhas?falhas+' FALHA(S)':'PASSOU');process.exit(falhas?1:0);

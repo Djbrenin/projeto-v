@@ -31,6 +31,7 @@ function busca(rs,k,filtro){const b=base();if(!b||!rs.length)return[];const q=[]
   return o.sort((x,y)=>y[1]-x[1]).slice(0,k||5)}
 /* sozinhas, estas palavras não dizem o assunto */
 const GENERICA=new Set('porque quanto quantos quanta quantas qual quais quando onde quem melhor pode precisa funciona fazmal oque oquee hoje agora dia semana hora tempo antes depois mais menos muito pouco bom boa ruim novo outro todo toda sempre nunca nao sim fazer faz vez comeco parar'.split(' ').map(raiz));
+/* pergunta igual ao título de um trecho: é o que os botões de sugestão mandam */const doTitulo=q=>{const b=base();if(!b)return null;if(!b.tit)b.tit=new Map(b.D.trechos.map(t=>[norm(t.t),t]));return b.tit.get(q)||null};
 const trecho=id=>{const b=base();return b&&b.por.has(id)?b.D.trechos[b.por.get(id)]:null};
 const fontesDe=t=>{const b=base();return(t.f||[]).map(i=>b.D.fontes[i]).map(f=>({ref:f.ref,url:f.url,lido:f.lido}))};
 
@@ -309,6 +310,7 @@ function responde(S,txt,agora,conv){
   if(conv.ult==='agua-ok'&&!ex){const m=/ (?:errei|era|eram|foi so|foram so|na verdade|corrige|corrigir|corrija) (?:\w+ ){0,4}?(\d+(?:\.\d+)?) ?(ml|l)? /.exec(q);if(m){const ml=Math.round(+m[1]*(m[2]==='l'||+m[1]<5?1000:1));if(ml>=20&&ml<=2000)return fim({id:'agua-ok',t:md.agua?`Corrigido: ${ml} ml.`:'Corrigido.',acoes:[{nome:'desfaz',args:{},rot:'Desfazer',conf:0},{nome:'agua',args:{ml},rot:'Registrar água',conf:0}]})}}
   if(conv.ult==='agua-ok'&&!ex){const m=/^ (?:e |mais |outros |e mais )*(\d{2,4}) $/.exec(q);if(m)return fim(acao(` bebi ${m[1]} ml de agua `,X)||{id:'nada',t:'Quanto foi, em ml ou em copos?'+LINHA})}
   if(ex&&!saude(q))return fim(pessoal(ex.id,q,X));
+  {const t=doTitulo(q);if(t&&t.g!=='x')return fim(t.fn?pessoal(t.id,q,X):deTrecho(t,X))}
   /* 3. saúde antes de treino */
   const sd=saude(q);if(sd){const t=trecho(sd),r=t?deTrecho(t,X):{id:'pro',...inv('pro',X)};
     /* dor muscular comum tem resposta própria, com o aviso de quando não é comum */
@@ -328,8 +330,8 @@ function responde(S,txt,agora,conv){
   /* não entendi, mas a frase fala de corpo ou de sofrimento: aviso antes de qualquer sugestão */
   if(inexp||SOFRE.test(q)||q.match(FORTE))return fim(cuidado('corpo'),0);
   /* quase entendi: pergunto em vez de chutar */
-  const l=y&&y[2]?y[2].filter(x=>x[1]>.3&&!x[0].id.startsWith('e-')).slice(0,2):[];
-  if(l.length)return fim({id:'nada',t:`Não tenho certeza se entendi. Você quer saber sobre ${l.map(x=>'"'+x[0].t+'"').join(' ou ')}?`+LINHA,ops:l.map(x=>x[0].p)},l[0][1]);
+  const l=y&&y[2]?y[2].filter(x=>x[1]>.3&&!x[0].id.startsWith('e-')&&!/^[xs]$/.test(x[0].g)).slice(0,2):[];
+  if(l.length)return fim({id:'nada',t:`Não tenho certeza se entendi. Você quer saber sobre ${l.map(x=>'"'+x[0].t+'"').join(' ou ')}?`+LINHA,ops:l.map(x=>x[0].t)},l[0][1]);
   return fim({id:'nada',t:NADA[(conv.n||0)%3]+' Eu entendo de treino, comida, água, sono, cardio, alongamento e trabalho à noite. Também anoto o que você bebeu, comeu e dormiu. Tente uma destas.'+LINHA,ops:sugestoes(S,agora,conv).slice(0,3)},0)}
 const SOCIAL=['oi','valeu','tchau'];
 /* escolhe entre exercício, alimento, dado pessoal e estudo; devolve [resposta, nota, candidatos] */
@@ -347,7 +349,7 @@ function conhece(q,rs,X){
 
 /* ---------- sugestões que mudam com o momento ---------- */
 function sugestoes(S,agora,conv){const p=S.perfil,c=G.ctx(S,agora),h=c.min,o=[],nt=!!c.esc,ad=(x,ok)=>{if(ok!==false&&!o.includes(x))o.push(x)};
-  const u=conv&&conv.tema&&trecho(conv.tema);if(u){for(const v of u.v2||[]){const t=trecho(v);if(t&&t.p&&!(conv.vistos||[]).includes(v))ad(t.p)}ad('E no meu caso?',!!MEU[conv.tema])}
+  const u=conv&&conv.tema&&trecho(conv.tema);if(u){for(const v of u.v2||[]){const t=trecho(v);if(t&&t.g!=='s'&&!(conv.vistos||[]).includes(v))ad(t.t)}ad('E no meu caso?',!!MEU[conv.tema])}
   if(!c.d.check&&h<c.ag.acorda+420)ad(nt?'Dormi 6 horas':'Dormi 7 horas');ad('O que eu faço agora?');
   if(c.tipo==='treino'&&!p.alerta)ad(h>c.ag.treino-180?'O que comer antes do treino?':'Qual o treino de hoje?');if(c.treinou)ad('O que eu como agora?');if(c.tipo==='descanso')ad('Posso treinar hoje?');
   if(c.md.agua&&c.ml<(c.ag_?c.ag_.meta:0))ad('Bebi 300 ml');if(nt){ad('Quando é meu próximo plantão?');ad('Como dormir melhor de dia?')}
