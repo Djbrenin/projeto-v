@@ -23,7 +23,7 @@ function tHoje(m,manter){
   ms.push(anel('tr',c.nSem/p.dias*100,c.nSem+' de '+p.dias,'treinos','ir-treino','#45dcf2',IC.treino));if(ms.length<4)ms.push(anel('sono',sono/8*100,sono?sono+' h':'– –','sono','checkin','#b9a8ff',IC.recup));
   if(ms.length<4)ms.push(anel('cardio',L.cardioSemana(S,agora)/1.5,inteiro(L.cardioSemana(S,agora))+' min','cardio','ir-cardio','#ff9c8f',IC.cardio));
   const foco=S.guia&&S.guia.foco&&G.FOCO[S.guia.foco]&&G.foco(S.guia.foco,p),pose=poseHoje(c);
-  m.innerHTML=`<div class="col two"><section class="topo"><div class="salao">${RADAR}<div class="stage"></div><div class="nome"><h2>${esc(p.nome)}</h2><p>${L.titulo(nv.n)}</p></div>
+  m.innerHTML=`<div class="col two"><section class="topo"><div class="salao">${RADAR}<div class="stage"></div><div class="nome"><h2${p.nome.length>13?' class="lo"':''}>${esc(p.nome)}</h2><p>${L.titulo(nv.n)}</p></div>
     <button class="nv" data-a="explica" data-k="nivel"><b>Nível ${nv.n}</b><i style="--v:${nv.xp/nv.de*100}%"></i><small>${nv.xp} de ${nv.de} XP</small></button>
     <div class="lado e">${slot('forca')}${slot('resist')}${slot('const_')}</div><div class="lado d">${slot('vital',1)}${slot('recup',1)}<button class="slot v" data-a="checkin"><span class="n">${v?v.v:'– –'}</span><span>${v?'Vida':'Medir vida'}</span><i style="--v:${v?v.v:0}%"></i></button></div>
     <div class="mapa" role="group" aria-label="Vista do corpo">${[[0,'Raio X'],[1,'Músculos'],[2,'Semana']].map(x=>`<button data-a="mapa" data-v="${x[0]}" aria-pressed="${modoAv===x[0]}">${x[1]}</button>`).join('')}</div></div>
