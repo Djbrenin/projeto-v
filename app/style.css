@@ -2,6 +2,8 @@
 /*ARTE*/
 @property --v{syntax:'<percentage>';inherits:true;initial-value:0%}
 @property --q{syntax:'<number>';inherits:true;initial-value:0}
+/* medidas: espaço, canto, letra e tempo. Valor solto só com motivo escrito ao lado */
+:root{--e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:24px;--e6:32px;--r1:10px;--r2:16px;--r3:24px;--t1:13px;--t2:15px;--t3:16px;--t4:18px;--t5:21px;--t6:26px;--t7:34px;--ja:.12s;--vem:.32s}
 :root{color-scheme:dark;--bg:#04090b;--win:#071219;--win2:#0b1c24;--line:#3b5c69;--ivory:#dff6fb;--mut:#86aab6;--hot:#ff5644;--sand:#ff9c8f;--mint:#45dcf2;--dim:#1d3843;--gold:#45dcf2;--agua:#58b6ff;--ouro:#ffc772;--lil:#b9a8ff;--verde:#8fe0a8;--sv:cubic-bezier(.22,.8,.24,1);
  --d:'Saira Condensed','Bahnschrift','DIN Condensed','Roboto Condensed',sans-serif;--b:'Barlow','Segoe UI',system-ui,-apple-system,sans-serif;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--kb:0px;--avi:0px;
  --scan:repeating-linear-gradient(0deg,#0b161a 0 2px,#050b0d 2px 5px);--seg:repeating-linear-gradient(90deg,#000 0 calc(var(--s,10%) - 2px),#0000 calc(var(--s,10%) - 2px) var(--s,10%))}
