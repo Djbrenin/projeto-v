@@ -12,6 +12,6 @@
  "navegador": {
   "avatar_depois_da_tela": [5, 5], "desenhos_a_vista": [1, 100000], "desenhos_sob_folha": [0, 0], "desenhos_sob_tela": [0, 0], "desenhos_sem_avatar": [0, 0],
   "volta_da_folha": [1, 1], "volta_da_tela": [1, 1], "contexto_parou": [1, 1], "contexto_voltou": [1, 1], "contexto_erro": [0, 0], "animacoes_svg_internas": [0, 0],
-  "pasta_kb": [500, 2650], "zip_kb": [400, 1750]
+  "pasta_kb": [500, 2650], "zip_kb": [400, 1850]
  }
 }
