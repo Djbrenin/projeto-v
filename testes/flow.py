@@ -9,7 +9,7 @@ with segura(errs),servidor() as sv,sync_playwright() as p:
     b=p.chromium.launch(args=GL)
     cx=b.new_context(viewport={'width':W,'height':Hh},has_touch=True,locale='pt-BR',timezone_id='America/Sao_Paulo'); pg=cx.new_page()
     ouve(pg,errs)
-    semente='''{"v":1,"perfil":{"nome":"Ana","idade":25,"altura":176,"peso":72.5,"sexo":"m","objetivo":"massa","nivel":"ini","dias":3,"local":"academia","treinoH":"18:00","acorda":"07:00","dorme":"23:00","rotina":"sentado","clima":"quente","dieta":"tudo","evita":[],"criado":1}}'''
+    semente='''{"v":1,"perfil":{"nome":"Bruno","idade":25,"altura":176,"peso":72.5,"sexo":"m","objetivo":"massa","nivel":"ini","dias":3,"local":"academia","treinoH":"18:00","acorda":"07:00","dorme":"23:00","rotina":"sentado","clima":"quente","dieta":"tudo","evita":[],"criado":1}}'''
     semeia(cx,semente)
     pg.set_default_timeout(8000); pg.goto(sv.url); pg.wait_for_timeout(700)
     pg.click('main [data-a=comeca]'); grab(pg,'checkin'); pg.click('text=Salvar check-in'); pg.wait_for_timeout(600); grab(pg,'treino1')
@@ -37,7 +37,7 @@ with segura(errs),servidor() as sv,sync_playwright() as p:
     pg.click('[data-aba=evolucao]'); grab(pg,'evo',True)
     pg.click('header .fc'); grab(pg,'pulseira'); pg.wait_for_timeout(300); pg.click('.sheet .pega'); pg.click('[data-a=ajustes]'); grab(pg,'ajustes')
     # offline
-    pg.wait_for_timeout(500); sw=pg.evaluate("navigator.serviceWorker.ready.then(r=>!!r.active)"); print('sw',sw); confere(sw,'o service worker não ficou ativo'); cx.set_offline(True); sv.parar(); pg.reload(); pg.wait_for_timeout(1200); n=pg.inner_text('.nome h2'); print('offline ok:',n); confere('Ana' in n,'sem internet o app não abriu'); grab(pg,'offline')
+    pg.wait_for_timeout(500); sw=pg.evaluate("navigator.serviceWorker.ready.then(r=>!!r.active)"); print('sw',sw); confere(sw,'o service worker não ficou ativo'); cx.set_offline(True); sv.parar(); pg.reload(); pg.wait_for_timeout(1200); n=pg.inner_text('.nome h2'); print('offline ok:',n); confere('Bruno' in n,'sem internet o app não abriu'); grab(pg,'offline')
     b.close()
 sheet(['treino1','descanso','serie2','fim'],'f1.png',4); sheet(['checkin','sem carga','trocar','cardio on','pulseira','ajustes','exs','offline'],'f2.png',4); sheet(['status2','ficha','treino'],'f3.png',3); sheet(['cardio','evo'],'f4.png',2)
 fim()

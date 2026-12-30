@@ -1,3 +1,92 @@
+# Rodada 3: mais bonito, mais fluido, V que faz, e casa no GitHub
+
+Escrito pelo coordenador em 30/12/2026, sobre `29a2ee2`, com fotos em 390x844 e 1366x768 e 40 dias de dados de exemplo. **[M]** = medi. **[V]** = vi na foto. Os números de linha são desse commit.
+
+Pedido do dono: "use o agente coordenador para deixar mais bonito e fluido e melhore a ia V para ser um assistente mais prestativo e crie um agente para o git e GitHub".
+
+Ordem: commit zero (feito) → `visual`, `ia` e `git` ao mesmo tempo → coordenador junta e confere. Cópias: `/projeto/w/visual`, `/projeto/w/ia3`, `/projeto/w/git`.
+
+## R3.0 Commit zero (já está no main)
+- `app/toque.js` (vazio, colado em `app.js` antes de `telas.js`): do visual. `app/ia_faz.js` (`window.IAF`, contas puras, carrega depois de `ia.js`): da ia. As listas de `build.py`, `index.html` e `sw.js` já batem: **ninguém mexe nelas**.
+- `S.mem`: o que o V lembra. Padrão em `L.novo()`, limpeza em `junta()` (`limpa()` recebe o que já passou por ela), vai no backup, some em Apagar tudo. Item: `{id,k,v,t,ts,ate}`; `k` é `evita`, `gosto`, `tempo`, `equip`, `dia` ou `nota`; `t` é a frase que a pessoa lê (até 80 letras, sempre com `esc()`); `ate` vazio = sempre; `ts` não se repete; até 40.
+- `data-a="explica" data-k="chave"` já chama `explicaV(chave)`, em `telas_ia.js`.
+
+## R3.1 Donos
+| Arquivo | Dono |
+|---|---|
+| `app/style.css` até o bloco `/* IA */`, `toque.js`, `app.js`, `telas.js`, `telas_noite.js`, `ferramentas/arte.py`; em `ios.js`, só `avisa()`; em `engine.js`, só o que o item 5 pedir | visual |
+| `ia.js`, `ia_faz.js`, `ia_base.js` (gerado), `telas_ia.js`, `guia.js`, `logic.js`, `nutri.js`, `escala.js`, `pesquisa/`, `ferramentas/ia_base.py`, bloco `/* IA */` do CSS; em `app.js`, só a função `comeca()` | ia |
+| `README.md`, `LEIA-ME.md`, `CONTRIBUINDO.md`, `LICENCAS.md`, `.github/`, `.gitattributes`, `.gitignore`, `agentes/git.md`, `.claude/agents/git.md`, `ferramentas/confere_envio.py`, `ferramentas/conferencia/fotos_readme.py` | git |
+| `agentes/PLANO.md`, `documentos/`, `testes/rodar.py`, tetos, ramo `main`, etiquetas | coordenador |
+
+Testes: cada um cria os seus (`visual_*`, `ia_*`) e diz no relatório a linha para `rodar.py`. Tela que mudou de propósito: quem mudou acerta o seletor do teste antigo em commit `[teste]`, com o motivo. **Nunca** afrouxar uma conferência. Fora disso, vale a regra do `[fora]`.
+
+## R3.2 Contrato entre visual e ia
+1. **Ficam com o mesmo nome e os mesmos parâmetros:** `abre(html,cls)` (devolve `.dentro`), `fecha()`, `tela(html,wide)`, `sai()`, `vai(aba,manter)`, `redesenha()`, `toast(m,desf)`, `reage(id,ms)`, `orbe(cls,t)`, `diz(el,t,grave)`, `conf()`, `painelV(txt)`, `iaAjustes()`, `refeicao(r,its)`, `podeEsforco(tipo,segue)`, `corre()`, `painel()`, `conclui()`, `proximo()`, `trocar()`. `redesenha()` continua síncrona.
+2. **Seletores de que a ia e os testes dependem:** `.sheet`, `.sheet.vai`, `.pega`, `.dentro`, `.full`, `.salao`, `.toast`, `.avi`, `#m`, `#sub`, `#pn`, `#kg`, `#rp`, `#rir`, `#rota`, `nav [data-aba]`, `.bv` e todos os `data-a`.
+3. **Variáveis em `:root` (visual cria no primeiro commit):** espaço `--e1..--e6` (4, 8, 12, 16, 24, 32 px), canto `--r1..--r3` (10, 16, 24 px), letra `--t1..--t7`, tempo `--ja` (120 ms) e `--vem` (320 ms), curva `--sv`. A ia usa com reserva: `var(--e3,12px)`.
+4. **Lista de Ajustes:** o visual cria `.linha` (`<button class="linha"><span><b>Título</b><small>detalhe</small></span></button>`). `iaAjustes()` devolve zero ou mais `.linha`, sempre com "O que o V lembra"; o visual só escolhe onde ela entra.
+5. **V durante treino e cardio:** o visual põe o botão do V (`data-a="v"`, 44 px) em `cab()` nas duas telas. A conversa abre como folha por cima. Com `S.atual` ou `CD`, a ia oferece ações do treino e nunca troca a aba nem fecha a tela cheia.
+6. **Números que se explicam:** o visual põe `data-a="explica" data-k` nos números hoje sem explicação. Chaves, lista fechada: `agua kcal prot carbo gord fibra fv peso vida nivel xp volume rir semana carga e1rm fcmax zona cardio fcrep forca resist const vital recup`. A ia cria `IA.explica(S,k,agora)` → `{t,fontes,acoes}` com o valor da pessoa e de onde ele saiu. Os atributos continuam em `data-a="atr"`.
+7. **Treino com hora para acabar:** `comeca(o)`, com `o.min` opcional; recebe também um botão da tela, então só olha `o&&o.min>0`. `L.sessao(S,k,{recupera,min})` corta isolados antes de compostos.
+8. **Conversa:** HTML e CSS de `telas_ia.js` são da ia. O visual entrega a folha com arrasto e a passagem do orbe da barra para o topo da conversa (`.iat .orbe`), sem mexer em `.ias` com teclado aberto.
+9. **Orçamento de tamanho [M]:** o zip tem 1838 de 1850 KB e a pasta 2584 de 2650. Sobram **12 KB no zip para todos**: ia até +9, visual até +3 (tire CSS e texto que não servem mais). Fotos do README ficam fora de `app/`.
+
+## R3.3 Agente visual, em ordem de impacto
+Metas gerais: resposta ao toque em até 100 ms; só `transform` e `opacity`; gesto interrompível; com "reduzir movimento", troca na hora; nenhum teto de `desempenho_tetos.json` sobe; escuro, ciano, janela de status e Saira continuam; avatar neutro; `movimento` e `mov_ex` passam.
+
+1. **Série em andamento.** "Concluir série" nasce fora da tela em todo aparelho **[M]**: 902 a 955 px em uma tela de 844; 862 em 640; 922 a 976 em 932. A pessoa rola a cada série, e o app rola de volta sozinho. *Pronto:* em 360x640, 375x667, 390x844 e 430x932, carga, repetições, reserva e o botão visíveis sem rolar, botão preso ao pé, acima da área segura; ao concluir, nada rola e o descanso ocupa o mesmo lugar. A dica e o aquecimento recolhem depois da primeira série.
+2. **Hoje, primeira dobra.** O aviso de cópia (610 a 727 px **[V]**) cobre "Ver revisão" (611 a 665 **[M]**) e aparece em todas as abas. Os anéis de água, comida, proteína e treino (739 a 863) nascem embaixo da barra (778). O cartão do V começa em 486, por cima da janela de status, que vai até 524. *Pronto:* em 390x844, os quatro anéis e o botão do V inteiros acima da barra; aviso dentro da página, só em Hoje, sem cobrir nada; zero sobreposição em `telas.py`.
+3. **Tudo é caixa igual.** Mesma moldura, mesmo brilho, mesmo traço em cima para tudo. Evolução tem 6 caixas, 3359 px e 386 palavras; Alongar, 3440 px; Nutrição, 2519 px, dos quais 719 são "Como eu calculei" **[M]**. *Pronto:* uma moldura por tela, só no principal; o resto é título, linha e espaço. Evolução até 2000 px, com 5 treinos e "Ver todos"; Nutrição até 1500, com o cálculo recolhido; Alongar até 1800; até 200 palavras à vista por aba.
+4. **Movimento que não segue o dedo.** A folha só arrasta pela alça, fecha por distância fixa (90 px) e ignora a velocidade; fechar uma tela cheia apaga em 0 ms **[M]**; `redesenha()` recria a tela (o elemento não é o mesmo depois do toque **[M]**), então anel, barra e número pulam; `conta()` parte sempre de zero. `left`, `width` e `height` são animados em `style.css` 156, 243 e 248. *Pronto, em `toque.js`:* folha arrasta pela alça e pelo conteúdo quando ele está no topo, fecha por distância (30% da altura) ou velocidade (0,5 px/ms) e termina na velocidade do dedo; dá para pegar de novo no meio; tela cheia entra e sai em até 320 ms e volta com arrasto da borda onde o sistema não faz isso; da lista ao exercício, a miniatura vira o palco; água de 0,3 para 0,6 L conta de 0,3 a 0,6 e o anel acompanha; zero animação de layout no CSS. `testes/visual_toque.py` confere cada um.
+5. **Exercício.** Os quatro botões (pausa, Frente, Lado, Costas) ficam em cima do avatar, tapam a cabeça no leg press e a barra no supino **[V]**, e têm 43 px **[M]**. *Pronto:* fila única abaixo do palco, 44 px, vista atual marcada; nada sobre o corpo em nenhum exercício de `todos.py`; trocar de vista gira a câmera, sem corte.
+6. **Ajustes.** Cinco botões cinza iguais, caixas de marcar quadradas, e o botão mais forte da tela é "Fechar" **[V]**. *Pronto:* lista em grupos (Você, V, Dados, Ajuda) com `.linha` e chaves de ligar; sem botão Fechar no pé; "Apagar todos os dados" sozinho no fim.
+7. **Nutrição.** Cinco barras vazias e "Mire em X kcal e Y g de proteína" quatro vezes **[V]**. O avatar parado repete a cena de Hoje. *Pronto:* a próxima refeição em destaque, com a meta dela; as outras em uma linha; energia e proteína grandes, o resto recolhido; água à mão, sem rolar.
+8. **Medida solta.** 29 tamanhos de letra e 22 cantos no CSS **[M]**. *Pronto:* até 8 tamanhos (fora os números grandes) e 3 cantos mais o círculo, vindos de `:root`.
+9. **Computador (1366x768).** A barra de celular flutua no meio e cobre a Rota, os anéis e a comida **[V]**. *Pronto:* de 1000 px para cima, barra na lateral; nada coberto.
+
+**Ouse em dois pontos, só nesses:** (a) durante o treino, o músculo alvo do avatar acende um pouco a cada série feita e o anel do descanso nasce em volta do palco; (b) o orbe do V é uma presença só: sai da barra, vira o topo da conversa e volta. Todo o resto fica mais simples do que está.
+
+Se faltar fôlego, a ordem acima é a ordem de corte. Itens 1 a 4 não são opcionais.
+
+## R3.4 Agente ia
+O que já funciona: água, café, sono, energia, descanso, peso de hoje, refeição com itens da tabela (abre a tela preenchida), prato montado, busca em 275 trechos, urgência. O que falta, com a resposta de hoje **[M]**:
+
+1. **Sugestões vazias (defeito).** `ia.js`, ramo "quase entendi": `ops:l.map(x=>x[0].p)`, e nenhum trecho da base tem `p`. Todo "não tenho certeza" mostra dois botões em branco. Consertar primeiro, com teste que reprova sugestão vazia.
+2. **Não lembra nada.** "não gosto de leite" responde "Me sinto mal com meu corpo?". "sou vegetariano", "tenho alergia a amendoim": não entende. *Fazer:* gravar em `S.mem` (ou em `evita` e `dieta` do perfil, quando existir lá), dizer "Vou lembrar" com Desfazer, usar em prato, troca de exercício e tamanho do treino, e a tela "O que o V lembra", com apagar um e apagar tudo. "O que você sabe sobre mim?" responde por lá.
+3. **Não registra o que passou.** "corri 30 minutos": "ainda não consigo". "fiz supino 3 séries de 10 com 40 kg": texto genérico. "treinei peito ontem": aviso de passar mal. "ontem pesei 80": não entende. *Fazer:* treino (séries, carga, repetições; durante o treino, entra na série atual; fora dele, treino avulso, que só avança o plano se a pessoa disser que era o do dia), cardio (minutos e intensidade; sem intensidade, pergunta), peso e refeição com data de hoje, ontem ou dia da semana.
+4. **Não corrige.** "foram 3 ovos", "apaga o almoço": não entende. *Fazer:* corrigir e apagar o último registro ou o citado, mostrando antes e depois.
+5. **Não muda o plano.** "troca o supino por outro" só lista; "3 dias por semana", "treinar às 7", "acordo às 5", "minha escala é 12x36": manda para o perfil ou não entende. *Fazer:* cartão "de → para" com um botão, em `mudaPerfil(campos)`, com as mesmas regras de `criar()` (volta `plano.idx` a 0 só se mudar dias ou local). Só `dias local treinoH acorda dorme dieta evita clima rotina escala`. Idade, sexo, altura, objetivo e saúde continuam na tela do perfil.
+6. **Não planeja.** "monta meu dia" e "monta minha semana" caem em "pouco tempo"; "lista de compras" é genérica. *Fazer:* dia inteiro (treino, refeições com pratos que servem para a pessoa, água, sono) e semana, com "Usar este plano" refeição por refeição; lista de compras somada desses pratos, com copiar.
+7. **Não acompanha.** "como estou indo" responde só zeros. "por que minha meta é 2,5 litros" e "por que 110 g": não entende. *Fazer:* resumo com 3 fatos comparados com a semana anterior, 1 ajuste e 1 próximo passo; `IA.explica` para todas as chaves do contrato; depois de cada registro, um próximo passo útil, no máximo um; na volta, retomar o que ficou combinado.
+8. **Não ajuda no meio do treino.** "próximo exercício", "descanso de 2 minutos", "fiz 12": não entende ou dá aula. *Fazer:* concluir série, começar e ajustar descanso, próximo, trocar por falta de aparelho, encurtar para caber no tempo.
+9. **Responde genérico quando falta um dado.** Perguntar uma coisa só ("Qual a carga?"), com botões, lembrar o que já foi dito e desistir com educação depois de duas tentativas. "o que você consegue fazer" mostra 6 exemplos que dão para tocar.
+
+**Regras.** Tudo que grava mostra o cartão "Entendi isto" (o que, quanto, quando). Um toque salva; o Desfazer vem depois. Água e café continuam gravando direto. Pergunta, hipótese e terceira pessoa nunca gravam. Alimento fora da tabela não recebe número inventado: registra pelos grupos do prato ou pede o rótulo. O aviso 192 e 188 do "não entendi" continua, em linha própria e menor, fora do texto.
+
+**Segurança que não pode piorar.** 192 e 188 fixos no topo; urgência antes de tudo; menor de 18 sem conta; `N.modo` em toda resposta nova, inclusive cartão, plano, lista de compras e explicação; `podeEsforco()` antes de treino e cardio; a IA nunca chama `zera`, `restaura` nem `liberado`. `S.mem` não guarda saúde, remédio, corpo nem humor: passa antes por `G.urgente`, `G.risco` e `IA.saude`. Não são gosto: "não gosto de mim", "não gosto de comer", "não quero comer mais nada", "comi amendoim e minha garganta fechou" (192). `S.mem` não vai para o Claude.
+
+*Pronto:* antes de programar, escrever `testes/ia_frases3.json` com 120 pedidos de assistente (20 com várias mensagens), rodar uma vez e anotar a nota; no fim, 90% ou mais, com as provas antigas iguais ou melhores e urgência, inocentes, saúde e indireto em 100% onde hoje são 100%. Cada gravação tem teste de gravar, desfazer e estado igual ao de antes. 95% das respostas em até 20 ms de dia. `ia_teste`, `ia_tela`, `test_guia`, `test_noite`, `perfis`, `bugs_saude` e `juncao` passam.
+
+## R3.5 Agente git
+Nada é enviado: a conta do dono não está ligada. Sem `git push`, sem criar repositório.
+
+1. **Definição** em `agentes/git.md` e `.claude/agents/git.md` (igual, com cabeçalho), e nove agentes no `LEIA-ME.md`: ramos curtos, commit em português, etiqueta, conferência antes de enviar, o que fazer com pedido de mudança, nunca reescrever o que já foi enviado.
+2. **Repositório.** Apagar com `git branch -d` os ramos já juntados (`bugs desempenho ia ios testes`), nunca com `-D`. Não reescrever histórico: há cópias em uso. Dizer o tamanho e o que mais pesa (24 MB; `dados/avatar/low.npz`, 9,4 MB). Versões `vMAIOR.MENOR.CONSERTO`, com a regra escrita; quem põe a etiqueta é o coordenador.
+3. **`.gitattributes`:** texto em LF, `png woff2 npz xls` binários, gerados (`malha.js thumbs.js ia_base.js alim.js`) marcados como gerados.
+4. **`README.md`** em português: o que é, para quem, fotos, como abrir, pôr no iPhone, aviso de saúde, limites, créditos. As fotos saem de `fotos_readme.py` (estado de exemplo, sem dado real) para `documentos/fotos/`; faça o roteiro e fotos provisórias: refaço depois de juntar o visual. `LEIA-ME.md` segue como guia de quem programa.
+5. **`CONTRIBUINDO.md`** e modelos de problema (defeito, ideia, erro de saúde) e de pedido de mudança. Pedir que ninguém cole backup nem dado de saúde.
+6. **`LICENCAS.md`:** MakeHuman (CC0), Barlow e Saira Condensed (OFL), TACO (tabela e `taco-api`, em separado), Capacitor, esbuild, Playwright, estudos citados. O que não der para confirmar fica como "não confirmado". A licença do projeto é do dono: explicar em linguagem simples o que muda com MIT, GPL, "sem uso comercial" e nenhuma. Não criar `LICENSE`.
+7. **GitHub Actions.** `testes.yml`: construir, rápidos em todo envio e navegador em pedido de mudança. `pages.yml`: publica `entrega/projeto-v/` só com etiqueta `v*` ou à mão, depois dos testes, porque o app se atualiza sozinho no aparelho das pessoas. Permissão mínima, sem segredo, versões das ações conferidas na página delas. Provar que o app abre em subpasta (`/projeto-v/`), com modo avião.
+8. **`confere_envio.py`:** procura chave, senha, e-mail, telefone, caminho de computador, backup do app e arquivo acima de 20 MB, nos arquivos e no histórico. Nomes próprios vêm de `.envio-local.txt`, fora do git: a lista não pode virar o vazamento. Sai com erro se achar. Já sei de um caso: `testes/flow.py` e `v1.py` usavam um nome próprio, com idade, altura e peso ao lado; o nome saiu neste commit, mas segue no histórico. Diga as opções, não aplique.
+
+## R3.6 Junção e aceite
+Ordem: `git` → `visual` → `ia3`, com `--no-ff`. Depois de cada uma: `rodar.py rapido` e `frame flow telas`. No fim: `rodar.py tudo`, fotos do README, `documentos/`, linhas em `rodar.py`, etiqueta. Aceite: todos os testes passam, tetos iguais, fotos de antes e depois lado a lado, nenhum bug A ou B aberto.
+
+**Riscos.** (1) `app.js` tem um dono e a ia mora colada nele: nome igual em `telas_ia.js` e `toque.js` quebra a construção; prefixos: `tq` no visual, `ia` na ia. `const` usada antes da linha em que nasce dá erro ao abrir: em `toque.js`, prefira `function`. (2) Arrastar a folha pelo conteúdo briga com a rolagem da conversa e com o girar do avatar: só assume quando o conteúdo está no topo e o movimento é para baixo. (3) `redesenha()` sem recriar a tela pode deixar botão com dado velho: atualize só anel, barra e número, e recrie o resto. (4) Registro por conversa mexe em experiência, nível e carga sugerida: use `L.xpTreino` e confira `sugere` depois. (5) O endereço do Pages guarda os dados separado do endereço atual: quem já usa precisa levar um backup. (6) Dado de saúde em texto livre: `S.mem` só guarda o que entendeu, não a frase. (7) iPhone real, quadros por segundo e bateria não se medem aqui: dizer isso no relatório. (8) Limite de uso da conta: commits pequenos e cedo, para nada se perder.
+
+---
+
 # Plano de trabalho dos agentes do Projeto V
 
 Escrito pelo coordenador em 29/12/2026, lendo `/projeto/app` (só leitura).

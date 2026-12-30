@@ -25,6 +25,9 @@ function fazIA(a){const g=a.args||{};if(a.nome==='desfaz')return desfazIA()?'fei
   if(ACAO_IA[a.nome]){const u=ACAO_IA[a.nome](g);if(u)IAD.push(u);return u?'gravou':'nada'}
   if(a.nome==='refeicao'){fecha();refeicao(g.r,g.its)}else if(a.nome==='comeca'){fecha();comeca()}else if(a.nome==='alonga'){fecha();DESTINO[g.r]()}else if(a.nome==='cardio'){fecha();cardio(g.modo)}else if(a.nome==='ex'){fecha();if(EXI[g.id])ficha(g.id)}else if(a.nome==='abre')abreIA(g.a,g.v);return'foi'}
 
+/* data-a="explica" data-k="...": as chaves estão em agentes/PLANO.md, rodada 3 */
+function explicaV(k){painelV('explica '+String(k||''))}
+
 /* ---- a tela ---- */
 const quando=f=>{const t=f.length;return t+(t===1?' fonte':' fontes')};
 const htmlFontes=(f,regra)=>f&&f.length?`<details class="iaf"><summary>${quando(f)}${regra?' e regra prática':''}</summary><ul>${f.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.ref)}</a> <span>${esc(x.lido)}</span></li>`).join('')}</ul>${regra?'<p>Uma parte da resposta é regra prática do app, não resultado de estudo.</p>':''}</details>`:regra?'<p class="iar">Regra prática do app, não resultado de estudo.</p>':'';

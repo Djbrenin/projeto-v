@@ -5,7 +5,7 @@
    2. O app segue abrindo a versão em uso até a pessoa tocar em Atualizar. Nunca mistura arquivos de duas versões.
    3. Se o iPhone apagar parte do que foi guardado, conserta pela internet; sem internet, avisa. */
 const V='projetov-VERSAO';
-const ARQ=['./','index.html','style.css','body.js','engine.js','poses.js','poses_vida.js','poses_alo.js','alim.js','data.js','logic.js','nutri.js','escala.js','along.js','guia.js','ia_base.js','ia.js','ios.js','app.js','malha.js','thumbs.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const ARQ=['./','index.html','style.css','body.js','engine.js','poses.js','poses_vida.js','poses_alo.js','alim.js','data.js','logic.js','nutri.js','escala.js','along.js','guia.js','ia_base.js','ia.js','ia_faz.js','ios.js','app.js','malha.js','thumbs.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 const SOMAS={/*SOMAS*/};
 const MARCA='em-uso';/* esta entrada, com a lista de arquivos, diz qual versão está em uso */
 const nosso=k=>/^(projetov|forja)-/.test(k),url=u=>new URL(u,self.registration.scope).href;

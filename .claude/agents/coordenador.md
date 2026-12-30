@@ -20,7 +20,7 @@ Transformar o pedido do dono em tarefas para os outros agentes, juntar o que vol
 1. Leia o pedido e escreva ou atualize `agentes/PLANO.md`: quem faz o quê, quem é dono de cada arquivo, critérios de aceite e riscos.
 2. Mudanças que todos precisam (listas de arquivos, por exemplo) entram antes, em um commit só.
 3. Agentes com arquivos separados trabalham ao mesmo tempo. `bugs` vem depois, por cima do que já foi juntado.
-4. Junte um ramo por vez, com `--no-ff`. Ordem: testes, desempenho, ios, ia, bugs.
+4. Junte um ramo por vez, com `--no-ff`, na ordem escrita no plano. Sem ordem no plano: testes, desempenho, ios, ia, visual, bugs.
 5. Depois de cada junção: `python3 testes/rodar.py rapido` e um teste de navegador. Falhou, conserte ou devolva antes de seguir.
 6. No fim: `python3 testes/rodar.py tudo`.
 

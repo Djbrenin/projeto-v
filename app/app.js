@@ -7,7 +7,7 @@ const {fmt,DIA,dkey}=L;
 const EMBUTIDO=(()=>{try{return self!==top}catch(e){return true}})();
 /* ---------- estado ---------- */
 const CH='projetov.v1',CH0='forja.v1';/* CH0: dados da versão antiga, chamada Forja */
-const ehNum=x=>typeof x==='number'&&isFinite(x),ehObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),tem=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),SINAIS=['s1','clin','s3'];/* SINAIS: respostas do perfil que pedem liberação médica */
+const ehNum=x=>typeof x==='number'&&isFinite(x),ehObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),tem=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),SINAIS=['s1','clin','s3'],MEMO=['evita','gosto','tempo','equip','dia','nota'];/* MEMO: tipos de lembrança do V; saúde não entra *//* SINAIS: respostas do perfil que pedem liberação médica */
 const CHC='projetov.copia.';/* CHC + horário: texto original, guardado antes de qualquer gravação quando não deu para ler tudo */
 let S=L.novo(),perdeu=0,semCopia=null;
 {let t=null,d=null;try{t=localStorage.getItem(CH)||localStorage.getItem(CH0)}catch(e){}
@@ -31,6 +31,8 @@ function junta(d){
   o.corpo=lista(d.corpo,c=>nr(c.ts)==null||nr(c.kg)==null?null:{...c,ts:nr(c.ts),kg:nr(c.kg)});o.fcr=lista(d.fcr,c=>nr(c.ts)==null||nr(c.bpm)==null?null:{...c,ts:nr(c.ts),bpm:nr(c.bpm)});
   o.along=lista(d.along,r=>nr(r.ts)==null||nr(r.min)==null?null:{...r,ts:nr(r.ts),min:nr(r.min),rot:String(r.rot||''),mus:Object.fromEntries(Object.entries(ehObj(r.mus)?r.mus:{}).filter(e=>tem(MUSCULOS,e[0])&&ehNum(e[1])))});
   o.meus=lista(d.meus,a=>typeof a.id!=='string'||!/^m[a-z0-9]+$/.test(a.id)||nr(a.k)==null?null:{...a,n:String(a.n||'Alimento'),m:String(a.m||'1 porção'),g:nr(a.g,0),gr:'meu',meu:1,tem:[],an:'',k:nr(a.k),p:nr(a.p,0),c:nr(a.c,0),l:nr(a.l,0),f:nr(a.f,0)});
+  /* o que o V lembra: até 40 itens curtos. v: do que se trata (número ou id). ate: quando deixa de valer; vazio = sempre */
+  o.mem=lista(d.mem,x=>typeof x.id!=='string'||!MEMO.includes(x.k)||typeof x.t!=='string'||!x.t.trim()||nr(x.ts)==null?null:{id:x.id.slice(0,24),k:x.k,v:ehNum(x.v)?x.v:typeof x.v==='string'?x.v.slice(0,40):null,t:x.t.trim().slice(0,80),ts:nr(x.ts),ate:nr(x.ate,null)}).slice(-40);
   o.diario={};for(const[k,v]of Object.entries(mapa(d.diario))){if(v==null)continue;if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!ehObj(v)){perdeu++;continue}const y=o.diario[k]={...v},c=y.check;
     if(c!=null){const q=ehObj(c)?{...c,sono:lim(c.sono,0,24),dor:int(c.dor,0,3),energia:int(c.energia,0,5)}:{};if(q.sono!=null&&q.dor>=0&&q.energia>=0)y.check=q;else{delete y.check;perdeu++}}
     if('agua'in y)y.agua=lista(y.agua,a=>nr(a.t)==null||nr(a.ml)==null?null:{...a,t:nr(a.t),ml:nr(a.ml)});if('nt'in y)y.nt=mapa(y.nt);
@@ -366,6 +368,7 @@ function folhaCopia(){const k=copias().pop(),t=k?localStorage.getItem(k):semCopi
   w.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;if(x==='c')leva(t,'Texto original copiado.');else if(x==='a')conf('Apagar esta cópia?','O texto original com defeito sai deste aparelho. O que o app já mostra continua como está.','Apagar',()=>{localStorage.removeItem(k);toast('Cópia apagada.')});else{r.prefs.iaNuvem=false;/* consentimento não volta por recuperação */S=une(L.novo(),S,r);salva();fecha();sai();if(S.perfil){casca();vai('hoje')}else criar();toast(`Recuperado: ${ficou}.`)}})}
 /* ---------- ações ---------- */
 const A={
+  explica:b=>explicaV(b.dataset.k),/* número da tela: o V explica de onde ele saiu */
   pulseira,ajustes,'ler-saude':()=>IOS.saude(),volta(){sai();vai(aba,true)},ex:b=>{if(folha)return;ficha(b.dataset.id)},'ir-treino':()=>vai('treino'),'ir-cardio':()=>vai('cardio'),checkin:()=>checkin(),comeca,retoma:corre,
   liberado(){S.perfil.alerta=false;S.perfil.alertaVisto=true;salva();redesenha()},v:()=>painelV(),'v-acao'(b){const a=b.dataset.act,v=b.dataset.v;fecha();if(DESTINO[a])DESTINO[a](v);else if(A[a])A[a](b)},porque(b){const p=b.nextElementSibling;p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)},
   'agua-folha':aguaFolha,escala:()=>{fecha();telaEscala()},'cfg-escala':()=>cfgEscala(),'bebi-cafe':()=>bebeCafe(),'agua-desfaz':desfazAgua,'agua-outro'(){if($('#fag')){$('#fag').hidden=false;$('#mlx').focus()}else{aguaFolha();$('#fag').hidden=false;$('#mlx').focus()}},bebi(b){fecha();bebe(+b.dataset.v);redesenha()},refeicao:b=>refeicao(b.dataset.v),completar:()=>completar(),perfil(){fecha();criar(true)},ciencia:b=>ciencia(b.dataset&&b.dataset.v),lembretes,revisao:()=>revisao(),'ir-alongar':()=>vai('alongar'),'ir-nutri':()=>vai('nutri'),'ir-evolucao':()=>vai('evolucao'),

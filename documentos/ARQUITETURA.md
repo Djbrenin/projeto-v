@@ -17,10 +17,11 @@ O app é uma página só, sem framework. Os arquivos carregam nesta ordem e cada
 | `along.js` | `Z`, `ALO`, `AL` | rotinas de alongamento |
 | `guia.js` | `G` | o V: `ctx`, `rota`, `proximo`, `semana`, `pergunta` |
 | `ia_base.js`, `ia.js` | `IAB`, `IA` | base de estudos da conversa (gerada por `ferramentas/ia_base.py`) e a IA do V, que roda no aparelho |
+| `ia_faz.js` | `IAF` | registro por conversa, mudança de plano e o que o V lembra: só contas |
 | `ios.js` | `IOS` | atualização, instalação, som, teclado, gesto de voltar, lembrete de cópia e ponte com o aplicativo nativo |
 | `app.js` | `PV` (depuração) | estado, telas, avatar, pulseira, cardio, backup |
 
-`telas.js`, `telas_noite.js` e `telas_ia.js` não carregam sozinhos: a construção cola os três dentro de `app.js`, no marcador `/*TELAS*/`. Por isso enxergam as funções internas dele.
+`toque.js` (folhas, transições e movimento), `telas.js`, `telas_noite.js` e `telas_ia.js` não carregam sozinhos: a construção cola os quatro dentro de `app.js`, no marcador `/*TELAS*/`. Por isso enxergam as funções internas dele.
 
 ## Quem depende de quem
 
