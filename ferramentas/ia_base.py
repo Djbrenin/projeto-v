@@ -84,8 +84,8 @@ def conversas(fo):
     return o
 JS=r'''global.window=global;const A=process.argv[1];for(const f of['alim','data','logic','nutri','escala','along','guia','ia'])require(A+'/'+f+'.js');
 const tr=JSON.parse(require('fs').readFileSync(0,'utf8')),rz=[],id=new Map(),n=r=>{if(!id.has(r)){id.set(r,rz.length);rz.push(r)}return id.get(r)};
-/* v: as raízes de cada jeito de perguntar. b: as do texto da ficha, que pesam menos. O índice por raiz sai disso, em base(), de ia.js */
-tr.forEach(t=>{t.v=[...t.P,t.t].map(p=>IA.raizes(p)).filter(r=>r.length).map(r=>r.map(n).sort((a,b)=>a-b));if(t.bolsa)t.b=IA.raizes(t.x).map(n);delete t.P;delete t.bolsa});
+/* v: as raízes de cada jeito de perguntar. As do título e do texto das fichas, base() tira na hora, em ia.js; o índice por raiz também */
+tr.forEach(t=>{t.v=t.P.map(p=>IA.raizes(p)).filter(r=>r.length).map(r=>r.map(n).sort((a,b)=>a-b));delete t.P;delete t.bolsa});
 process.stdout.write(JSON.stringify({tr,rz}))'''
 def monta():
     fo,tr=estudos(); tr=conversas(fo)+tr
@@ -99,16 +99,16 @@ def monta():
     r=subprocess.run([shutil.which('node') or 'node','-e',JS,str(APP)],input=json.dumps(tr,ensure_ascii=False),capture_output=True,text=True,encoding='utf-8')
     if r.returncode: sys.exit('o Node falhou: '+r.stderr[-600:])
     d=json.loads(r.stdout); c=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
-    # v e b viram texto curto: raiz mais usada, número menor, em base 36. "a b|c" são dois jeitos de perguntar; depois de # vem b
+    # v vira texto curto: raiz mais usada, número menor, em base 36. "a b|c" são dois jeitos de perguntar
     ch=d['rz']; uso={}
     for x in d['tr']:
-        for l in [*x['v'],x.get('b',[])]:
+        for l in x['v']:
             for y in l: uso[y]=uso.get(y,0)+1
     ordem=sorted(range(len(ch)),key=lambda y:(-uso.get(y,0),y)); pos={y:k for k,y in enumerate(ordem)}
     def b36(n): return '0123456789abcdefghijklmnopqrstuvwxyz'[n] if n<36 else b36(n//36)+b36(n%36)
     junta=lambda l:' '.join(b36(k) for k in sorted(pos[y] for y in l))
     for x in d['tr']:
-        x['v']='|'.join(map(junta,x['v']))+('#'+junta(x.pop('b')) if 'b' in x else ''); x.pop('l',None)   # os limites do estudo ficam na ficha; o app não mostra
+        x['v']='|'.join(dict.fromkeys(map(junta,x['v']))); x.pop('l',None)   # os limites do estudo ficam na ficha; o app não mostra
         if x['id'].startswith('e-'): x.pop('t'); x.pop('id'); x.pop('f')   # ficha de estudo: base(), em ia.js, monta id, título e fonte pela ordem
         if not x.get('regra'): x.pop('regra',None)
         if not x.get('f'): x.pop('f',None)

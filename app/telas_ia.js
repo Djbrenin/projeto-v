@@ -75,7 +75,7 @@ function painelV(txt,pronta){
   /* abertura: histórico, ou o orbe grande com o que mais importa agora */
   if(C.m.length){g.insertAdjacentHTML('beforeend','<button class="lk iali" data-limpa>Limpar conversa</button>');for(const x of C.m){g.insertAdjacentHTML('beforeend',htmlEu(x.q));const b=balao({t:x.t,fontes:x.f,regra:x.g},1);if(x.c)balaoNuvem(b).textContent=x.c}g.insertAdjacentHTML('beforeend','<p class="iad">agora</p>')}else g.insertAdjacentHTML('beforeend',`<div class="iao">${orbe('g',84)}</div>`);
   let a0=null;if(pronta){balao(pronta);C.cv.ult=pronta.id;C.cv.tema=null;C.cv.fontes=pronta.fontes}else if(!txt){a0=$('#pn')&&S.atual?IAF.noTreino(S):IA.abertura(S,Date.now());balao(a0);C.cv.pq=a0.pq;C.cv.ult='agora';C.cv.fontes=[]}
-  sugere(a0&&a0.ops.length?a0.ops:0);status();requestAnimationFrame(()=>{g.scrollTop=g.scrollHeight});
+  sugere(a0&&a0.ops.length?a0.ops:0);status();setTimeout(()=>IA.busca('oi',1),400);/* monta o índice da base antes da primeira pergunta */requestAnimationFrame(()=>{g.scrollTop=g.scrollHeight});
   w.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)return pergunta(b.dataset.q);if(e.target.closest('[data-limpa]')){esqueceIA();conversa();Object.assign(C,CV);CV=C;g.innerHTML='';balao({t:'Conversa apagada. Seus registros de treino, água e comida continuam guardados.',acoes:[],fontes:[]});sugere();status()}});
   $('#vf',w).onsubmit=e=>{e.preventDefault();const i=$('#vt',w),q=i.value.trim();if(!q)return;i.value='';if(toque)i.blur();pergunta(q)};
   if(txt)pergunta(txt)}

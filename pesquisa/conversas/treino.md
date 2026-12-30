@@ -281,7 +281,7 @@ V: tecnica
 
 ## iniciante
 T: Por onde começar
-P: nunca treinei como começo | nunca treinei na vida | sou iniciante | primeiro dia de academia | como começar a treinar | por onde começar na musculação | vergonha de ir na academia | nao sei usar os aparelhos | comecar do zero
+P: nunca treinei como começo | nunca treinei na vida | sou iniciante | primeiro dia de academia | como começar a treinar | por onde começar na musculação | vergonha de ir na academia | nao sei usar os aparelhos | comecar do zero | primeiro dia na academia | nunca treinei na vida
 R: Comece com 2 ou 3 dias de corpo inteiro, poucas séries e cargas que sobram. Nas primeiras semanas o alvo é aprender o movimento e criar o hábito. Ninguém nasce sabendo, e todo mundo lá já foi iniciante. Eu te levo exercício por exercício.
 F: acsm-2026
 X: regra

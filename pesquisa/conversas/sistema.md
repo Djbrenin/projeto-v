@@ -8,11 +8,11 @@ P: qual o proximo passo | o que falta hoje | por onde começo hoje | e agora | o
 
 ## rota
 T: Como fica meu dia?
-P: minha rota de hoje | como fica meu dia | qual minha agenda | meus horarios de hoje | planeja meu dia | me fala o plano do dia | cronograma de hoje | o que ja fiz hoje | meus horarios | que horas é cada coisa | qual a proxima parada | o que tem pra hoje | o que falta fazer hoje | qual a programacao de hoje
+P: minha rota de hoje | como fica meu dia | qual minha agenda | meus horarios de hoje | planeja meu dia | me fala o plano do dia | cronograma de hoje | o que ja fiz hoje | meus horarios | que horas é cada coisa | qual a proxima parada | o que tem pra hoje | o que falta fazer hoje | qual a programacao de hoje | qual a boa de hoje | que horas eu como | que horas é o lanche
 
 ## comer
 T: O que eu como agora?
-P: o que eu como agora | o que comer | sugestao de comida | estou com fome o que como | o que eu janto | o que almoçar | o que comer no cafe da manha | me da uma receita | ideia de lanche | cardapio de hoje | o que tem pra comer
+P: o que eu como agora | o que comer | sugestao de comida | estou com fome o que como | o que eu janto | o que almoçar | o que comer no cafe da manha | me da uma receita | ideia de lanche | cardapio de hoje | o que tem pra comer | qual a proxima refeicao
 
 ## falta
 T: Quanto falta para a meta de hoje?
@@ -42,7 +42,7 @@ T: Em que semana do plano eu estou?
 P: em que semana eu estou | qual meu ciclo | como é meu plano | quantos dias treino por semana | qual minha divisao | quando acaba o ciclo | quando é a semana leve | explica meu plano de treino | quantos dias faltam pro fim do ciclo | quanto falta pra acabar o ciclo | em que fase eu estou
 
 ## semana
-P: como foi minha semana | resumo da semana | quantos treinos fiz essa semana | como estou indo | relatorio semanal | revisao | estou indo bem | quanto treinei esse mes | quantas vezes treinei na semana | quantos dias eu treinei | treinei quantas vezes | to cumprindo o plano
+P: como foi minha semana | resumo da semana | quantos treinos fiz essa semana | como estou indo | relatorio semanal | revisao | estou indo bem | quanto treinei esse mes | quantas vezes treinei na semana | quantos dias eu treinei | treinei quantas vezes | to cumprindo o plano | como fui essa semana | onde eu estou errando | onde estou pecando
 
 ## evolucao
 P: estou evoluindo | minha evolucao | estou ficando mais forte | quanto evolui | meu progresso | minhas cargas subiram | meus recordes | qual meu recorde | meus resultados | quanto eu levantava no comeco | quanto eu ganhei de forca | valeu a pena treinar esses meses
@@ -53,7 +53,7 @@ P: minha carga nao sobe | estagnei na carga | nao evoluo | travado no mesmo peso
 
 ## nivel
 T: Qual é o meu nível?
-P: qual meu nivel | quanto xp eu tenho | quanto falta pro proximo nivel | qual minha classe | meus atributos | qual meu titulo
+P: qual meu nivel | quanto xp eu tenho | quanto falta pro proximo nivel | qual minha classe | meus atributos | qual meu titulo | como funciona a pontuacao | como ganho pontos
 
 ## proteina
 T: Quanta proteína por dia?
