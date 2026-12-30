@@ -4,7 +4,7 @@ Anotações de cada rodada de trabalho, da mais nova para a mais antiga. Para um
 
 ## 30/12/2026, versão 3.1.0
 
-Pedido do dono: enviar tudo ao GitHub, com histórico de erros e versões anteriores, com cara profissional, fácil de entender, dizendo com destaque que é feito com inteligência artificial e sem fins lucrativos.
+Pedido do dono: enviar tudo ao GitHub, com histórico de erros e versões anteriores, com cara profissional, fácil de entender, dizendo com destaque que é feito com inteligência artificial, para aprender, sem fins lucrativos, sem coletar dados, e que é um guia que não substitui nenhum profissional de saúde.
 
 - **Histórico:** a Forja virou o primeiro ponto do git. Cada versão ganhou etiqueta. Antes do primeiro envio, o histórico foi limpo: um nome próprio que aparecia em dois testes antigos virou "Ana", e um caminho de pasta virou `/projeto`. O conteúdo dos arquivos atuais não mudou.
 - **Erros:** `ERROS.md` junta os 45 da rodada de testes e mais 10 achados antes e depois.

@@ -14,7 +14,8 @@ Os números com `#` são os do [histórico de erros](documentos/ERROS.md).
 
 ### No app
 - Ajustes mostra a versão do app e o que mudou nas últimas versões.
-- Os créditos dizem com clareza que o projeto é feito com inteligência artificial e sem fins lucrativos.
+- Nova tela Sobre o projeto: é um guia, não coleta dados, é feito com inteligência artificial, para aprender, e sem fins lucrativos.
+- O aviso de saúde ficou mais claro: o app não substitui nenhum profissional de saúde.
 
 ### No projeto
 - O projeto passa a morar no GitHub, com versões anteriores, histórico de erros e plano das próximas.

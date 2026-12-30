@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="documentos/fotos/capa.jpg" alt="Projeto V: guia de treino, água, alimentação e trabalho noturno, com avatar 3D. Feito com inteligência artificial, sem fins lucrativos." width="100%">
+  <img src="documentos/fotos/capa.jpg" alt="Projeto V: um guia de treino, água, alimentação e trabalho noturno para iPhone, com avatar 3D. Feito com inteligência artificial, sem fins lucrativos, não coleta dados e não substitui nenhum profissional de saúde." width="100%">
 </p>
 
 <p align="center">
@@ -7,16 +7,22 @@
   <a href="https://github.com/Djbrenin/projeto-v/actions/workflows/testes.yml"><img alt="Resultado dos testes" src="https://github.com/Djbrenin/projeto-v/actions/workflows/testes.yml/badge.svg?branch=main"></a>
   <img alt="Feito com inteligência artificial" src="https://img.shields.io/badge/feito_com-intelig%C3%AAncia_artificial-6741d9">
   <img alt="Sem fins lucrativos" src="https://img.shields.io/badge/sem-fins_lucrativos-2b8a3e">
+  <img alt="Não coleta dados" src="https://img.shields.io/badge/n%C3%A3o-coleta_dados-1864ab">
   <img alt="Funciona sem internet" src="https://img.shields.io/badge/funciona-sem_internet-495057">
 </p>
 
 # Projeto V
 
 > [!IMPORTANT]
-> **Este projeto é feito com inteligência artificial e não tem fins lucrativos.**
+> ### Leia antes
 >
-> - **Feito com IA:** o código, os textos, as telas e a organização foram feitos com o Claude, da Anthropic, guiado por uma pessoa, [Djbrenin](https://github.com/Djbrenin). A IA erra: por isso há testes, fontes e um [histórico de erros](documentos/ERROS.md) aberto.
-> - **Sem fins lucrativos:** não tem anúncio, venda nem assinatura, e ninguém ganha dinheiro com ele.
+> | | |
+> |---|---|
+> | **É só um guia** | **Não substitui nenhum profissional de saúde**: médico, nutricionista, psicólogo, fisioterapeuta, enfermeiro ou educador físico. Não faz diagnóstico e não receita. |
+> | **Não coleta dados** | Não há servidor, cadastro nem medição de uso. O que a pessoa registra fica só no aparelho dela. |
+> | **Feito com inteligência artificial** | O código, os textos e as telas foram feitos com o Claude, da Anthropic, guiado por uma pessoa, [Djbrenin](https://github.com/Djbrenin). A IA erra: por isso há testes, fontes e um [histórico de erros](documentos/ERROS.md) aberto. |
+> | **Feito para aprender** | Nasceu para estudar como se constrói um sistema com IA, do começo ao fim. |
+> | **Sem fins lucrativos** | Não tem anúncio, venda nem assinatura. Ninguém ganha dinheiro com ele. |
 >
 > Este projeto não é da Anthropic, e ela não é responsável por ele.
 
@@ -27,7 +33,7 @@
 ## Aviso de saúde
 
 > [!WARNING]
-> O app é um **guia**. Ele **não substitui** médico, nutricionista, fisioterapeuta nem profissional de educação física. Converse com um deles antes de começar, principalmente se você tem doença, lesão, está grávida, toma remédio ou tem menos de 18 anos.
+> Converse com um profissional de saúde antes de começar a treinar ou mudar a alimentação, principalmente se você tem doença, lesão, está grávida, toma remédio ou tem menos de 18 anos. Se o app e o profissional disserem coisas diferentes, **vale o profissional**.
 >
 > Emergência: **192** (SAMU). Sofrimento emocional: **188** (CVV).
 
@@ -49,6 +55,14 @@ As fotos usam uma pessoa inventada.
 | **Trabalho à noite** | Reorganiza sono, comida, café e treino para escalas como 12x36. |
 | **V, o assistente** | Responde, registra o que você conta e muda o plano. Roda dentro do aparelho. |
 | **Base científica** | Mostra os estudos por trás das contas e o quanto de cada um foi lido. |
+
+## Seus dados
+
+- Ficam **só no seu aparelho**. O app não envia nada para ninguém, e funciona sem internet.
+- Se você apagar o app, os registros vão junto. Guarde uma cópia em Ajustes > Backup, de vez em quando.
+- O arquivo de backup tem dados de saúde. Não mande para ninguém.
+- Quem hospeda o endereço do app pode registrar que ele foi aberto, como em qualquer site. Seus registros não passam por lá.
+- Dentro do Claude existe uma ajuda extra, que vem desligada e não funciona no app instalado. Só se a pessoa ligar, a pergunta dela vai para o Claude responder.
 
 ## Como instalar no iPhone
 

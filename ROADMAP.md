@@ -2,7 +2,7 @@
 
 O plano, em ordem. Cada versão tem um tema, e só sai quando tudo em "pronto quando" for verdade. As tarefas estão nas [Issues](https://github.com/Djbrenin/projeto-v/issues), separadas por [versão](https://github.com/Djbrenin/projeto-v/milestones).
 
-Não há data prometida para nenhuma delas.
+O projeto é feito para aprender sobre inteligência artificial e sem fins lucrativos, então nenhuma data é prometida.
 
 ## 3.2.0: no iPhone de verdade
 

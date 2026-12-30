@@ -2,9 +2,10 @@
 
 ## O que o app faz com os dados
 
-- Tudo fica no aparelho da pessoa. Não há servidor, cadastro nem medição de uso.
+- **O app não coleta dados.** Tudo fica no aparelho da pessoa. Não há servidor, cadastro nem medição de uso.
 - O arquivo de backup tem dados de saúde. Ele só sai do aparelho se a pessoa mandar.
 - O código não tem senha nem chave de acesso.
+- Dentro do Claude existe uma ajuda extra, desligada de início e ausente no app instalado. Se a pessoa ligar, a pergunta vai para o Claude; nome, dados de saúde e assuntos graves nunca vão.
 
 ## Achou uma falha?
 
