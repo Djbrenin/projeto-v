@@ -16,7 +16,7 @@ def rico(b,sv,dias=40):
 CENAS={
  'hoje':([["aba","hoje"]],0),'hoje_toda':([["aba","hoje"]],1),'treino':([["aba","treino"]],1),'cardio':([["aba","cardio"]],1),'alongar':([["aba","alongar"]],1),'exercicios':([["aba","exercicios"]],0),'nutri':([["aba","nutri"]],0),'nutri_toda':([["aba","nutri"]],1),'evolucao':([["aba","evolucao"]],1),
  'ajustes':([["ajustes",None,None]],0),'agua':([["agua-folha",None,None]],0),'ficha_supino':([["ex",None,"supino"]],0),'ficha_leg':([["ex",None,"legpress"]],0),'ficha_rdl':([["ex",None,"rdl"]],0),
- 'serie':([["comeca",None,None]],0),'descanso':([["comeca",None,None],["conclui",None,None]],0),'serie2':([["comeca",None,None],["conclui",None,None],["pula-desc",None,None]],0),'conversa':([["v",None,None]],0),'cardio_on':([["cardio","livre",None]],0)}
+ 'serie':([["comeca",None,None]],0),'descanso':([["comeca",None,None],["conclui",None,None]],0),'serie2':([["comeca",None,None],["conclui",None,None],["pula-desc",None,None]],0),'conversa':([["v",None,None]],0),'cardio_on':([["cardio","livre",None]],0),'alongando':([["along-flex",None,None]],0),'refeicao':([["refeicao","lanche",None]],0),'checkin':([["checkin",None,None]],0),'perfil':([["perfil",None,None]],0)}
 def fotografa(q,W,H,so):
     with servidor() as sv,sync_playwright() as pw:
         b=pw.chromium.launch(args=GL); r=rico(b,sv)
