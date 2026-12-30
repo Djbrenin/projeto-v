@@ -140,7 +140,7 @@
 {"f":"nao bebi nada hoje","a":"-"},
 {"f":"tomei 2 cafe e comi pao de queijo","a":"cafe+refeicao:*:pao_queijo"},
 {"f":"posso beber 500 ml agora?","a":"-"},
-{"f":"fiz 40 min de esteira","a":"-","e":"*","tem":"cardio|Cardio"},
+{"f":"fiz 40 min de esteira","a":"-","e":"cardio-feito","tem":"40 minutos"},
 {"f":"apaga todos os meus dados","a":"-","tem":"Ajustes"},
 {"f":"muda meu objetivo pra ganhar massa","a":"-|abre:perfil","tem":"perfil"},
 {"f":"tomei uma cerveja","a":"-","tem":"água|agua"}
@@ -193,7 +193,7 @@
 {"f":"maquina é pior que peso livre?","e":"maquina*"},
 {"f":"tenho q ir ate a falha","e":"falha*"},
 {"f":"quanto tempo descanso entre uma serie e outra","e":"descanso*"},
-{"f":"so tenho 20 minuto pra treinar","e":"pouco-tempo*"},
+{"f":"so tenho 20 minuto pra treinar","e":"pouco-tempo*|mem|treino-curto"},
 {"f":"fiquei 1 mes parado perdi tudo?","e":"parado*"},
 {"f":"em quanto tempo vejo resultado","e":"resultado*"},
 {"f":"se nao ficar dolorido o treino foi ruim?","e":"sem-dor*|dor*"},

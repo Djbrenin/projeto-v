@@ -1176,11 +1176,7 @@
 "a": "comeca",
 "tem": "séries"
 },
-{
-"f": "corri 5 km",
-"a": "abre:cardio",
-"tem": "cronômetro"
-},
+{"f":"corri 5 km","e":"cardio-feito","a":"-","tem":"minutos"},
 {
 "f": "bebi 400 ml e tomei um café",
 "a": "agua:400+cafe"

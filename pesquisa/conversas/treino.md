@@ -56,7 +56,7 @@ V: falha, progressao
 
 ## progressao
 T: Quando subir a carga
-P: quando aumentar o peso | quando subir a carga | como progredir | como evoluir carga | aumentar peso toda semana | progressao de carga | quanto aumentar de peso | subir repeticao ou peso | posso subir o peso hoje | quanto de peso aumentar por semana | aumentei a carga e a tecnica piorou
+P: quando aumentar o peso | quando subir a carga | como progredir | como evoluir carga | aumentar peso toda semana | progressao de carga | quanto aumentar de peso | subir repeticao ou peso | posso subir o peso hoje | quanto de peso aumentar por semana | aumentei a carga e a tecnica piorou | quero um treino mais pesado | quero aumentar a intensidade | meu treino esta facil
 R: Primeiro repetições, depois carga. Quando você fechar o topo da faixa em todas as séries, eu mando subir o menor aumento possível e voltar para o começo da faixa. Subir carga ou repetições deu crescimento parecido em 8 semanas.
 F: plotkin-2022
 X: regra
@@ -281,7 +281,7 @@ V: tecnica
 
 ## iniciante
 T: Por onde começar
-P: nunca treinei como começo | nunca treinei na vida | sou iniciante | primeiro dia de academia | como começar a treinar | por onde começar na musculação | vergonha de ir na academia | nao sei usar os aparelhos | comecar do zero
+P: nunca treinei como começo | nunca treinei na vida | sou iniciante | primeiro dia de academia | como começar a treinar | por onde começar na musculação | vergonha de ir na academia | nao sei usar os aparelhos | comecar do zero | primeiro dia na academia | nunca treinei na vida
 R: Comece com 2 ou 3 dias de corpo inteiro, poucas séries e cargas que sobram. Nas primeiras semanas o alvo é aprender o movimento e criar o hábito. Ninguém nasce sabendo, e todo mundo lá já foi iniciante. Eu te levo exercício por exercício.
 F: acsm-2026
 X: regra
