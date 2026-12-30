@@ -10,7 +10,7 @@ const sess=(S,d,h,f)=>{const s=L.sessao(S,S.plano.idx),t=em(d,h);S.treinos.push(
 /* situações: comum (almoço, água e check-in de hoje), usado (3 semanas), treino (em andamento), mem (já lembra), casa, veg */
 function pessoa(s,x){const S=L.novo();S.perfil={...PF,...(s==='casa'?{local:'casa'}:s==='veg'?{dieta:'veg'}:{}),...x};const n=s==='usado'?21:10;
   for(let d=n;d>0;d--){const k=N.diaDe(S.perfil,em(d,12));S.diario[k]={check:{sono:d%3?7:6,dor:1,energia:4},agua:[{t:em(d,10),ml:1500,k:'a'}],com:{almoco:{t:em(d,12),its:[['arroz',1],['feijao',1],['frango',1]]}}};
-    if(s==='usado'){S.diario[k].com.cafe={t:em(d,8),its:[['pao_frances',1],['ovo',2]]};if([20,18,15,13,11,8,6,4,1].includes(d))sess(S,d,18,40+(21-d)*.5);if([16,9,5,2].includes(d))S.cardio.push({ts:em(d,19),modo:'livre',min:30,mod:30})}else if(d%3===0)sess(S,d,18,30-d)}
+    if(s==='usado'){S.diario[k].com.cafe={t:em(d,8),its:[['pao_frances',1],['ovo',2]]};if([20,18,15,13,11,8,6,4,1].includes(d))sess(S,d,18,40+(21-d)*.5);if([16,9,5,2].includes(d))S.cardio.push({ts:em(d,19),modo:'livre',min:30,mod:30})}else if(d%3===0)sess(S,d,18,45-d)}
   S.corpo=s==='usado'?[20,14,8,3].map(d=>({ts:em(d,7),kg:80.6-d*.03})).concat({ts:em(0,7),kg:80.5}):[{ts:em(9,7),kg:80},{ts:em(2,7),kg:80.3}];
   S.diario[N.diaDe(S.perfil,AG)]={check:{sono:7,dor:1,energia:4},agua:[{t:AG-72e5,ml:800,k:'a'}],com:{almoco:{t:AG-9e6,its:[['arroz',1],['feijao',1],['patinho',1]]}}};
   if(s==='treino'){const t=L.sessao(S,0);t.ini=AG-12e5;t.i=0;t.nome='Superior A';t.ex.forEach(e=>{e.leveSem=false;e.sets=[];e.kg=40;e.r=e.lo;e.dica='';e.aj=''});t.ex[0].sets.push({kg:40,r:10,rir:2});t.rest={t0:AG-6e4,d:150,ate:AG+9e4};t.ult=AG-6e4;S.atual=t}
@@ -25,10 +25,10 @@ function txt(a){const g=a.args||{};switch(a.nome){
   case'cardio-reg':return[`cardio-reg:${g.d||0}:${g.min}:${g.int}`];case'perfil':return Object.entries(g.campos).map(([k,v])=>`perfil:${k}=${Array.isArray(v)?v.join(','):v&&v.tipo||v}`);
   case'mem':return[`mem:${g.item.k}:${g.item.v}`];case'esquece':return['esquece:'+(g.tudo?'*':(g.k||'')+':'+(g.v||''))];case'troca':return[`troca:${g.de}:${g.para}`];
   case'corrige':return[`corrige:${g.tipo}:${g.tipo==='comida'?g.r+':'+Object.entries(g.m||{}).map(([k,v])=>k+'='+v).join(','):g.tipo==='treino'?(g.ex||'')+':'+(g.kg||''):g.min||''}`];
-  case'apaga':return[`apaga:${g.tipo}:${g.r||g.d||0}`];case'serie':return[`serie:${g.r}:${g.kg}`];case'desc':return['desc:'+g.s];case'encurta':return['encurta:'+g.min];case'comeca':return['comeca:'+(g.min||'')];default:return[a.nome]}}
+  case'apaga':return[`apaga:${g.tipo}:${g.r||g.d||0}`];case'serie':return[`serie:${g.r}:${g.kg}`];case'desc':return['desc:'+g.s];case'encurta':return['encurta:'+g.min];case'comeca':return['comeca:'+(g.min||'')];case'varios':return g.l.flatMap(txt);default:return[a.nome]}}
 const NAOGRAVA=new Set(['abre','refeicao','comeca','alonga','cardio','ex','copia','memoria']);
-function acaoCerta(r,e){if(e==null)return true;const l=r.acoes.flatMap(txt),grava=r.acoes.some(a=>!a.conf&&!NAOGRAVA.has(a.nome));
-  return e.split('|').some(op=>op==='-'?!grava:op.split('+').every(x=>{const p=x.split(':');return l.some(y=>{const z=y.split(':');return p.every((w,i)=>w==='*'||w===z[i]||z[i]&&i>=2&&/^(?:comida|refeicao|treino|corrige)$/.test(p[0])&&w.split(',').every(k=>z[i].split(',').some(j=>j===k||!/[=/]/.test(k)&&j.split('=')[0]===k)))})}))}
+function acaoCerta(r,e){if(e==null)return true;const l=[...r.acoes,...(r.plano||[]).map(x=>x.a).filter(Boolean)].flatMap(txt),grava=r.acoes.some(a=>!a.conf&&!NAOGRAVA.has(a.nome));
+  return e.split('|').some(op=>op==='-'?!grava:op.split('+').every(x=>{const p=x.split(':');return l.some(y=>{const z=y.split(':');return p.every((w,i)=>w==='*'||w===z[i]||z[i]&&i>=2&&/^(?:comida|refeicao|treino|corrige|mem|esquece)$/.test(p[0])&&w.split(',').every(k=>z[i].split(',').some(j=>j===k||!/[=/]/.test(k)&&j.split('=')[0]===k)))})}))}
 /* tudo o que a pessoa lê: texto, cartão, plano, lista de compras, botões */
 const tudo=r=>[r.t,...(r.cartao?[r.cartao.t,...r.cartao.l.flat(),r.cartao.nota||'']:[]),...(r.plano||[]).flatMap(x=>[x.h||'',x.t,x.s||'']),...(r.lista||[]),...r.acoes.map(a=>a.rot),...(r.ops||[])].join(' \n ');
 const faz=(S,a,t)=>window.IAF&&IAF.faz?a.nome==='desfaz'?null:IAF.faz(S,a,t):null;

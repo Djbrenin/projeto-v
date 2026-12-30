@@ -88,7 +88,7 @@
  {"f":"faz uma lista de compras pra semana","tem":"[Aa]rroz|[Oo]vo|[Ff]rango","a":"copia"},
  {"c":["monta minha semana"],"f":"e a lista de compras?","a":"copia","tem":"[Aa]rroz|[Oo]vo|[Ff]rango"},
  {"c":["monta meu dia"],"f":"não gostei do jantar, me dá outro","tem":"[Jj]antar","a":"refeicao:jantar|comida:0:jantar"},
- {"f":"o que levo de marmita amanhã?","tem":"marmita|[Aa]lmoço|[Mm]onte"},
+ {"f":"o que levo de marmita amanhã?","tem":"[Mm]armita|[Aa]lmoço|[Mm]onte"},
  {"f":"tô com pouco tempo hoje, me dá um treino de 25 minutos","a":"comeca:25"}
 ],
 "acompanha":[

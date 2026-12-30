@@ -26,10 +26,16 @@ function idsDaSessao(S,k){
 }
 function sessao(S,k,opt){
   const p=S.perfil,sem=S.plano.semana,{nome,ids}=idsDaSessao(S,k),rec=opt&&opt.recupera;
-  return{nome,semana:sem,ciclo:S.plano.ciclo,leve:leve(sem),recupera:!!rec,ex:ids.map(id=>{const e=EXI[id];
+  const ex=ids.map(id=>{const e=EXI[id];
     let n=nSeries(p.nivel,sem,e),rir=rirAlvo(p.nivel,sem);if(rec){n=Math.max(1,n-1);rir=Math.min(4,rir+1)}
-    return{id,n,lo:e.r[0],hi:e.r[1],rir,d:e.d}})};
+    return{id,n,lo:e.r[0],hi:e.r[1],rir,d:e.d}});
+  return{nome,semana:sem,ciclo:S.plano.ciclo,leve:leve(sem),recupera:!!rec,ex:opt&&opt.min>0?cabe(ex,opt.min):ex};
 }
+/* quanto falta de uma lista de exercícios, em minutos: 40 s por série, o descanso e 1 minuto para trocar (regra prática) */
+const feitas=x=>x.sets?x.sets.length:0,minutos=l=>Math.round(l.reduce((a,x)=>{const f=x.n-feitas(x);return f>0?a+f*(40+x.d)+60:a},0)/60);
+/* treino com hora para acabar: tira séries dos isolados, depois os isolados, e só então mexe nos compostos. Não apaga série feita, e sobra pelo menos um exercício */
+function cabe(l,min){const o=l.map(x=>({...x})),comp=x=>EXI[x.id].tipo==='comp'||x.id==='barra_fixa'||x.id==='flexao',tira=(f,ate)=>{for(let i=o.length-1;i>=0&&minutos(o)>min;i--){const x=o[i];if(comp(x)!==f)continue;while(minutos(o)>min&&x.n>Math.max(ate,feitas(x)))x.n--;if(!x.n)o.splice(i,1)}};
+  tira(false,2);tira(false,0);tira(true,2);for(let i=o.length-1;i>0&&minutos(o)>min;i--){const x=o[i];if(feitas(x))x.n=feitas(x);else o.splice(i,1)}tira(true,1);return o.length?o:[{...l[0],n:Math.max(1,feitas(l[0]))}]}
 /* ---- histórico por exercício ---- */
 function hist(S,id,semLeve){const o=[];for(const t of S.treinos){if(semLeve&&(t.leve||t.recupera))continue;for(const x of t.ex)if(x.id===id&&x.sets.length)o.push({ts:t.ts,sets:x.sets,rir:x.rir})}return o.sort((a,b)=>a.ts-b.ts)}
 const e1rm=(e,s,peso)=>{ if(e.tipo==='tempo')return s.r;const c=e.tipo==='corpo'?(peso||70)*(e.id==='barra_fixa'?1:.65)+(s.kg||0):s.kg;return c*(1+Math.min(s.r+Math.min(s.rir==null?2:s.rir,4),30)/30)};
@@ -102,5 +108,5 @@ function leFC(txt){const o=[];for(const l of String(txt).split(/[\n;]+/)){const 
     const br=l.match(/(\d{1,2})\/(\d{1,2})\/(\d{4}),?\s+(\d{1,2}):(\d{2})\D+?(\d{2,3})(?:[.,]\d+)?\s*(?:bpm|\S*\/min)?\s*$/i);if(br){const t=+new Date(+br[3],br[2]-1,+br[1],+br[4],+br[5]);const b=+br[6];if(b>=30&&b<=230)o.push({ts:t,bpm:b});continue}
     const n=l.trim().match(/^(\d{2,3})(?:[.,]\d+)?\s*(?:bpm)?$/i);if(n&&+n[1]>=30&&+n[1]<=230)o.push({ts:null,bpm:+n[1]})}return o}
 const fmt=n=>n==null?'–':(Math.round(n*100)/100).toString().replace('.',',');
-window.L={trocado,trocaSempre,DIA,dkey,novo,NIVEL,SEMANAS,leve,nSeries,rirAlvo,idsDaSessao,sessao,hist,e1rm,melhor,sugere,ajuste,aquece,volume,volumePlano,xpDia,xpTreino,xpCardio,xpAlong,xpTotal,nivelDe,titulo,proxTit,recordes,atributos,vida,fcrBase,descansar,fcmax,ZONAS,zona,intens,cardioSemana,leFC,fmt,arred,incDe,semanasCheias};
+window.L={trocado,trocaSempre,DIA,dkey,novo,NIVEL,SEMANAS,leve,nSeries,rirAlvo,idsDaSessao,sessao,minutos,cabe,hist,e1rm,melhor,sugere,ajuste,aquece,volume,volumePlano,xpDia,xpTreino,xpCardio,xpAlong,xpTotal,nivelDe,titulo,proxTit,recordes,atributos,vida,fcrBase,descansar,fcmax,ZONAS,zona,intens,cardioSemana,leFC,fmt,arred,incDe,semanasCheias};
 })();

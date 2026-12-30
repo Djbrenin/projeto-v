@@ -93,7 +93,8 @@ const T=[
  ['lanche','Fruta e castanhas',[['maca',1,'c'],['caju',1,'p']]],
  ['lanche','Batata-doce, abacate e fruta',[['batata_doce',1,'c'],['abacate',.5],['banana',1]]]
 ];
-const pode=(a,p)=>a&&!(p.evita||[]).some(e=>a.tem.includes(e))&&(p.dieta==='vegan'?!a.an:p.dieta==='veg'?a.an!=='c':true);
+/* p.nao, ou N.fora() na tela: alimentos que a pessoa pediu para não sugerir */
+const pode=(a,p)=>a&&!(p.nao||(window.N.fora?window.N.fora():[])).includes(a.id)&&!(p.evita||[]).some(e=>a.tem.includes(e))&&(p.dieta==='vegan'?!a.an:p.dieta==='veg'?a.an!=='c':true);
 /* escolhe o prato e acerta as porções de proteína e de carboidrato para a meta da refeição */
 const MAXQ={macarrao:1.5,pao_frances:2,pao_int:2,ovo:3,atum:1,amendoim:1,caju:1.5,whey:1,cuscuz:2,batata_doce:2,batata:2.5,mandioca:2,tofu:2,pts:1.5,aveia:2,leite:1.5,leite_soja:2,iogurte:2,tapioca:2,frango:1.5,merluza:1.5,patinho:1.5,moida:1.5,musculo:1.5,lombo:1.5,sardinha:1.5,arroz:2.5,arroz_int:2.5,queijo_minas:2,ricota:2,banana:2,maca:2,lentilha:2,feijao:2};
 const EXTRA={cafe:[['leite',1],['leite_soja',1],['banana',1]],lanche:[['banana',1],['leite',1],['leite_soja',1]],prato:[['azeite',1],['laranja',1],['banana',1]]};

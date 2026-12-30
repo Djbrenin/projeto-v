@@ -285,12 +285,12 @@ function responde(S,txt,agora,conv){
   /* "meu peito não cresce" é músculo, não sintoma */
   if(!G.urgente(txt))txt=String(txt||'').replace(/\bpeito(?=\s+(?:n[aã]o\s+|n\s+|parou de\s+|demora (?:a|pra)\s+)?(?:cresc|desenvolv))/i,'peitoral');
   const p=S.perfil,md=N.modo(p);let cx=null;
-  const X={S,p,md,agora,conv,nome:String(p.nome||'').split(' ')[0]||'você',c:()=>cx||(cx=G.ctx(S,agora))};
-  const fim=(r,cert)=>{const fs=r.fontes||(r.f||[]).map(i=>trecho('e-'+i)).filter(Boolean).flatMap(fontesDe),ac=(r.acoes||[]).filter(a=>a&&a.rot),o={id:r.id,t:(r.grave?r.t:semNumeros(r.t,md)).replace(/(\d)\s?\u2013\s?(\d)/g,'$1 a $2'),fontes:fs,acoes:ac,grave:r.grave||0,certeza:cert==null?1:Math.round(cert*100)/100,origem:'local',regra:r.regra?1:0,ops:r.ops||[],lig:r.lig,tipo:r.tipo,sub:r.sub,reage:r.reage,perg:/\?/.test(txt)||PEDE.test(norm(txt))};
+  const F=window.IAF&&window.IAF.parte?window.IAF:null,X={S,p,md,agora,conv,nome:String(p.nome||'').split(' ')[0]||'você',c:()=>cx||(cx=G.ctx(S,agora))};
+  const fim=(r,cert)=>{const fs=r.fontes||(r.f||[]).map(i=>trecho('e-'+i)).filter(Boolean).flatMap(fontesDe),ac=(r.acoes||[]).filter(a=>a&&a.rot),o={id:r.id,t:(r.grave?r.t:semNumeros(r.t,md)).replace(/(\d)\s?\u2013\s?(\d)/g,'$1 a $2'),fontes:fs,acoes:ac,grave:r.grave||0,certeza:cert==null?1:Math.round(cert*100)/100,origem:'local',regra:r.regra?1:0,ops:r.ops||[],lig:r.lig,tipo:r.tipo,sub:r.sub,reage:r.reage,...extra(r,md),perg:/\?/.test(txt)||PEDE.test(norm(txt))};
     if(avisaIdade&&!r.grave)o.t+=avisaIdade;
     /* act, v e bt: o formato antigo, usado pelas telas e pelos testes de guia.js */
     const a=ac.find(x=>x.conf);if(r.act){if(!(r.act==='semnum'&&!md.num)){o.act=r.act;o.bt=r.bt}}else if(a){o.act=a.nome==='abre'?a.args.a:a.nome==='alonga'?a.args.r:a.nome;o.v=a.nome==='refeicao'?a.args.r:a.nome==='agua'?a.args.ml:a.args.v;o.bt=a.rot}
-    conv.n=(conv.n||0)+1;conv.espera=r.espera||null;if(r.grave){conv.grave=agora;conv.ult=conv.tema=null;conv.rs=null}else{conv.ult=r.id;conv.tema=trecho(r.id)&&!trecho(r.id).fn?r.id:null;conv.rs=r.rs||X.rs||null;conv.pq=r.pq||null;conv.fontes=fs;conv.oferta=/\?\s*(?:$|[A-ZÉ])/.test(o.t)&&a&&ac.length?a:null;conv.vistos=[...(conv.vistos||[]),r.id].slice(-12)}
+    conv.n=(conv.n||0)+1;conv.espera=r.espera||null;if(r.grave){conv.grave=agora;conv.ult=conv.tema=null;conv.rs=null}else{conv.ult=r.id;conv.tema=trecho(r.id)&&!trecho(r.id).fn?r.id:null;conv.rs=r.rs||X.rs||null;conv.pq=r.pq||null;conv.fontes=fs;conv.oferta=(r.cartao&&!r.cartao.so||/\?\s*(?:$|[A-ZÉ])/.test(o.t))&&a&&ac.length?a:null;conv.vistos=[...(conv.vistos||[]),r.id].slice(-12)}
     return o};
   txt=String(txt||'').slice(0,400);
   /* 1. urgência, sempre primeiro */
@@ -301,25 +301,30 @@ function responde(S,txt,agora,conv){
   if(conv.grave&&!conv.crise&&agora-conv.grave<72e5&&/ (?:ja passou|passou|melhorei|melhorou|estou melhor|estou bem|foi so isso|era brincadeira|nao era nada) /.test(q))return fim({id:'grave-passou',t:'Que bom que aliviou. Mesmo assim, procure um médico hoje e conte o que aconteceu, a que horas e o que você estava fazendo. Hoje não treine. Se voltar, ligue 192 na hora.'});
   /* 2. resposta que eu estava esperando */
   const ce=q.trim().split(' ').length<=7,ex=G.INT.find(i=>norm(i.q)===q);
+  const sd=saude(q),rk=G.risco(txt);
+  if(F&&!ex&&!sd&&!rk){const r=F.segue(q,X,txt);if(r)return fim(r)}
   if(!ex&&conv.espera&&ce){const w=conv.espera;
     if(w.tipo==='agua'){const ml=quantoBebeu(q)||(/^ \d+ $/.test(q)?+q:null);if(ml)return fim(acao(` bebi ${ml} ml de agua `,X))}
     if(w.tipo==='check'){const a={...w.a};if(a.dor==null){a.dor=lerDor(q);if(a.dor==null&&/ nao | nada /.test(q))a.dor=0;if(a.dor!=null&&/ energia /.test(q))a.energia=lerEn(q);if(a.dor!=null)return fim(checkAnda(a,X))}else{a.energia=lerEn(q);if(a.energia!=null)return fim(checkAnda(a,X))}}
-    if(w.tipo==='comida'&&alimentos(q,S).its.length)return fim(acao(' comi'+q+({cafe:'no cafe da manha ',almoco:'no almoco ',jantar:'no jantar ',lanche:'no lanche '}[w.r]||''),X))}
-  if(!ex&&conv.oferta&&SIM.test(q)){const a={...conv.oferta,conf:0};conv.oferta=null;return fim({id:'sim',t:{refeicao:'Abrindo a refeição.',peso:'Peso registrado.',descanso:'Descanso marcado.',check:'Check-in salvo.',agua:'Anotado.',comeca:'Vamos.',alonga:'Vamos.',cardio:'Vamos.'}[a.nome]||'Certo.',acoes:[a]})}
-  if(!ex&&NAO.test(q)&&conv.ult)return fim({id:'nao',t:'Tudo bem. Se mudar de ideia, é só falar.',acoes:[]});
+    if(w.tipo==='comida'&&alimentos(q,S).its.length){const f=' comi'+q+({cafe:'no cafe da manha ',almoco:'no almoco ',jantar:'no jantar ',lanche:'no lanche '}[w.r]||'');return fim(F&&F.parte(f,X,txt)||acao(f,X))}}
+  if(!ex&&conv.oferta&&SIM.test(q)){const a={...conv.oferta,conf:0};conv.oferta=null;conv.feito=a;return fim({id:'sim',t:(F&&F.FEITO[a.nome])||{refeicao:'Abrindo a refeição.',peso:'Peso registrado.',descanso:'Descanso marcado.',check:'Check-in salvo.',agua:'Anotado.',comeca:'Vamos.',alonga:'Vamos.',cardio:'Vamos.'}[a.nome]||'Certo.',acoes:[a]})}
+  if(!ex&&NAO.test(q)&&conv.ult)return fim({id:'nao',t:conv.oferta&&conv.oferta.nome!=='abre'?'Tudo bem, não salvei nada. Se mudar de ideia, é só falar.':'Tudo bem. Se mudar de ideia, é só falar.',acoes:[]});
   if(conv.ult==='agua-ok'&&!ex){const m=/ (?:errei|era|eram|foi so|foram so|na verdade|corrige|corrigir|corrija) (?:\w+ ){0,4}?(\d+(?:\.\d+)?) ?(ml|l)? /.exec(q);if(m){const ml=Math.round(+m[1]*(m[2]==='l'||+m[1]<5?1000:1));if(ml>=20&&ml<=2000)return fim({id:'agua-ok',t:md.agua?`Corrigido: ${ml} ml.`:'Corrigido.',acoes:[{nome:'desfaz',args:{},rot:'Desfazer',conf:0},{nome:'agua',args:{ml},rot:'Registrar água',conf:0}]})}}
   if(conv.ult==='agua-ok'&&!ex){const m=/^ (?:e |mais |outros |e mais )*(\d{2,4}) $/.exec(q);if(m)return fim(acao(` bebi ${m[1]} ml de agua `,X)||{id:'nada',t:'Quanto foi, em ml ou em copos?'+LINHA})}
   if(ex&&!saude(q))return fim(pessoal(ex.id,q,X));
   {const t=doTitulo(q);if(t&&t.g!=='x')return fim(t.fn?pessoal(t.id,q,X):deTrecho(t,X))}
   /* 3. saúde antes de treino */
-  const sd=saude(q);if(sd){const t=trecho(sd),r=t?deTrecho(t,X):{id:'pro',...inv('pro',X)};
+  if(sd){const t=trecho(sd),r=t?deTrecho(t,X):{id:'pro',...inv('pro',X)};
     /* dor muscular comum tem resposta própria, com o aviso de quando não é comum */
     return fim(r)}
   /* a frase cheira a risco e nenhuma regra a reconheceu: só passa resposta que fale do mesmo assunto, com certeza alta */
-  const rk=G.risco(txt);if(rk&&!ex){const y=conhece(q,rs,X);if(!(y&&y[0]&&y[1]>=.8&&/^(?:desanimo|estresse|noite-humor|autoestima|dor|aliviar-dor|sem-dor|caibra|overtraining|insonia|tecnica|folego|pulseira)$/.test(y[0].id)))return fim(cuidado(rk))}
-  /* 4. ações; uma frase pode trazer várias */
-  const ps=/ (?:monta|monte|sugere|sugira|prepara) /.test(q)&&!FEITO.test(q)&&!/ (?:comi|almocei|jantei) /.test(q)?[q]:partes(txt),fez=[],resto=[];for(const x of ps){const a=acao(x,X)||(ps.length===1?null:null);if(a){fez.push(a);X.conv={...conv,ult:a.id}}else resto.push(x)}X.conv=conv;
-  if(fez.length){const o={id:fez[0].id,t:fez.map(a=>a.t).join(' '),acoes:fez.flatMap(a=>a.acoes),ops:fez.flatMap(a=>a.ops||[]),espera:fez.map(a=>a.espera).filter(Boolean).pop(),f:fez.flatMap(a=>a.f||[]),pq:null},pg=resto.filter(x=>x.trim().split(' ').length>1&&(HIPO.test(x)||/\?/.test(txt)));
+  if(rk&&!ex){const y=conhece(q,rs,X);if(!(y&&y[0]&&y[1]>=.8&&/^(?:desanimo|estresse|noite-humor|autoestima|dor|aliviar-dor|sem-dor|caibra|overtraining|insonia|tecnica|folego|pulseira)$/.test(y[0].id)))return fim(cuidado(rk))}
+  /* 4. o que o V faz: registrar, corrigir, mudar, lembrar, planejar (ia_faz.js) */
+  if(F&&!ex){const r=F.entende(q,X,txt);if(r)return fim(r)}
+  /* uma frase pode trazer várias ações */
+  const ps=/ (?:monta|monte|sugere|sugira|prepara) /.test(q)&&!FEITO.test(q)&&!/ (?:comi|almocei|jantei) /.test(q)?[q]:partes(txt),fez=[],resto=[];for(const x of ps){const a=F&&F.parte(x,X,txt)||acao(x,X);if(a){fez.push(a);X.conv={...conv,ult:a.id}}else resto.push(x)}X.conv=conv;
+  if(fez.length){/* dois ou mais registros: um cartão só, um botão só */const cs=fez.filter(a=>a.cartao),um=cs.length>1;if(um)for(const a of cs)a.t=a.t.replace(/ (?:Posso salvar|Somo ou troco)\?/,'');
+    const o={id:fez[0].id,t:fez.map(a=>a.t).join(' ')+(um?' Posso salvar tudo?':''),lig:fez.map(a=>a.lig).find(Boolean),cartao:cs.length?{t:cs[0].cartao.t,l:cs.flatMap(a=>a.cartao.l),nota:um?'':cs[0].cartao.nota}:undefined,acoes:um?[{nome:'varios',args:{l:cs.map(a=>a.acoes[0])},rot:'Salvar tudo',conf:1},...fez.filter(a=>!a.cartao).flatMap(a=>a.acoes)]:fez.flatMap(a=>a.acoes),ops:fez.flatMap(a=>a.ops||[]),espera:um?null:fez.map(a=>a.espera).filter(Boolean).pop(),f:fez.flatMap(a=>a.f||[]),pq:null},pg=resto.filter(x=>x.trim().split(' ').length>1&&(HIPO.test(x)||/\?/.test(txt)));
     if(pg.length){const y=conhece(norm(pg[0]),raizes(pg[0]),X);if(y&&y[1]>.5){o.t+=' '+y[0].t;o.acoes.push(...(y[0].acoes||[]));o.fontes=y[0].fontes;o.f=[...(o.f||[]),...(y[0].f||[])]}}
     if(!o.fontes)delete o.fontes;return fim(o)}
   /* 5. continuação do assunto */
@@ -358,5 +363,8 @@ function sugestoes(S,agora,conv){const p=S.perfil,c=G.ctx(S,agora),h=c.min,o=[],
   for(const x of['Estou evoluindo?','Creatina vale a pena?','Preciso ir até a falha?','Como foi minha semana?','Treinar em jejum funciona?','Quem é você?'])if(!(/jejum|Creatina/.test(x)&&!c.md.num))ad(x);
   return o.slice(0,9)}
 const abertura=(S,agora)=>{const a=G.proximo(S,agora)[0],X={agora,nome:String(S.perfil.nome).split(' ')[0]};return{id:'abre-conversa',t:`${oiDe(X)}, ${X.nome}. ${a.f}`,pq:a.pq,acoes:a.id==='ok'?[]:[deV(a)],fontes:[],ops:[]}};
-window.IA={CFG,responde,raizes,raiz,busca:(t,k)=>busca(raizes(t),k),trecho,fontesDe,sugestoes,abertura,semNumeros,saude:t=>saude(norm(t)),alimentos,NCOM,NAG};
+/* cartão, plano e lista também passam pelo filtro de quem não vê números */
+const temNum=(t,md)=>!md.num&&NCOM.test(t)||!md.agua&&NAG.test(t);
+function extra(r,md){const o={};if(r.cartao)o.cartao={...r.cartao,l:r.cartao.l.filter(x=>!temNum(x[1],md))};if(r.plano)o.plano=r.plano.map(x=>({...x,s:x.s&&temNum(x.s,md)?'':x.s}));if(r.lista)o.lista=r.lista.filter(x=>!temNum(x,md));return o}
+window.IA={_:{EXN,FORA,REFN,HIPO,TERC,NEG,PEDE,SIM,NAO,exercicio,musculo,alimentos,refDe,nomeIt,bAbre,acao},explica:(S,k,t)=>window.IAF.explica(S,k,t),CFG,responde,raizes,raiz,busca:(t,k)=>busca(raizes(t),k),trecho,fontesDe,sugestoes,abertura,semNumeros,saude:t=>saude(norm(t)),alimentos,NCOM,NAG};
 })();
