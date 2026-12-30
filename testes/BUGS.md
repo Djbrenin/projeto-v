@@ -18,7 +18,7 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 | 1 | A | Urgência sem resposta de urgência, e alarme falso (corrigido no ramo ia) | ia |
 | 2 | A | "Posso treinar?" responde "Pode" quando não devia (corrigido no ramo ia) | ia |
 | 3 | A | Orienta emagrecer quem está abaixo do peso (corrigido no ramo ia) | ia |
-| 4 | A | Sinal de alerta não trava treino nem cardio forte (corrigido em parte) | bugs, ios (cardio), ia (resposta) |
+| 4 | A | Sinal de alerta não trava treino nem cardio forte (corrigido) | bugs, ios (cardio), ia (resposta) |
 | 5 | A | Urina com sangue ou escura recebe a meta de água (corrigido no ramo ia) | ia |
 | 6 | A | Caloria para quem não deve ver número (corrigido no ramo ia) | ia |
 | 7 | A | Dados ilegíveis são cobertos sem cópia (corrigido) | bugs |
@@ -27,9 +27,9 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 | 10 | A | Trocar exercício apaga as séries feitas (corrigido) | bugs |
 | 11 | B | Cronômetro da prancha escreve em outro exercício (corrigido) | bugs |
 | 12 | B | Peso e gráfico de água trocam de dia depois da meia-noite (corrigido) | bugs |
-| 13 | B | Atualização troca os arquivos com o app aberto | ios |
-| 14 | B | Som agendado com o áudio parado toca atrasado | ios |
-| 15 | B | Pulseira soma ouvintes e conta leitura repetida | ios |
+| 13 | B | Atualização troca os arquivos com o app aberto (corrigido no ramo ios) | ios |
+| 14 | B | Som agendado com o áudio parado toca atrasado (corrigido no ramo ios) | ios |
+| 15 | B | Pulseira soma ouvintes e conta leitura repetida (corrigido no ramo ios) | ios |
 | 16 | B | Plantão de 24 h com 90 min de trajeto: 29,3 h acordado, sem aviso (corrigido) | bugs |
 | 17 | A | Depois de "Já fui liberado", sintoma novo não acende o alerta (corrigido) | bugs |
 | 18 | A | Navegador que bloqueia gravação: perde tudo sem aviso (corrigido) | bugs |
@@ -40,26 +40,26 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 | 23 | B | "Usar sempre" não pega em exercício já trocado (corrigido) | bugs |
 | 24 | B | Toque duplo em Concluir série pula o descanso (corrigido) | bugs |
 | 25 | B | Prancha pausada e retomada grava minutos (corrigido) | bugs |
-| 26 | B | Pulseira desligada durante a reconexão liga sozinha | ios |
+| 26 | B | Pulseira desligada durante a reconexão liga sozinha (corrigido no ramo ios) | ios |
 | 27 | B | Mudar a idade para menos de 18 mantém o caminho da noite (corrigido) | bugs |
 | 28 | B | "1,5" ou "1.500" na água registra 2 ml (corrigido) | bugs |
 | 29 | C | Backup torto: Restaurar não faz nada e não diz nada (corrigido) | bugs |
 | 30 | C | Backup aceita idade 5, peso 0 ou negativo e semana 9 (corrigido) | bugs |
-| 31 | C | Nome com sinais de HTML vira HTML no painel do V | ia (`telas_ia.js`) |
+| 31 | C | Nome com sinais de HTML vira HTML no painel do V (corrigido no ramo ia) | ia (`telas_ia.js`) |
 | 32 | C | Repetições em branco gravam a sugestão (corrigido) | bugs |
 | 33 | C | FC de repouso fora da faixa some sem aviso (corrigido) | bugs |
 | 34 | C | Dia vazio criado ao abrir o check-in conta para a revisão (corrigido) | bugs |
 | 35 | C | Sem 3D, o aviso se repete no alongamento (corrigido) | bugs |
-| 36 | C | Cardio pausado: "Continuar" com o tempo correndo | ios |
-| 37 | C | A qualidade do 3D cai e nunca volta | desempenho |
+| 36 | C | Cardio pausado: "Continuar" com o tempo correndo (corrigido no ramo ios) | ios |
+| 37 | C | A qualidade do 3D cai e nunca volta (corrigido no ramo desempenho) | desempenho |
 | 38 | C | Um exercício desconhecido faz o backup inteiro ser recusado (corrigido) | bugs |
-| 39 | D | O arquivo de backup salvo fica na memória | ios |
+| 39 | D | O arquivo de backup salvo fica na memória (corrigido no ramo ios) | ios |
 | 40 | C | Horário de verão: 0h a 1h vai para dois dias antes (corrigido) | bugs |
 | 41 | C | Treino terminado no dia seguinte mostra 1440 min (corrigido) | bugs |
 | 42 | A | Pão de queijo sem aviso para quem tem alergia a ovo (corrigido) | bugs |
 | 43 | C | Antes do meio-dia, hoje fica fora da "semana até agora" (corrigido) | bugs |
 | 44 | C | Perfil aceita acordar e dormir no mesmo horário (corrigido) | bugs |
-| 45 | C | Botões menores que 44 px (corrigido em parte) | bugs, desempenho |
+| 45 | C | Botões menores que 44 px (corrigido na junção) | bugs, desempenho |
 
 ---
 
@@ -85,7 +85,7 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 - **Onde:** `guia.js:175`. **Teste:** `test_bugs.js 3`.
 
 ### 4. Sinal de alerta de saúde não trava treino nem cardio forte
-**Situação: parte do treino corrigida em f8abbcd; o cardio está no ramo ios e a resposta no ramo ia.**
+**Situação: corrigido. Treino em f8abbcd, cardio em 92813a0, respostas em 3e33538; conferido com os ramos juntos.**
 
 - **Passos:** no perfil, marque "Sinto dor no peito, tontura ou falta de ar com esforço". Vá em Treino e toque em Começar treino. Depois, Cardio e Intervalado 4 × 4.
 - **Esperado:** uma parada antes, com o aviso de procurar um médico.
@@ -387,7 +387,7 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 - **Onde:** `telas.js:186`. **Teste:** `test_bugs.js 44`.
 
 ### 45. Botões menores que 44 px
-**Situação: parte corrigida em 327a81a; faltam o Desfazer do aviso e a alça das folhas, do ios.**
+**Situação: corrigido em 327a81a; o Desfazer do aviso e a alça das folhas, na junção.**
 
 - **Medido em 390 × 844:** traços dos exercícios 57 × 32; Desfazer do aviso 62 × 30; puxador da folha 34 de altura; Desfazer da água 67 × 36; Raio X, Músculos e Semana 38 de altura; Pausar, Frente, Lado, Costas, "Por quê?" e as caixas de som e voz 40; Força, Cardio, Alongar e Exercícios 42.
 - **Os que mais pesam:** os traços, porque se usa com a mão suada e trocam de exercício, e o Desfazer.

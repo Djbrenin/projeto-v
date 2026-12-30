@@ -65,7 +65,9 @@ const temHist=!EMB&&!nativo()&&!!history.pushState;let guarda=false,pend=0,folga
 function sinc(){if(!temHist||pend||!A)return;const{f,s}=abertas(),quer=!!(f||s);clearTimeout(folga);folga=0;
   if(quer&&!guarda){try{history.pushState({pv:1},'');guarda=true}catch(e){}}
   /* fechou tudo: tira a entrada extra só depois de um respiro, porque quase sempre outra camada abre em seguida */
-  else if(!quer&&guarda)folga=setTimeout(()=>{folga=0;const a=abertas();if(a.f||a.s||!guarda||pend)return;pend=setTimeout(()=>{pend=0;guarda=!!(history.state&&history.state.pv);sinc()},900);history.back()},900)}
+  else if(!quer&&guarda)folga=setTimeout(()=>{folga=0;const a=abertas();if(a.f||a.s||!guarda||pend)return;let n=0;
+    /* aparelho lento: enquanto a entrada extra ainda estiver lá, a volta não aconteceu. Pedir outra sairia do app */
+    const espera=()=>{if(history.state&&history.state.pv&&n++<10){pend=setTimeout(espera,900);return}pend=0;guarda=!!(history.state&&history.state.pv);sinc()};pend=setTimeout(espera,900);history.back()},900)}
 function voltou(){if(pend){clearTimeout(pend);pend=0;guarda=!!(history.state&&history.state.pv);sinc();return}
   guarda=!!(history.state&&history.state.pv);if(guarda){sinc();return}
   const{f,s}=abertas();if(s)$('.pega',s).click();else if(f){const v=$('[data-vt]',f);if(v&&v.offsetParent)v.click();else{const b=$('.top .ico[data-a]',f)||$('[data-a=fim]',f);if(b)b.click()}}

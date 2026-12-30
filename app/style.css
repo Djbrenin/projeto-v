@@ -142,9 +142,9 @@ ul.err{margin:0;padding:0;list-style:none;display:grid;gap:6px}ul.err li{display
 .sheet{position:fixed;inset:0;z-index:60;background:#010405c4;display:grid;align-items:end;justify-items:center;padding:calc(var(--st) + 20px) var(--sr) var(--kb) var(--sl);animation:some .28s reverse}
 .sheet>.win{width:100%;max-width:620px;max-height:calc(100vh - var(--st) - 20px - var(--kb));max-height:calc(100dvh - var(--st) - 20px - var(--kb));display:flex;flex-direction:column;padding:0;border-radius:28px 28px 0 0;outline:0;animation:sobe .42s var(--sv);transition:transform .28s var(--sv);background:linear-gradient(180deg,#10262ffc,#081318fc)}
 .sheet .dentro{overflow-y:auto;padding:0 18px calc(max(var(--sb) - var(--kb),0px) + 24px);display:grid;gap:14px;overscroll-behavior:contain;align-content:start;grid-auto-rows:max-content}
-.pega{flex:none;height:34px;width:100%;touch-action:none;position:relative}.pega::before{content:'';position:absolute;left:50%;top:13px;width:46px;height:5px;border-radius:5px;background:#4b7381;transform:translateX(-50%)}
+.pega{flex:none;height:44px;margin-bottom:-10px;width:100%;touch-action:none;position:relative;z-index:1}.pega::before{content:'';position:absolute;left:50%;top:13px;width:46px;height:5px;border-radius:5px;background:#4b7381;transform:translateX(-50%)}
 @keyframes sobe{from{transform:translateY(100%)}}@keyframes some{to{opacity:0}}.sheet.vai{animation:some .24s forwards}.sheet.vai>.win{transform:translateY(100%)!important;transition:transform .24s ease-in}
-.toast{position:fixed;left:50%;bottom:calc(max(var(--sb) + 100px + var(--avi),var(--kb) + 14px));transform:translateX(-50%);z-index:90;display:flex;gap:16px;align-items:center;background:#d5fbff;color:#021318;font-weight:600;padding:13px 20px;border-radius:18px;box-shadow:0 12px 40px #000a;max-width:calc(100vw - 28px - var(--sl) - var(--sr));width:max-content;animation:tst .36s var(--sv)}.toast button{color:#04505f;text-decoration:underline;text-underline-offset:3px;font-weight:600;min-height:30px}@keyframes tst{from{opacity:0;transform:translate(-50%,18px)}}.toast.vai{opacity:0;transition:opacity .24s}
+.toast{position:fixed;left:50%;bottom:calc(max(var(--sb) + 100px + var(--avi),var(--kb) + 14px));transform:translateX(-50%);z-index:90;display:flex;gap:16px;align-items:center;background:#d5fbff;color:#021318;font-weight:600;padding:13px 20px;border-radius:18px;box-shadow:0 12px 40px #000a;max-width:calc(100vw - 28px - var(--sl) - var(--sr));width:max-content;animation:tst .36s var(--sv)}.toast button{color:#04505f;text-decoration:underline;text-underline-offset:3px;font-weight:600;min-height:44px;padding:0 6px;margin:-7px -6px}@keyframes tst{from{opacity:0;transform:translate(-50%,18px)}}.toast.vai{opacity:0;transition:opacity .24s}
 @media(min-width:700px){.sheet{align-items:center;padding:max(24px,var(--st)) max(24px,var(--sr)) max(24px,var(--sb),var(--kb)) max(24px,var(--sl))}.sheet>.win{border-radius:28px}}
 
 /* faixa fixa: nada está sendo guardado. --fx é a altura dela, para nenhuma tela ficar por baixo */
@@ -322,12 +322,13 @@ html.letra .top h2,html.letra .btn{overflow-wrap:anywhere;hyphens:auto}html.letr
  #app{padding-bottom:calc(var(--sb) + 84px + var(--avi))}header{padding-bottom:6px}
  nav>div{height:52px}nav .bv{margin-top:-14px;height:62px}nav .bv .orbe{--t:58px}nav button{gap:1px}
  .salao,.salao.ag{height:340px}.av,.av.fim{height:max(230px,calc(100dvh - var(--st) - 90px));min-height:230px}.av.tr{height:max(230px,calc(100dvh - var(--st) - 110px));min-height:230px}
- .sheet{padding-top:max(8px,var(--st));align-items:end}.sheet>.win{max-height:calc(100dvh - max(8px,var(--st)) - var(--kb))}.pega{height:26px}.pega::before{top:10px}
+ .sheet{padding-top:max(8px,var(--st));align-items:end}.sheet>.win{max-height:calc(100dvh - max(8px,var(--st)) - var(--kb))}.pega{margin-bottom:-18px}.pega::before{top:10px}
  .avi{bottom:calc(var(--sb) + 74px)}.anel{width:170px}.anel .n{font-size:54px}}
 @media(orientation:landscape) and (max-height:500px) and (min-width:560px){.full .two,.cria .two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:16px;align-items:start}.full .two>.av,.full .two>.col>.av{position:sticky;top:0}}
 @media(prefers-contrast:more){:root{--mut:#b9d6df;--line:#7fa9b7;--dim:#4a6d7a;--ivory:#fff}.win,.sheet>.win,.avi{box-shadow:inset 0 0 0 1px #7fa9b7}.chip,.ico,.seg button,.tags button,.btn.sec{box-shadow:inset 0 0 0 1px #9cc6d3}::placeholder{color:#a9c6d0}}
 @media(prefers-reduced-transparency:reduce){.fala,.win,.sheet>.win,nav>div,.pe,.avi{background:#0a1a21}}
 /* IA */
+.ias .pega{margin-bottom:0;height:44px}/* os botões 192 e 188 ficam logo abaixo: nada pode ficar por cima deles */
 /* a conversa já se ajusta sozinha à área acima do teclado: não descontar a altura dele duas vezes */
 .sheet.ias{--kb:0px;top:var(--vt,0);bottom:auto;height:var(--vh,100%);transition:none;grid-template-rows:minmax(0,1fr)}.ias>.win{height:100%;max-height:100%}.ias .dentro{flex:1;min-height:0;display:flex;overflow:hidden;padding:0}
 .iac{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}.iat{display:flex;align-items:center;gap:12px;padding:0 18px 10px;border-bottom:1px solid var(--dim)}.iat>div{flex:1;min-width:0}.iat h2{font-size:21px;line-height:1.1;color:#cdf3fa}.iat small{color:var(--mut);font-size:14px}

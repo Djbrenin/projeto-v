@@ -18,7 +18,7 @@ const ACAO_IA={
  descanso(){const d=dia();if(d.descanso)return;d.descanso=true;salva();redesenha();return()=>{d.descanso=false}}};
 const cl_=(x,a,b)=>Math.max(a,Math.min(b,Math.round(+x)||a));
 /* abre a tela pedida; só o que já existe em DESTINO e A, nunca apagar, restaurar ou liberar treino */
-const PROIBE=['zera','restaura','liberado','copia','baixa'];
+const PROIBE=['zera','restaura','liberado','liberar','copia','copia-velha','baixa'];
 function abreIA(a,v){if(PROIBE.includes(a))return;fecha();if(a==='ir-exercicios')return vai('exercicios');if(DESTINO[a])return DESTINO[a](v);if(A[a])A[a]({dataset:{v:v||''}})}
 function fazIA(a){const g=a.args||{};if(a.nome==='desfaz')return desfazIA()?'feito':'nada';
   if(a.nome==='check'&&(g.dor==null||g.energia==null)){fecha();checkin();for(const k of['sono','dor','energia'])if(g[k]!=null){const b=$(`.sheet:not(.vai) [data-seg=${k}] [data-v="${g[k]}"]`);if(b)b.click()}return'foi'}

@@ -2,9 +2,3 @@
 # test_bugs.js e bugs_web.py esperam que cada um destes FALHE. Corrigiu? O teste reprova e pede para apagar a linha daqui:
 # a partir daí o mesmo caso vira teste normal e acusa se o bug voltar.
 # A = perde dado ou risco à saúde; B = função quebrada; C = visual ou texto; D = melhoria.
-4 | A | Sinal de alerta de saúde não trava treino nem cardio forte
-31 | C | Nome com sinais de HTML vira HTML no painel do V
-36 | C | Cardio pausado: botão "Continuar" com o tempo correndo
-37 | C | A qualidade do 3D cai e nunca volta
-39 | D | O arquivo de backup salvo fica na memória
-45 | C | Botões menores que 44 px
