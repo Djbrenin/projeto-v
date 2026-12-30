@@ -49,11 +49,11 @@ function tqFolha(f){
 function tqSai(f){const v=tqFim;tqFim=0;if(parado)return 0;const w=$('.win',f),L_=innerWidth>=700,H=L_?60:w.offsetHeight+20,y=Math.max(0,tqOnde(w)),ms=Math.min(290,tqAnda(w,y,H,v,'Y',.021,1));tqVeu(L_?f:$('.veu',f),L_?1:1-Math.min(1,y/H)*.9,0,Math.min(200,ms));return ms}
 
 /* ---------- telas cheias ---------- */
-/* a tela que sai vira um retrato por cima da página enquanto some; a página de baixo já responde.
+/* a tela que sai vira um retrato por cima da página enquanto some; a página de baixo já responde. O avatar
+   já foi para a página de baixo: copiar o desenho dele aqui travaria o toque (270 ms medidos sem placa de vídeo).
    q: 'fica' = outra tela cheia vai entrar por cima; 'ja' = some na hora */
 let tqX=null;
 function tqRetrato(c,q){if(parado||q==='ja'){c.remove();return}
-  if(c.contains(cv)&&av&&av.ok)try{av.draw();const r=document.createElement('canvas');r.width=cv.clientWidth;r.height=cv.clientHeight;r.getContext('2d').drawImage(cv,0,0,r.width,r.height);cv.before(r)}catch(e){}
   $$('[id]',c).forEach(x=>x.removeAttribute('id'));c.removeAttribute('id');c.classList.remove('full');c.classList.add('retrato');c.inert=true;const x=tqX;tqX=null;let ms=260;
   if(x)ms=Math.min(320,tqAnda(c,x[0],innerWidth,x[1],'X',.022,1));else if(q!=='fica'){const i=c.firstElementChild;i.animate([{transform:'none',opacity:1},{transform:'translateY(18px)',opacity:0}],{duration:110,easing:'ease-in',fill:'forwards'});c.animate([{opacity:1},{opacity:1,offset:.35},{opacity:0}],{duration:220,fill:'forwards'});ms=220}
   setTimeout(()=>c.remove(),ms)}
