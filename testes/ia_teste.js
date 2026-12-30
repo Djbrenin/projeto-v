@@ -3,7 +3,7 @@
      node testes/ia_teste.js dev        só o conjunto de desenvolvimento, com cada erro
      node testes/ia_teste.js prova      só a prova, com cada erro
      node testes/ia_teste.js "frase"    mostra a resposta para uma frase */
-global.window=global;const P=require('path'),APP=P.join(__dirname,'..','app')+'/';for(const f of['alim','data','logic','nutri','escala','along','guia','ia_base','ia'])require(APP+f+'.js');
+global.window=global;const P=require('path'),APP=P.join(__dirname,'..','app')+'/';for(const f of['alim','data','logic','nutri','escala','along','guia','ia_base','ia','ia_faz'])require(APP+f+'.js');
 const assert=require('assert'),AG=+new Date(2026,11,29,15,20);
 const PF={nome:'Bruno Teste',idade:30,peso:80,altura:178,sexo:'m',objetivo:'massa',rotina:'sentado',clima:'quente',dias:4,nivel:'int',local:'academia',acorda:'07:00',dorme:'23:00',treinoH:'18:00',dieta:'tudo',evita:[],turno:'dia'};
 /* uma pessoa com 10 dias de uso, para as respostas terem dados */
