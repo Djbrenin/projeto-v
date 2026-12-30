@@ -1,0 +1,27 @@
+[
+ {
+  "v": "1.0.0",
+  "commit": "961d8ab90dbf94cbc388e4d4e316b53be5b37d1a",
+  "zip": "forja-app.zip"
+ },
+ {
+  "v": "2.0.0",
+  "commit": "7a763df9a1d8387be91b66cbf54118bf48e29789",
+  "zip": "projeto-v-app.zip"
+ },
+ {
+  "v": "2.1.0",
+  "commit": "fa6790b468363324e571b8333dbdff56bd362603",
+  "zip": "projeto-v-app.zip"
+ },
+ {
+  "v": "3.0.0",
+  "commit": "5313aed7f784307591300f635d6268cbc0d24ffd",
+  "zip": "projeto-v-app.zip"
+ },
+ {
+  "v": "3.0.1",
+  "commit": "394df808b90622fd4a0ab9ce04d8a9bf3c07575e",
+  "zip": "projeto-v-app.zip"
+ }
+]
