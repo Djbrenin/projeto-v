@@ -110,7 +110,7 @@ O iPhone guarda os dados separado para cada endereço. O app no endereço novo c
 1. No app **antigo**, abra **Ajustes** (a engrenagem), depois **Backup**.
 2. Toque em **Salvar arquivo de backup** e guarde em **Arquivos**. Ou toque em **Copiar backup** e cole em uma nota.
 3. Abra o app **novo** pelo ícone da Tela de Início.
-4. Na primeira tela, escolha a opção de trazer os dados. Ou, já dentro do app, **Ajustes > Backup**.
+4. Na primeira tela, toque em **Já uso o V: trazer meus dados**. Se já passou dela, vá em **Ajustes > Backup**.
 5. Escolha o arquivo ou cole o texto e toque em **Restaurar backup**.
 6. Confira treinos, peso e água. Só então apague o ícone antigo.
 7. Apague o arquivo ou a nota do backup, ou guarde em lugar só seu. Ele tem dados de saúde. **Nunca** o envie ao GitHub.

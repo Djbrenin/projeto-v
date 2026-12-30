@@ -11,6 +11,7 @@ python3 testes/rodar.py tudo            constrói e roda todos, um por vez
 python3 testes/rodar.py lista           nomes dos testes; dá para rodar um só: rodar.py frame
 python3 ferramentas/indice_pesquisa.py  confere as fichas de estudo e refaz o índice
 python3 ferramentas/ia_base.py          refaz a base da IA do V a partir de pesquisa/
+python3 ferramentas/confere_envio.py    procura segredo e dado pessoal antes de enviar ao GitHub
 ```
 
 No Windows, troque `python3` por `py`.

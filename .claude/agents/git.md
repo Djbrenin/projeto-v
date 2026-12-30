@@ -32,6 +32,7 @@ Cuidar da casa do projeto no git e no GitHub: histórico limpo, envio seguro e p
 python3 ferramentas/build.py
 python3 testes/rodar.py rapido
 python3 testes/git_confere.py
+python3 testes/git_subpasta.py
 python3 ferramentas/confere_envio.py
 python3 ferramentas/conferencia/fotos_readme.py
 ```
