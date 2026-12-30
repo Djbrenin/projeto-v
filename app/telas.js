@@ -23,7 +23,7 @@ function tHoje(m,manter){
   ms.push(anel('tr',c.nSem/p.dias*100,c.nSem+' de '+p.dias,'treinos','ir-treino','#45dcf2',IC.treino));if(ms.length<4)ms.push(anel('sono',sono/8*100,sono?sono+' h':'– –','sono','checkin','#b9a8ff',IC.recup));
   if(ms.length<4)ms.push(anel('cardio',L.cardioSemana(S,agora)/1.5,inteiro(L.cardioSemana(S,agora))+' min','cardio','ir-cardio','#ff9c8f',IC.cardio));
   const foco=S.guia&&S.guia.foco&&G.FOCO[S.guia.foco]&&G.foco(S.guia.foco,p),pose=poseHoje(c);
-  m.innerHTML=`<div class="col two"><section class="topo"><div class="salao">${RADAR}<div class="stage"></div><div class="nome"><h2>${esc(p.nome)}</h2><p>${L.titulo(nv.n)}</p></div>
+  m.innerHTML=`<div class="col two"><section class="topo"><div class="salao">${RADAR}<div class="stage"></div><div class="nome"><h2${p.nome.length>13?' class="lo"':''}>${esc(p.nome)}</h2><p>${L.titulo(nv.n)}</p></div>
     <button class="nv" data-a="explica" data-k="nivel"><b>Nível ${nv.n}</b><i style="--v:${nv.xp/nv.de*100}%"></i><small>${nv.xp} de ${nv.de} XP</small></button>
     <div class="lado e">${slot('forca')}${slot('resist')}${slot('const_')}</div><div class="lado d">${slot('vital',1)}${slot('recup',1)}<button class="slot v" data-a="checkin"><span class="n">${v?v.v:'– –'}</span><span>${v?'Vida':'Medir vida'}</span><i style="--v:${v?v.v:0}%"></i></button></div>
     <div class="mapa" role="group" aria-label="Vista do corpo">${[[0,'Raio X'],[1,'Músculos'],[2,'Semana']].map(x=>`<button data-a="mapa" data-v="${x[0]}" aria-pressed="${modoAv===x[0]}">${x[1]}</button>`).join('')}</div></div>
@@ -63,7 +63,7 @@ function tNutri(m){
   if(md.falta){m.innerHTML=`<div class="fala"><div><h2>Falta pouco</h2><p class="tx"></p><button class="btn" data-a="completar">Completar perfil</button></div></div><p class="mut sm aviso">${AVISO}</p>`;diz($('.fala .tx',m),'Para calcular água e comida eu preciso da sua altura, objetivo, rotina e horários. Leva um minuto.');return}
   const refs=N.refs(p,cx.k),com=r=>{const x=N.refeicoes(d)[r];return x&&((x.its&&x.its.length)||x.pr)?x:null},ex=com('extra'),
     prox=co||!md.num?refs.find(r=>!com(r[0])&&ag[r[0]]>=cx.min-90)||refs.find(r=>!com(r[0])):null,q=prox&&co?N.metaRef(S,p,d,prox[0],S.guia.kcalAj):null,
-    linhaR=([r,nome])=>{const x=com(r),z=x&&co&&x.its&&x.its.length?N.soma(x.its,S):null,s=z?`${Math.round(z.k)} kcal, ${Math.round(z.p)} g`:x?x.pr?`${x.pr.length} ${x.pr.length===1?'grupo':'grupos'}`:'registrada':r==='extra'?'belisco, doce, bebida':'';
+    linhaR=([r,nome])=>{const x=com(r),z=x&&co&&x.its&&x.its.length?N.soma(x.its,S):null,s=z?`${Math.round(z.k)} kcal, ${Math.round(z.p)} g`:x?x.pr?`${x.pr.length} ${x.pr.length===1?'grupo':'grupos'}`:'registrada':r==='extra'?'belisco ou doce':'';
       return`<li class="${x?'ok':''}"><button data-a="refeicao" data-v="${r}"><span class="h">${r==='extra'?'':G.hh(ag[r])}</span><b>${nome}</b><small>${s}</small>${x?`<span class="ck">${IC.ok}</span>`:`<span class="mais">${IC.mais}</span>`}</button></li>`},
     grande=(k,v,m,u,cor)=>`<button class="gr_" data-a="explica" data-k="${k}" style="--c:${cor}"><b>${nn(v,'',k)}${k==='prot'?' g':''}</b><span class="mut">de ${m} ${u}</span><span class="t"><i data-m="v-${k}" style="--v:${Math.min(100,v/m*100)}%"></i></span></button>`,
     menores=co?[['carbo','Carboidrato',t.c,co.carb,'#ffc772'],['gord','Gordura',t.l,co.gord,'#b9a8ff'],['fibra','Fibra',t.f,co.fibra,'#8fe0a8'],['fv','Fruta e verdura',t.fv,co.fv,'#8fe0a8']]:[];
