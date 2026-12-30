@@ -2,6 +2,8 @@
 
 Toda ajuda é bem-vinda, mesmo sem saber programar. Avisar um erro já ajuda muito.
 
+O Projeto V foi feito pensando em guiar as pessoas e nunca vai substituir um profissional. Toda mudança precisa respeitar isso: o app orienta, mostra a fonte e manda procurar ajuda quando é caso de ajuda.
+
 ## Antes de tudo: não cole dados pessoais
 
 O que você escreve no GitHub pode ser visto por outras pessoas. Nunca cole:

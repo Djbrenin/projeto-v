@@ -10,7 +10,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=GL)
     cx=b.new_context(viewport=dict(width=390,height=844),locale='pt-BR',has_touch=True,service_workers='block'); semeia(cx,st()); pg=cx.new_page(); ouve(pg,er); pg.goto(U); pg.wait_for_function('window.PV',timeout=60000)
     pg.click('[data-a="ajustes"]'); pg.locator('[data-a="sobre"]').click(); pg.wait_for_selector('.sob'); t=pg.locator('.sob').inner_text().lower()
-    for x in('não substitui nenhum profissional de saúde','não coleta dados','inteligência artificial','para aprender','sem fins lucrativos'): confere(x in t,'Sobre o projeto não diz: '+x)
+    for x in('nunca vai substituir um profissional','não substitui nenhum profissional de saúde','não coleta dados','inteligência artificial','para aprender','sem fins lucrativos'): confere(x in t,'Sobre o projeto não diz: '+x)
     sem_sobra(pg,'sobre'); F.grab(pg,'sobre',w=700); pg.keyboard.press('Escape'); pg.wait_for_timeout(700)
     pg.click('[data-a="ajustes"]'); l=pg.locator('[data-a="novidades"]'); confere(versao.atual() in l.inner_text(),'Ajustes não mostra a versão atual: '+l.inner_text())
     l.click(); pg.wait_for_selector('.nov'); t=pg.locator('.nov').all_inner_texts(); confere(len(t)==len(versao.para_app()) and versao.atual() in t[0],'a tela de novidades não bate com o CHANGELOG.md'); confere(versao.para_app()[0]['app'][0] in t[0],'falta o texto da versão atual')

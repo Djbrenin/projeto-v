@@ -17,7 +17,7 @@ h1{{font:600 104px/1 T;letter-spacing:-1px}}h1 i{{font-style:normal;color:#56e3f
 .d{{margin-top:36px;padding-left:20px;border-left:4px solid #56e3f8;font:600 30px/1.36 T;color:#eafcff}}
 .n{{font-size:21px;color:#8fb4bd;margin-top:26px}}
 .c{{position:absolute;border-radius:34px;overflow:hidden;border:2px solid #2b6a78;box-shadow:0 30px 70px #000a}}.c img{{display:block;width:100%}}
-</style><div class="e"><h1>Projeto <i>V</i></h1><p class="s">Guia de treino, água, alimentação e trabalho noturno, com avatar 3D.</p><p class="d">Feito com inteligência artificial.<br>Sem fins lucrativos.<br>Não coleta dados.</p><p class="n">Não substitui nenhum profissional de saúde.</p></div>
+</style><div class="e"><h1>Projeto <i>V</i></h1><p class="s">Guia de treino, água, alimentação e trabalho noturno, com avatar 3D.</p><p class="d">Feito com inteligência artificial.<br>Sem fins lucrativos.<br>Não coleta dados.</p><p class="n">Feito para guiar as pessoas. Nunca vai substituir<br>um profissional de saúde.</p></div>
 <div class="c" style="width:240px;left:664px;top:104px"><img src="data:image/jpeg;base64,{b64(OUT/'treino.jpg')}"></div>
 <div class="c" style="width:240px;left:1000px;top:104px"><img src="data:image/jpeg;base64,{b64(OUT/'conversa.jpg')}"></div>
 <div class="c" style="width:284px;left:810px;top:40px"><img src="data:image/jpeg;base64,{b64(OUT/'hoje.jpg')}"></div>'''

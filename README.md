@@ -13,12 +13,14 @@
 
 # Projeto V
 
+<h3 align="center">Feito pensando em guiar as pessoas. Nunca vai substituir um profissional.</h3>
+
 > [!IMPORTANT]
 > ### Leia antes
 >
 > | | |
 > |---|---|
-> | **É só um guia** | **Não substitui nenhum profissional de saúde**: médico, nutricionista, psicólogo, fisioterapeuta, enfermeiro ou educador físico. Não faz diagnóstico e não receita. |
+> | **É só um guia** | Foi feito para guiar, e **nunca vai substituir um profissional de saúde**: médico, nutricionista, psicólogo, fisioterapeuta, enfermeiro ou educador físico. Não faz diagnóstico e não receita. |
 > | **Não coleta dados** | Não há servidor, cadastro nem medição de uso. O que a pessoa registra fica só no aparelho dela. |
 > | **Feito com inteligência artificial** | O código, os textos e as telas foram feitos com o Claude, da Anthropic, guiado por uma pessoa, [Djbrenin](https://github.com/Djbrenin). A IA erra: por isso há testes, fontes e um [histórico de erros](documentos/ERROS.md) aberto. |
 > | **Feito para aprender** | Nasceu para estudar como se constrói um sistema com IA, do começo ao fim. |
