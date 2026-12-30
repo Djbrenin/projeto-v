@@ -1,8 +1,8 @@
 """iPhone: modo avião e atualização. Várias versões servidas no mesmo endereço, publicação pela metade, cache apagado e troca do service worker antigo."""
-import shutil,re,hashlib,tempfile,time
+import os,shutil,re,hashlib,tempfile,time
 from comum import *
 from playwright.sync_api import sync_playwright
-errs=[]
+errs=[]; DATA=time.time()-3600
 T=pathlib.Path(tempfile.mkdtemp(prefix='pv_sw_')); site=T/'site'
 def versao(nome,pela_metade=False):
     """Põe no site uma versão marcada em dois arquivos (logic.js e app.js), com as somas certas. pela_metade: o app.js continua o antigo."""
@@ -17,6 +17,9 @@ def versao(nome,pela_metade=False):
     site.mkdir(exist_ok=True)
     for f in sorted(novo.iterdir(),key=lambda f:f.name=='sw.js'):   # sw.js por último
         if f.is_file(): shutil.copyfile(f,site/f.name)
+    # o servidor de teste compara datas em segundos: duas versões no mesmo segundo pareceriam iguais
+    global DATA; DATA+=5
+    for f in site.iterdir(): os.utime(f,(DATA,DATA))
     return h
 v1=versao('v1')
 SEMGL="HTMLCanvasElement.prototype.getContext=(g=>function(t,...a){return /webgl/.test(t)?null:g.call(this,t,...a)})(HTMLCanvasElement.prototype.getContext)"
@@ -61,7 +64,7 @@ with segura(errs),servidor(site) as sv,sync_playwright() as p:
 # quem já usa a versão antiga, com o service worker de antes
 velho=RAIZ/'testes'/'ios_sw_antigo.js'
 versao('v1')
-(site/'sw.js').write_text(velho.read_text(encoding='utf-8'),encoding='utf-8')
+(site/'sw.js').write_text(velho.read_text(encoding='utf-8'),encoding='utf-8'); os.utime(site/'sw.js',(DATA+2,DATA+2))
 with segura(errs),servidor(site) as sv,sync_playwright() as p:
     b=p.chromium.launch(args=GL); cx=b.new_context(viewport={'width':390,'height':844},locale='pt-BR'); cx.add_init_script(SEMGL); semeia(cx,estado(E1(0)))
     pg=cx.new_page(); pg.goto(sv.url); pg.evaluate("navigator.serviceWorker.ready.then(r=>new Promise(ok=>{const f=()=>r.active&&r.active.state==='activated'?ok():setTimeout(f,100);f()}))"); print('antigo:',caches_(pg)); v6=versao('v6'); pg.evaluate("navigator.serviceWorker.ready.then(r=>r.update())"); pg.wait_for_timeout(2500); pg.close()

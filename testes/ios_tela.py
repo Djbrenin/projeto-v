@@ -11,8 +11,8 @@ FORA='''([c,d,b,e])=>{const W=innerWidth,H=innerHeight,r=[],v=x=>{const q=x.getB
  const camada=document.querySelector('body>.sheet:not(.vai)')||document.querySelector('body>.full')||document.body;
  for(const s of['header>*','nav button','.top>*','.pe>*','.avi','.sheet>.win'])for(const x of camada.querySelectorAll(s)){const q=v(x);if(!q)continue;const l=x.matches('.win')?0:1;if(q.left<e-1||q.right>W-d+1||q.top<c-1||(x.closest('nav,.pe,.avi')&&q.bottom>H-b+1)||(!l&&q.bottom>H+1))r.push(s+' '+[q.left,q.top,q.right,q.bottom].map(Math.round))}
  for(const x of camada.querySelectorAll('button,input,select,textarea,h2,p,b,small,label,span')){const q=v(x);if(!q||x.closest('.tags,.fita,.vq,.sovoz,.arq,nav')||x.closest('[aria-hidden=true]'))continue;if(q.left<e-1.5||q.right>W-d+1.5)r.push('lado: '+x.tagName+'.'+x.className+' "'+x.textContent.trim().slice(0,24)+'" '+[q.left,q.right].map(Math.round))}
- /* texto cortado: caixa que esconde o que passa */
- for(const x of camada.querySelectorAll('.btn,.chip,.seg button,nav button,.sub button,.cart button,h2'))if(v(x)&&(x.scrollWidth>x.clientWidth+2&&x.clientWidth))r.push('cortado: '+x.tagName+'.'+x.className+' "'+x.textContent.trim().slice(0,24)+'" '+x.scrollWidth+'>'+x.clientWidth);
+ /* texto cortado: caixa que esconde o que passa. O botão do V não tem texto: o que passa nele é só o anel girando */
+ for(const x of camada.querySelectorAll('.btn,.chip,.seg button,nav button,.sub button,.cart button,h2'))if(v(x)&&x.textContent.trim()&&(x.scrollWidth>x.clientWidth+2&&x.clientWidth))r.push('cortado: '+x.tagName+'.'+x.className+' "'+x.textContent.trim().slice(0,24)+'" '+x.scrollWidth+'>'+x.clientWidth);
  if(document.documentElement.scrollWidth>W)r.push('sobra '+(document.documentElement.scrollWidth-W));return[...new Set(r)].slice(0,9)}'''
 with segura(errs),servidor() as sv,sync_playwright() as p:
     b=p.chromium.launch(args=GL)
