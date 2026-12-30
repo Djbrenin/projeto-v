@@ -214,9 +214,9 @@ function podeEsforco(tipo,segue){if(typeof tipo==='function'){segue=tipo;tipo=''
 function libera(segue){const l=pendentes();conf('Um médico liberou você?',`Confirme só se um médico avaliou você e disse que pode treinar com: ${l.map(k=>SINAL[k]).join('; ')||'o sinal que você marcou'}.`,'Sim, um médico me liberou',()=>{S.perfil.liberado=SINAIS.filter(k=>S.perfil[k]);A.liberado();if(typeof segue==='function')segue()})}
 /* ao salvar o perfil: a = como era, p = como ficou */
 function sinais(a,p){p.liberado=((a&&a.liberado)||[]).filter(k=>p[k]);p.alerta=SINAIS.some(k=>p[k]&&!p.liberado.includes(k))}
-function comeca(){
-  if(!podeEsforco('treino',comeca))return;if(S.atual)return corre();som();
-  const ini=()=>{const v=L.vida(S,hoje()),rec=v&&v.v<55;const go=r=>{const s=L.sessao(S,S.plano.idx,{recupera:r});s.ini=Date.now();s.i=0;s.ex.forEach(x=>{x.leveSem=s.leve;x.sets=[];const g=L.sugere(S,x);x.kg=g.kg;x.r=g.r;x.dica=g.txt;x.sg=g.tipo});S.atual=s;salva();fecha();corre()};
+function comeca(o){/* o.min: tempo que cabe hoje. Também chega aqui o botão da tela, que não tem min */const min=o&&o.min>0?+o.min:IAF.tempo(S,Date.now());
+  if(!podeEsforco('treino',()=>comeca(o)))return;if(S.atual)return corre();som();
+  const ini=()=>{const v=L.vida(S,hoje()),rec=v&&v.v<55;const go=r=>{const s=L.sessao(S,S.plano.idx,{recupera:r,min});s.ini=Date.now();s.i=0;s.ex.forEach(x=>{x.leveSem=s.leve;x.sets=[];const g=L.sugere(S,x);x.kg=g.kg;x.r=g.r;x.dica=g.txt;x.sg=g.tipo});S.atual=s;salva();fecha();corre();if(min&&s.ex.length)toast(`Treino montado para caber em ${min} minutos.`)};
     if(rec){abre(`<h2>Vida baixa: ${v.v} de 100</h2><p>${v.alta?'Sua FC de repouso está acima do seu normal e o':'O'} check-in pede calma. O modo recuperação tira uma série de cada exercício e deixa mais uma repetição na reserva.</p><button class="btn" data-r="1">Treinar em modo recuperação</button><button class="btn sec" data-r="0">Treinar normal</button><p class="mut sm">Se estiver com febre, dor no peito ou tontura, não treine.</p>`).addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)go(b.dataset.r==='1')})}else go(false)};
   diaLe().check?ini():checkin(ini);
 }

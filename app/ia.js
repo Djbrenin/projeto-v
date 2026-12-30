@@ -20,13 +20,14 @@ function raizes(t){let q=norm(t);for(const[a,b]of EXPR)q=q.replace(a,b);const o=
 
 /* ---------- busca na base ---------- */
 let B=null;const CFG={a:.45,b:.55,c:.4,d:.88,certo:.5};
-function base(){if(B)return B;const D=window.IAB;if(!D)return null;const rz=Object.keys(D.idx),id=new Map(rz.map((r,i)=>[r,i])),n=D.trechos.length;
-  const idf=rz.map(r=>Math.log(1+n/(D.idx[r].length/2)));B={D,rz,id,idf,max:Math.log(1+n),por:new Map(D.trechos.map((t,i)=>[t.id,i])),corr:{}};return B}
+function base(){if(B)return B;const D=window.IAB;if(!D)return null;const rz=D.rz.split(' '),id=new Map(rz.map((r,i)=>[r,i])),n=D.trechos.length,df=rz.map(()=>[]);
+  /* índice: para cada raiz, em que trechos ela aparece e com que peso */D.trechos.forEach((t,i)=>{const w={};for(const v of t.v)for(const x of v)w[x]=(w[x]||0)+1;for(const x of t.b||[])w[x]=(w[x]||0)+.6;for(const x in w)df[x].push(i,cl(Math.round(w[x]*1.4),1,9))});
+  const idf=df.map(l=>Math.log(1+n/(l.length/2)));B={D,rz,df,id,idf,max:Math.log(1+n),por:new Map(D.trechos.map((t,i)=>[t.id,i])),corr:{}};return B}
 /* palavra que não está na base: procura a mais parecida (um erro; dois nas compridas) */
 function conserta(r){const b=base();if(b.id.has(r)||/\d/.test(r)||r.length<4)return r;if(b.corr[r])return b.corr[r];let m=r,md=9;const lim=r.length>7?2:1;for(const x of b.rz){if(x[0]!==r[0]||Math.abs(x.length-r.length)>lim||x.length<4)continue;const d=dist(r,x,lim);if(d<=lim&&d<md){md=d;m=x}}return b.corr[r]=m}
 /* nota de 0 a 1: o quanto a pergunta parece com um dos jeitos de perguntar guardados, mais as palavras em comum */
 function busca(rs,k,filtro){const b=base();if(!b||!rs.length)return[];const q=[],idf=[];let tot=0;for(const r of rs){const x=conserta(r),i=b.id.has(x)?b.id.get(x):-1;if(i>=0&&q.includes(i))continue;const w=i<0?b.max*.62:b.idf[i];q.push(i);idf.push(w);tot+=w}
-  const bag=new Map();q.forEach((i,j)=>{if(i<0)return;const l=b.D.idx[b.rz[i]];for(let z=0;z<l.length;z+=2)bag.set(l[z],(bag.get(l[z])||0)+idf[j]*Math.min(1,.45+l[z+1]*.14))});
+  const bag=new Map();q.forEach((i,j)=>{if(i<0)return;const l=b.df[i];for(let z=0;z<l.length;z+=2)bag.set(l[z],(bag.get(l[z])||0)+idf[j]*Math.min(1,.45+l[z+1]*.14))});
   const o=[];for(const[i,s]of bag){const t=b.D.trechos[i];if(filtro&&!filtro(t))continue;let v=0,cb=0,mv=[];for(const p of t.v||[]){let c=0,u=0;for(const x of p){u+=b.idf[x];const j=q.indexOf(x);if(j>=0)c+=idf[j]}const d=c/(c+CFG.a*(tot-c)+CFG.b*(u-c));if(d>v){v=d;cb=c/tot;mv=p}}if(v<.99&&mv.length&&mv.every(x=>q.indexOf(x)<0||GENERICA.has(b.rz[x])))v*=.35;o.push([t,(.8*v+.2*s/tot)*(cb<CFG.c?CFG.d:1)*(t.id.startsWith('e-')?.86:1),mv])}
   return o.sort((x,y)=>y[1]-x[1]).slice(0,k||5)}
 /* sozinhas, estas palavras não dizem o assunto */
@@ -46,13 +47,13 @@ const APEL={arroz:'arroz|arroz branco',arroz_int:'arroz integral',macarrao:'mass
 let ALN=null;const nomes=()=>{if(ALN)return ALN;const o=[];for(const a of window.ALIM){const s=new Set([norm(a.n.replace(/\(.*?\)|,.*$/g,'')).trim(),...(APEL[a.id]||'').split('|').filter(Boolean).map(x=>norm(x).trim())]);for(const n of s)o.push([n,a.id])}return ALN=o.sort((x,y)=>y[0].length-x[0].length)};
 const FORA='pizza churrasco sushi temaki strogonoff estrogonofe esfiha acaraje panqueca sopa sorvete pudim brigadeiro nuggets salsicha linguica bacon presunto maionese pipoca salame hotdog cachorro picanha camarao suco vitamina cereal granola lasanha risoto feijoada moqueca torta'.split(' ');
 /* acha os alimentos da tabela e quanto de cada; o que não está na tabela volta em fora */
-function alimentos(q0,S){let q=q0;const its=[],fora=[];const meus=((S&&S.meus)||[]).map(m=>[norm(m.n).trim(),m.id]).filter(m=>m[0].length>2);
+function alimentos(q0,S){let q=q0;const its=[],fora=[],ord=[];const meus=((S&&S.meus)||[]).map(m=>[norm(m.n).trim(),m.id]).filter(m=>m[0].length>2);
   for(const[n,id]of[...meus,...nomes()]){const i=q.indexOf(' '+n+' ');if(i<0||its.some(x=>x[0]===id))continue;const a=N.item(id,S),ant=q.slice(0,i+1);const m=new RegExp('(?: '+RN+')?(?: (g|gramas?|ml|colher(?:es)?|fatias?|conchas?|pedacos?|unidades?|copos?|potes?|xicaras?|doses?|scoops?|files?|bifes?|latas?|punhados?|pratos?|escumadeiras?))?(?: (?:de sopa|cheias?|grandes?|pequenas?|medias?|rasas?))*(?: de| d[oa])? $').exec(ant);let n1=m&&nu(m[1]),un=m&&m[2],k=1;
     if(n1){if(/^(?:g|gramas?|ml)$/.test(un||''))k=a.g?n1/a.g:1;else{const h=/^(\d+) (\S+)/.exec(a.m||''),mesma=un&&h&&norm(h[2]).trim().slice(0,4)===un.slice(0,4);k=mesma?n1/+h[1]:un?(/^colher|^escum/.test(un)?n1/4:n1):h&&+h[1]>1?(n1>=+h[1]?n1/+h[1]:1):n1}}
-    if(/omelete/.test(n)&&!n1)k=2;its.push([id,cl(Math.round(k*2)/2,.5,8)]);if(/salada/.test(n))its.push(['tomate',1]);q=q.slice(0,i+1)+'# '+q.slice(i+n.length+2)}
+    if(/omelete/.test(n)&&!n1)k=2;const o=q0.indexOf(' '+n+' ');ord.push(o);its.push([id,cl(Math.round(k*2)/2,.5,8)]);if(/salada/.test(n)&&!its.some(x=>x[0]==='tomate')){ord.push(o);its.push(['tomate',1])}q=q.slice(0,i+1)+'# '+q.slice(i+n.length+2)}
   for(const f of FORA)if(q.includes(' '+f+' '))fora.push(f);
   if(!its.length&&!fora.length)for(const w of q.split(' '))if(w.length>4&&!PARADA.has(w))for(const[n,id]of nomes())if(!n.includes(' ')&&n.length>4&&n[0]===w[0]&&dist(w,n,1)===1){its.push([id,1]);break}
-  return{its,fora}}
+  return{its:its.map((x,i)=>[x,ord[i]]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]),fora}}
 const nomeIt=([id,k],S)=>min1(N.item(id,S).n.replace(/ \(.*/,''))+(k!==1?' ('+N.porcao(id,k,S)+')':'');
 
 /* ---------- saúde antes de treino ---------- */
@@ -323,7 +324,7 @@ function responde(S,txt,agora,conv){
   if(F&&!ex){const r=F.entende(q,X,txt);if(r)return fim(r)}
   /* uma frase pode trazer várias ações */
   const ps=/ (?:monta|monte|sugere|sugira|prepara) /.test(q)&&!FEITO.test(q)&&!/ (?:comi|almocei|jantei) /.test(q)?[q]:partes(txt),fez=[],resto=[];for(const x of ps){const a=F&&F.parte(x,X,txt)||acao(x,X);if(a){fez.push(a);X.conv={...conv,ult:a.id}}else resto.push(x)}X.conv=conv;
-  if(fez.length){/* dois ou mais registros: um cartão só, um botão só */const cs=fez.filter(a=>a.cartao),um=cs.length>1;if(um)for(const a of cs)a.t=a.t.replace(/ (?:Posso salvar|Somo ou troco)\?/,'');
+  if(fez.length){/* dois ou mais registros: um cartão só, um botão só */const cs=fez.filter(a=>a.cartao),um=cs.length>1;fez.sort((a,b)=>!!a.cartao-!!b.cartao);if(um)for(const a of cs)a.t=a.t.replace(/ (?:Posso salvar|Somo ou troco)\?| Um dia sozinho[^.]*\./g,'');
     const o={id:fez[0].id,t:fez.map(a=>a.t).join(' ')+(um?' Posso salvar tudo?':''),lig:fez.map(a=>a.lig).find(Boolean),cartao:cs.length?{t:cs[0].cartao.t,l:cs.flatMap(a=>a.cartao.l),nota:um?'':cs[0].cartao.nota}:undefined,acoes:um?[{nome:'varios',args:{l:cs.map(a=>a.acoes[0])},rot:'Salvar tudo',conf:1},...fez.filter(a=>!a.cartao).flatMap(a=>a.acoes)]:fez.flatMap(a=>a.acoes),ops:fez.flatMap(a=>a.ops||[]),espera:um?null:fez.map(a=>a.espera).filter(Boolean).pop(),f:fez.flatMap(a=>a.f||[]),pq:null},pg=resto.filter(x=>x.trim().split(' ').length>1&&(HIPO.test(x)||/\?/.test(txt)));
     if(pg.length){const y=conhece(norm(pg[0]),raizes(pg[0]),X);if(y&&y[1]>.5){o.t+=' '+y[0].t;o.acoes.push(...(y[0].acoes||[]));o.fontes=y[0].fontes;o.f=[...(o.f||[]),...(y[0].f||[])]}}
     if(!o.fontes)delete o.fontes;return fim(o)}
@@ -362,9 +363,9 @@ function sugestoes(S,agora,conv){const p=S.perfil,c=G.ctx(S,agora),h=c.min,o=[],
   if(c.md.num&&h>c.ag.almoco)ad('Quanto falta de proteína?');if(h>c.ag.dorme-240)ad('Até que horas posso tomar café?',c.cafOk);
   for(const x of['Estou evoluindo?','Creatina vale a pena?','Preciso ir até a falha?','Como foi minha semana?','Treinar em jejum funciona?','Quem é você?'])if(!(/jejum|Creatina/.test(x)&&!c.md.num))ad(x);
   return o.slice(0,9)}
-const abertura=(S,agora)=>{const a=G.proximo(S,agora)[0],X={agora,nome:String(S.perfil.nome).split(' ')[0]};return{id:'abre-conversa',t:`${oiDe(X)}, ${X.nome}. ${a.f}`,pq:a.pq,acoes:a.id==='ok'?[]:[deV(a)],fontes:[],ops:[]}};
+const abertura=(S,agora)=>{const rt=window.IAF&&IAF.retoma&&IAF.retoma(S,agora);if(rt)return{id:'abre-conversa',t:`${oiDe({agora})}, ${String(S.perfil.nome).split(' ')[0]}. ${rt.t}`,acoes:[],fontes:[],ops:rt.ops};const a=G.proximo(S,agora)[0],X={agora,nome:String(S.perfil.nome).split(' ')[0]};return{id:'abre-conversa',t:`${oiDe(X)}, ${X.nome}. ${a.f}`,pq:a.pq,acoes:a.id==='ok'?[]:[deV(a)],fontes:[],ops:[]}};
 /* cartão, plano e lista também passam pelo filtro de quem não vê números */
 const temNum=(t,md)=>!md.num&&NCOM.test(t)||!md.agua&&NAG.test(t);
 function extra(r,md){const o={};if(r.cartao)o.cartao={...r.cartao,l:r.cartao.l.filter(x=>!temNum(x[1],md))};if(r.plano)o.plano=r.plano.map(x=>({...x,s:x.s&&temNum(x.s,md)?'':x.s}));if(r.lista)o.lista=r.lista.filter(x=>!temNum(x,md));return o}
-window.IA={_:{EXN,FORA,REFN,HIPO,TERC,NEG,PEDE,SIM,NAO,exercicio,musculo,alimentos,refDe,nomeIt,bAbre,acao},explica:(S,k,t)=>window.IAF.explica(S,k,t),CFG,responde,raizes,raiz,busca:(t,k)=>busca(raizes(t),k),trecho,fontesDe,sugestoes,abertura,semNumeros,saude:t=>saude(norm(t)),alimentos,NCOM,NAG};
+window.IA={LINHA,_:{EXN,FORA,REFN,HIPO,TERC,NEG,PEDE,SIM,NAO,exercicio,musculo,alimentos,refDe,nomeIt,bAbre,acao},explica:(S,k,t)=>window.IAF.explica(S,k,t),CFG,responde,raizes,raiz,busca:(t,k)=>busca(raizes(t),k),trecho,fontesDe,sugestoes,abertura,semNumeros,saude:t=>saude(norm(t)),alimentos,NCOM,NAG};
 })();
