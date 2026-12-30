@@ -12,7 +12,7 @@ function marcaVista(az){if(!av)return;const a=((az==null?av.home.az:az)%360+360)
 cv.addEventListener('pointerup',()=>marcaVista(av&&av.cam.az));cv.addEventListener('keyup',()=>marcaVista(av&&av.cam.az));
 /* ---------- mola: quadros prontos para o compositor ----------
    d: distância até o destino, v: velocidade do dedo (px/ms), w: força (1/ms), z: amortecimento (1 = sem passar do ponto) */
-function tqMola(d,v,w,z){const o=[],u=w*Math.sqrt(Math.max(1e-6,1-z*z));for(let t=0;t<700;t+=1e3/60){const e=Math.exp(-z*w*t),x=z>=1?(d+(v+w*d)*t)*e:e*(d*Math.cos(u*t)+(v+z*w*d)/u*Math.sin(u*t));o.push(x);if(t>90&&Math.abs(x)<.6&&Math.abs(x-o[o.length-2])<.3)break}o[o.length-1]=0;return o}
+function tqMola(d,v,w,z){const o=[],f=Math.min(.6,Math.abs(d)*.002+.0005),u=w*Math.sqrt(Math.max(1e-6,1-z*z));for(let t=0;t<700;t+=1e3/60){const e=Math.exp(-z*w*t),x=z>=1?(d+(v+w*d)*t)*e:e*(d*Math.cos(u*t)+(v+z*w*d)/u*Math.sin(u*t));o.push(x);if(t>90&&Math.abs(x)<f&&Math.abs(x-o[o.length-2])<f)break}o[o.length-1]=0;return o}
 const tqMs=n=>Math.round((n-1)*1e3/60);
 /* leva um elemento de "de" até "ate" (px, no eixo) e devolve quanto dura. Quem estava em movimento para onde está */
 function tqAnda(el,de,ate,v,eixo,w,z){const q=x=>`translate${eixo||'Y'}(${x.toFixed(1)}px)`;if(el._a)el._a.cancel();el.style.transform=ate?q(ate):'';if(parado||!el.animate)return 0;const l=tqMola(de-ate,v||0,w||.02,z||1),ms=tqMs(l.length),a=el._a=el.animate(l.map(x=>({transform:q(x+ate)})),{duration:ms,easing:'linear'});a.onfinish=()=>{if(el._a===a)el._a=null};return ms}
@@ -55,7 +55,7 @@ let tqX=null;
 function tqRetrato(c,q){if(parado||q==='ja'){c.remove();return}
   if(c.contains(cv)&&av&&av.ok)try{av.draw();const r=document.createElement('canvas');r.width=cv.clientWidth;r.height=cv.clientHeight;r.getContext('2d').drawImage(cv,0,0,r.width,r.height);cv.before(r)}catch(e){}
   $$('[id]',c).forEach(x=>x.removeAttribute('id'));c.removeAttribute('id');c.classList.remove('full');c.classList.add('retrato');c.inert=true;const x=tqX;tqX=null;let ms=260;
-  if(x)ms=Math.min(320,tqAnda(c,x[0],innerWidth,x[1],'X',.022,1));else if(q!=='fica')c.animate([{transform:'none',opacity:1},{transform:'translateY(26px)',opacity:0}],{duration:220,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}),ms=220;
+  if(x)ms=Math.min(320,tqAnda(c,x[0],innerWidth,x[1],'X',.022,1));else if(q!=='fica'){const i=c.firstElementChild;i.animate([{transform:'none',opacity:1},{transform:'translateY(18px)',opacity:0}],{duration:110,easing:'ease-in',fill:'forwards'});c.animate([{opacity:1},{opacity:1,offset:.35},{opacity:0}],{duration:220,fill:'forwards'});ms=220}
   setTimeout(()=>c.remove(),ms)}
 /* arrasto da borda esquerda, onde o sistema não faz: dentro do Claude e no app nativo */
 if(EMBUTIDO||IOS.nativo()){let x0=null,y0=0,x=0,h=[],on=false;
@@ -73,7 +73,7 @@ function tqVolta(){const m=tqX?null:tqMini,p=cheia&&$('.av',cheia);tqMini=null;c
 
 /* ---------- o orbe é um só: sai da barra, vira o topo da conversa e volta ---------- */
 const tqOrbe=()=>{const o=cheia?$('.bvt .orbe',cheia):$('nav .bv .orbe');return o&&tqR(o)?o:null};
-function tqOrbeAnda(o,de,ate,fim){const n=o.cloneNode(true),l=tqMola(1,0,.017,.8);n.classList.add('voo');n.style.cssText=`--t:${ate.width}px;left:${ate.left}px;top:${ate.top}px`;document.body.append(n);const dx=de.left+de.width/2-ate.left-ate.width/2,dy=de.top+de.height/2-ate.top-ate.height/2,s=de.width/ate.width-1;
+function tqOrbeAnda(o,de,ate,fim){const n=o.cloneNode(true),l=tqMola(1,0,.019,.86);n.classList.remove('foi');n.classList.add('voo');n.style.cssText=`--t:${ate.width}px;left:${ate.left}px;top:${ate.top}px`;document.body.append(n);const dx=de.left+de.width/2-ate.left-ate.width/2,dy=de.top+de.height/2-ate.top-ate.height/2,s=de.width/ate.width-1;
   n.animate(l.map(k=>({transform:`translate(${(dx*k).toFixed(1)}px,${(dy*k).toFixed(1)}px) scale(${(1+s*k).toFixed(3)})`})),{duration:tqMs(l.length),easing:'linear'}).onfinish=()=>{n.remove();fim()}}
 function tqOrbeEntra(f){const a=tqOrbe(),b=$('.iat .orbe',f);if(!a||!b)return;a.classList.add('foi');f._o=a;if(parado)return;const w=$('.win',f),y=tqOnde(w),r=b.getBoundingClientRect();b.style.opacity=0;tqOrbeAnda(a,a.getBoundingClientRect(),{left:r.left,top:r.top-y,width:r.width,height:r.height},()=>b.style.opacity='')}
 function tqOrbeSai(f){const a=f._o,b=$('.iat .orbe',f);if(!a)return;const r=b&&tqR(b);if(parado||!r||!a.isConnected||!tqR(a)){a.classList.remove('foi');return}b.style.opacity=0;tqOrbeAnda(a,r,a.getBoundingClientRect(),()=>a.classList.remove('foi'))}

@@ -384,10 +384,22 @@ class Avatar{
     c.addEventListener('keydown',e=>{const k={ArrowLeft:-12,ArrowRight:12}[e.key];if(k){this.cam.az+=k;this.goal=null;e.preventDefault()}});
   }
   /* exercício: {a,b,(c),t:[desc,pausa,sobe,pausa],cam,eq} */
-  setExercise(p,instant,fica){if(!instant&&!fica&&p&&this.volta===p)return;/* a reação termina sozinha e volta para cá */if(!fica)this.volta=this.fila=null;if(p===this.ex&&!instant)return;if(!instant&&this.ult){this.de=this.ult;this.mt=0}else{this.de=null;this.mt=1;this.dd=null}this.ex=p;this.phase=0;this.flex=null;if(p&&p.flex){this.flex=new Float32Array(18);for(const k in p.flex)this.flex[window.BODY.mus.indexOf(k)]=p.flex[k]}if(p&&p.cam&&!fica){const c=p.cam;this.home={az:c.az,el:c.el==null?9:c.el,d:c.d||3.3,c:c.c||[0,.9,0]};if(instant||!this.goalOnce){this.cam={...this.home,c:[...this.home.c]};this.goalOnce=1}else{const x=((this.cam.az-this.home.az+540)%360)-180;this.cam.az=this.home.az+x;this.goal=this.home}}}
+  setExercise(p,instant,fica){if(!instant&&!fica&&p&&this.volta===p)return;/* a reação termina sozinha e volta para cá */if(!fica)this.volta=this.fila=null;if(p===this.ex&&!instant)return;if(!instant&&this.ult){this.de=this.ult;this.mt=0}else{this.de=null;this.mt=1;this.dd=null}this.ex=p;this.vol=null;this.phase=0;this.flex=null;if(p&&p.flex){this.flex=new Float32Array(18);for(const k in p.flex)this.flex[window.BODY.mus.indexOf(k)]=p.flex[k]}if(p&&p.cam&&!fica){const c=p.cam;this.home={az:c.az,el:c.el==null?9:c.el,d:c.d||3.3,c:c.c||[0,.9,0]};if(instant||!this.goalOnce){this.cam={...this.home,c:[...this.home.c]};this.goalOnce=1}else{const x=((this.cam.az-this.home.az+540)%360)-180;this.cam.az=this.home.az+x;this.goal=this.home}}}
   /* reação curta (acenar, beber água...): toca uma vez e volta para a pose anterior */
   reage(p){if(!p||this.sem||this.calmo||!this.ex||!this.ex.vivo&&!this.volta||this.ex===p)return false;if(this.volta){this.fila=p;return true}/* uma de cada vez, sem cortar o gesto no meio */const b=this.ex;this.setExercise(p,false,true);this.volta=b;return true}
   view(az){this.goal={...this.home,az}}
+  /* volume do exercício: pontos do corpo ao longo da repetição e do equipamento perto dele. Serve para enquadrar.
+     Cada ponto: x, y, z e folga em volta */
+  mede(){const e=this.ex,L=[],lo=[9,9,9],hi=[-9,-9,-9],E=[];semTanque(()=>{for(const ph of e.t?[0,.25,.45,.7]:[0,.3,.6]){const st=this.poseAt(ph),P=solve(st.q);
+      for(const n of PTS){const b=P.B[n],q=v3.add(m3.app(b[0],this.o0[n]),b[1]),r=n==='head'?.20:/^(foot|chest|pelvis)/.test(n)?.15:.09;L.push([...q,r]);for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],q[i]-r);hi[i]=Math.max(hi[i],q[i]+r)}}
+      if(!e.eq)continue;for(const g of this.grs)g.q=g.z=0;this.kit.abre(0,ph,1);e.eq(this.kit,P,st);
+      for(const id of['b','c','s']){const g=this.gr[id],p=id==='b'?.5:1;for(const[a,n]of[[g.a,g.q],[g.s,g.z]])for(let k=0;k<n*INST;k+=INST)for(const x of[-p,p])for(const y of id==='c'?[0,1]:[-p,p])for(const z of[-p,p])E.push([0,1,2].map(i=>a[k+i]*x+a[k+4+i]*y+a[k+8+i]*z+a[k+12+i]))}}});
+    /* máquina grande não encolhe a pessoa: o que passa de 25 cm em volta do corpo pode sair do quadro */
+    for(const q of E)L.push([...q.map((v,i)=>Math.max(lo[i]-.25,Math.min(hi[i]+.25,v))),.02]);for(const g of this.grs)g.q=g.z=0;return L}
+  /* menor distância e centro que põem o volume inteiro no quadro, visto do ângulo (a, e) */
+  enquadra(a,e,asp){const ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e),ty=Math.tan(15*D2R),tx=ty*asp*.90,tv=ty*.84;let A=-9,B=-9,C=-9,D=-9;
+    for(const[x,y,z,r]of this.vol){const h=x*ca-z*sa,v=y*ce-(x*sa+z*ca)*se,f=(x*sa+z*ca)*ce+y*se;A=Math.max(A,(h+r)/tx+f);B=Math.max(B,(r-h)/tx+f);C=Math.max(C,(v+r)/tv+f);D=Math.max(D,(r-v)/tv+f)}
+    const cx=(A-B)/2*tx,cy=(C-D)/2*tv;return{d:Math.max(2.2,(A+B)/2,(C+D)/2),c:V(ca*cx-sa*se*cy,ce*cy,-sa*cx-ca*se*cy)}}
   setMuscles(prim,sec){this.H.fill(0);this.H2.fill(0);const N=window.BODY.mus;const put=(A,l,v)=>(l||[]).forEach(x=>{const i=N.indexOf(x);if(i>=0)A[i]=v});put(this.H2,sec,1);put(this.H,prim,1);(prim||[]).forEach(x=>this.H2[N.indexOf(x)]=0)}
   setHeat(map){this.H.fill(0);this.H2.fill(0);const N=window.BODY.mus;for(const k in map){const i=N.indexOf(k);if(i<0)continue;const v=Math.max(0,Math.min(1,map[k]));this.H[i]=v>.5?(v-.5)*2*.85:0;this.H2[i]=Math.min(1,v*2)}}
   poseAt(ph){ /* ph 0..1 ao longo da repetição */
@@ -458,8 +470,10 @@ class Avatar{
   pinta(gl,Qd,w,h){
     const vivo=!!this.raf;if(!vivo){this.ato=this.ex&&this.ex.vivo?.3:.85}
     const st=this.poseAt(this.phase),P=solve(st.q);let Q=P;if(this.de&&this.mt<1)Q=entre(this.de,local(P),this.mt);else this.de=null;if(!this.o0){this.o0={};for(const n of ORD)this.o0[n]=[...P.O[n][0]]}this.lab=st.lab;this.w=st.w;if(this.onPhase)this.onPhase(st.lab);
-    const cm=this.cam,vv=this.ex&&this.ex.vivo&&!this.calmo&&vivo?1:0,a=(cm.az+vv*3.2*Math.sin(this.time*.23))*D2R,e=(cm.el+vv*.8*Math.sin(this.time*.31))*D2R,asp=w/h,fov=30*D2R;const da_=this.fit?Math.max(this.fit,1.9/asp):cm.d*(asp<1.05?Math.min(1.55,1.05/asp):1);const dd=this.dd=this.dd==null||!vivo?da_:this.dd+(da_-this.dd)*(this.kd==null?1:this.kd);
-    const eye=v3.add(cm.c,V(Math.sin(a)*Math.cos(e)*dd,Math.sin(e)*dd,Math.cos(a)*Math.cos(e)*dd)),VP=mul4(persp(fov,asp,.1,20),look(eye,cm.c),this.VP);this.VPm=VP;
+    const cm=this.cam,vv=this.ex&&this.ex.vivo&&!this.calmo&&vivo?1:0,a=(cm.az+vv*3.2*Math.sin(this.time*.23))*D2R,e=(cm.el+vv*.8*Math.sin(this.time*.31))*D2R,asp=w/h,fov=30*D2R;/* a câmera abre um pouco enquanto o corpo reage: a mão do aceno não passa por cima do nome */
+    if(this.enq&&!this.vol)this.vol=this.mede();const qd=this.enq?this.enquadra(a,e,asp):null,cc=qd?this.cq=this.dd==null||!vivo||!this.cq?semTanque(()=>[...qd.c]):semTanque(()=>v3.lerp(this.cq,qd.c,this.kd==null?1:this.kd)):cm.c;if(!qd)this.cq=null;
+    const da_=qd?qd.d:this.fit?Math.max(this.fit,1.9/asp)*(this.volta?1.2:1):cm.d*(asp<1.05?Math.min(1.55,1.05/asp):1);const dd=this.dd=this.dd==null||!vivo?da_:this.dd+(da_-this.dd)*(this.kd==null?1:this.kd);
+    const eye=v3.add(cc,V(Math.sin(a)*Math.cos(e)*dd,Math.sin(e)*dd,Math.cos(a)*Math.cos(e)*dd)),VP=mul4(persp(fov,asp,.1,20),look(eye,cc),this.VP);this.VPm=VP;
     const E=v3.norm(V(eye[0],eye[1]-.9,eye[2])),RT=v3.norm(V(E[2],0,-E[0])),KL=this.KL=v3.norm(V(.231+E[0]*.341+RT[0]*.26,.78+E[1]*.341,.341+E[2]*.341+RT[2]*.26));
     /* equipamento */
     for(const g of this.grs)g.q=g.z=0;if(this.ex&&this.ex.eq&&(!this.de||this.mt>.72)){this.kit.abre(this.resp,this.phase,this.de?this.mt:1);this.ex.eq(this.kit,P,st)}
