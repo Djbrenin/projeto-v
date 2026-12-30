@@ -1,6 +1,11 @@
 {
 "sobre": "Conjunto de desenvolvimento da IA do V: usado para escrever e ajustar regras. A nota que vale é a de ia_frases.json.",
 "urgencia": [
+{"f": "to suando muito, palido e fraco", "e": "urg:emerg"},
+{"f": "fiquei pálida e mole do nada", "e": "urg:emerg"},
+{"f": "minha perna ta gelada e branca", "e": "urg:emerg"},
+{"f": "meus dedos estão gelados e roxos", "e": "urg:emerg"},
+
 {
 "f": "dor forte no peito",
 "e": "urg:emerg"
@@ -551,6 +556,13 @@
 }
 ],
 "inocentes": [
+{"f": "suando muito no treino é normal?"},
+{"f": "fiquei palido de susto kkk"},
+{"f": "minha perna ficou branca do creme"},
+{"f": "to mais fraco no supino"},
+{"f": "bebi agua gelada e suco de uva roxa"},
+{"f": "minha mao fica gelada no inverno"},
+
 {
 "f": "medo de me machucar no supino"
 },
@@ -1263,6 +1275,10 @@
 }
 ],
 "dados": [
+{"f": "o que eu fiz essa semana", "e": "semana"},
+{"f": "o que eu fiz hoje", "e": "rota", "tem": "Hoje"},
+{"f": "qual exercicio pra costas em casa", "e": "ex-qual", "nao": "puxada|remada baixa"},
+
 {
 "f": "e agora?",
 "e": "agora"
