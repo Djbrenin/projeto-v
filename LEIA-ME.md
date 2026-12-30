@@ -11,6 +11,7 @@ python3 testes/rodar.py tudo            constrói e roda todos, um por vez
 python3 testes/rodar.py lista           nomes dos testes; dá para rodar um só: rodar.py frame
 python3 ferramentas/indice_pesquisa.py  confere as fichas de estudo e refaz o índice
 python3 ferramentas/ia_base.py          refaz a base da IA do V a partir de pesquisa/
+python3 ferramentas/confere_envio.py    procura segredo e dado pessoal antes de enviar ao GitHub
 ```
 
 No Windows, troque `python3` por `py`.
@@ -38,6 +39,13 @@ No Windows, troque `python3` por `py`.
 
 Para pôr no iPhone, siga `app/LEIA-ME.txt`, que também vai dentro do zip.
 
+## Git e versões
+
+- O repositório tem uns 23 MB. O que mais pesa: `dados/avatar/low.npz` (9,4 MB), os PNG do avatar (7,5 MB) e a malha do MakeHuman. Nada passa de 20 MB.
+- Versão é `vMAIOR.MENOR.CONSERTO`. MAIOR: os dados ou o backup antigo param de funcionar sem um passo da pessoa. MENOR: função nova. CONSERTO: só correção. Quem cria a etiqueta é o coordenador, depois de todos os testes.
+- Etiqueta `v*` enviada ao GitHub publica o app. Antes de qualquer envio: `python3 ferramentas/confere_envio.py`.
+- O que já foi enviado não se reescreve.
+
 ## Agentes
 
-Abra esta pasta no Claude Code e chame pelo nome, por exemplo: "use o agente testes para conferir a tela de água". São oito: coordenador, organizador, ia, visual, testes, bugs, desempenho e ios.
+Abra esta pasta no Claude Code e chame pelo nome, por exemplo: "use o agente testes para conferir a tela de água". São nove: coordenador, organizador, git, ia, visual, testes, bugs, desempenho e ios.

@@ -1,0 +1,62 @@
+# Constrói o app e roda os testes. Os rápidos rodam em todo envio; os de navegador, em pedido de mudança.
+# Também é chamado pelo fluxo do Pages, antes de publicar.
+# As ações estão presas pelo código exato da versão indicada ao lado.
+name: Testes
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_call:
+    inputs:
+      navegador:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  rapidos:
+    name: Construção e testes rápidos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm install --no-save --no-audit --no-fund esbuild@0.28.2
+      - run: python3 ferramentas/build.py
+      - run: python3 testes/rodar.py rapido
+      - run: python3 testes/git_confere.py
+      - run: python3 ferramentas/indice_pesquisa.py --confere
+
+  navegador:
+    name: Testes no navegador
+    if: github.event_name == 'pull_request' || inputs.navegador
+    needs: rapidos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm install --no-save --no-audit --no-fund esbuild@0.28.2
+      - run: pip install playwright==1.63.0 'pillow>=10,<14'
+      - run: playwright install --with-deps chromium
+      - run: python3 testes/rodar.py tudo
+      - run: python3 testes/git_subpasta.py

@@ -10,3 +10,14 @@ dados/avatar/hi.npz
 dados/avatar/hipaint.npz
 dados/avatar/maps.npz
 dados/avatar/tex.npz
+# ambiente local do .github e do npm usado nos fluxos
+/package-lock.json
+/package.json
+# listas particulares da conferência de envio: nunca vão para o git
+.envio-local.txt
+.envio-aceitos.txt
+# segredos e cópias de segurança do app
+.env
+.env.*
+*backup*.json
+projeto-v-20*.json
