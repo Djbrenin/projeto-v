@@ -5,7 +5,7 @@ __pycache__/
 node_modules/
 .DS_Store
 Thumbs.db
-# dados do avatar grandes demais para o git; dados/LEIA-ME.md diz como refazer
+# dados do avatar grandes demais para o git; dados/README.md diz como refazer
 dados/avatar/hi.npz
 dados/avatar/hipaint.npz
 dados/avatar/maps.npz

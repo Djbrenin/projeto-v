@@ -1,0 +1,65 @@
+"""Cuida das versões do projeto.
+
+    python3 ferramentas/versao.py                 mostra a versão atual
+    python3 ferramentas/versao.py nova 3.2.0 "título"   abre a próxima versão no CHANGELOG.md
+    python3 ferramentas/versao.py confere [v3.2.0]     tudo bate? (com a etiqueta, confere também o número dela)
+    python3 ferramentas/versao.py notas [3.2.0]        o texto da versão, para a página de Releases
+
+A versão fica em VERSAO. O texto de cada uma fica em CHANGELOG.md; o que está em "### No app" aparece dentro do app, em Ajustes.
+"""
+import re,sys,datetime
+from caminhos import RAIZ,le,grava
+CAB=re.compile(r'^## \[(\d+)\.(\d+)\.(\d+)\] (\d{2}/\d{2}/\d{4}): (.+)$',re.M)
+def atual(): return le(RAIZ/'VERSAO').strip()
+def versoes():
+    """[{v,d,t,texto,app}], da mais nova para a mais antiga"""
+    s=le(RAIZ/'CHANGELOG.md'); ms=list(CAB.finditer(s)); r=[]
+    for i,m in enumerate(ms):
+        c=s[m.end():ms[i+1].start() if i+1<len(ms) else len(s)].strip(); a=re.search(r'### No app\n(.*?)(?=\n### |\Z)',c,re.S)
+        r.append({'v':'.'.join(m.groups()[:3]),'d':m[4],'t':m[5],'texto':c,'app':[re.sub(r' \(#[^)]*\)','',x[2:]).strip() for x in (a[1] if a else '').splitlines() if x.startswith('- ')]})
+    return r
+def para_app(n=4): return [{k:x[k] for k in('v','d','t','app')} for x in versoes() if x['app']][:n]
+def erros():
+    """linhas da tabela de documentos/ERROS.md: (número, gravidade, o quê, achado, corrigido, teste)"""
+    return [tuple(c.strip() for c in l.strip().strip('|').split('|')) for l in le(RAIZ/'documentos/ERROS.md').splitlines() if re.match(r'\| ?\d+ ?\|',l)]
+def links():
+    """links para arquivos do projeto que não existem, nas páginas em Markdown"""
+    r=[]
+    for p in [*RAIZ.glob('*.md'),*(q for d in('app','agentes','dados','documentos','ferramentas','ios-nativo','pesquisa','testes','.github') for q in (RAIZ/d).glob('*.md')),RAIZ/'pesquisa/conversas/README.md']:
+        for a in re.findall(r'(?:\]\(|src=")([^)"\s]+)',le(p)):
+            if not re.match(r'(https?:|mailto:|#)',a) and not (p.parent/a.split('#')[0]).exists(): r.append(f'{p.relative_to(RAIZ).as_posix()} aponta para {a}, que não existe')
+    return r
+def confere(etiqueta=None):
+    f=[]; vs=versoes(); num=[tuple(map(int,x['v'].split('.'))) for x in vs]; v=atual()
+    if not vs or vs[0]['v']!=v: f.append(f'VERSAO diz {v}, e a primeira do CHANGELOG.md é {vs[0]["v"] if vs else "nenhuma"}')
+    if num!=sorted(set(num),reverse=True): f.append('versões repetidas ou fora de ordem no CHANGELOG.md')
+    f+=[f'{x["v"]} está sem texto' for x in vs if not re.search(r'^- .',x['texto'],re.M)]+[f'{x["v"]} ainda tem texto de modelo' for x in vs if 'ESCREVA' in x['texto']]
+    if etiqueta and etiqueta.lstrip('v')!=v: f.append(f'a etiqueta é {etiqueta}, e VERSAO diz {v}')
+    es=erros(); ns=[int(e[0]) for e in es]; conhecidas={x['v'] for x in vs}
+    if ns!=list(range(1,len(ns)+1)): f.append('os erros precisam estar numerados em ordem, sem pular')
+    for e in es:
+        if len(e)!=6: f.append(f'erro {e[0]}: a linha precisa de 6 colunas'); continue
+        if e[1] not in 'ABCD': f.append(f'erro {e[0]}: gravidade {e[1]}')
+        for c in e[3:5]:
+            if c!='aberto' and c not in conhecidas: f.append(f'erro {e[0]}: a versão {c} não está no CHANGELOG.md')
+        t=re.findall(r'`([\w-]+\.(?:py|js))',e[5])
+        if e[4]!='aberto' and not t: f.append(f'erro {e[0]}: corrigido sem teste que o vigie')
+        f+=[f'erro {e[0]}: não existe o teste {x}' for x in t if not (RAIZ/'testes'/x).exists() and not (RAIZ/'ferramentas'/x).exists()]
+    citados={int(n) for x in vs for a,b in re.findall(r'#(\d+)(?: a #(\d+))?',x['texto']) for n in range(int(a),int(b or a)+1)}
+    f+=links()+[f'o CHANGELOG.md cita o erro #{n}, que não está em ERROS.md' for n in sorted(citados-set(ns))]
+    return f
+def nova(v,titulo):
+    if not re.fullmatch(r'\d+\.\d+\.\d+',v): sys.exit('Use três números, como 3.2.0')
+    if tuple(map(int,v.split('.')))<=tuple(map(int,atual().split('.'))): sys.exit(f'A versão atual já é {atual()}')
+    p=RAIZ/'CHANGELOG.md'; s=le(p); m=CAB.search(s)
+    grava(p,s[:m.start()]+f'## [{v}] {datetime.date.today():%d/%m/%Y}: {titulo}\n\n### No app\n- ESCREVA aqui, em linguagem simples, o que a pessoa vai notar.\n\n### No projeto\n- ESCREVA aqui o que mudou por dentro, ou apague esta parte.\n\n'+s[m.start():]); grava(RAIZ/'VERSAO',v+'\n')
+    print(f'Aberta a {v}. Escreva o texto dela em CHANGELOG.md.')
+if __name__=='__main__':
+    a=sys.argv[1:]
+    if not a: print(atual())
+    elif a[0]=='nova' and len(a)==3: nova(a[1],a[2])
+    elif a[0]=='notas':
+        x=next((x for x in versoes() if x['v']==(a[1].lstrip('v') if len(a)>1 else atual())),None); print(x['texto'] if x else sys.exit('versão não encontrada'))
+    elif a[0]=='confere':
+        f=confere(a[1] if len(a)>1 else None); print('\n'.join('FALHOU  '+x for x in f) or f'Tudo bate: versão {atual()}, {len(versoes())} versões e {len(erros())} erros registrados.'); sys.exit(bool(f))
+    else: print(__doc__); sys.exit(2)

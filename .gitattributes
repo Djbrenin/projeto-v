@@ -13,3 +13,8 @@ app/thumbs.js linguist-generated -diff
 app/ia_base.js linguist-generated
 app/alim.js linguist-generated
 *.jpg binary
+*.gif binary
+# dados de teste e de origem não contam como código na barra de linguagens do GitHub
+testes/*.json linguist-vendored
+dados/** linguist-vendored
+ios-nativo/ios/** linguist-vendored

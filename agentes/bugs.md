@@ -29,13 +29,14 @@ python3 testes/rodar.py flow desk noite2
 
 ## Pronto quando
 
+- Todo erro confirmado está em `documentos/ERROS.md`, com a versão e o teste que o vigia, e `python3 ferramentas/versao.py confere` passa.
 - Nenhum bug A ou B aberto.
 - Cada correção tem teste.
 - Dados antigos e backup continuam abrindo.
 
 ## Regras comuns
 
-- Leia `LEIA-ME.md`, `documentos/ARQUITETURA.md` e, se houver rodada em andamento, `agentes/PLANO.md`. Se o plano disser outra coisa sobre donos de arquivo, vale o plano.
+- Leia `documentos/PROGRAMAR.md`, `documentos/ARQUITETURA.md` e, se houver rodada em andamento, `agentes/PLANO.md`. Se o plano disser outra coisa sobre donos de arquivo, vale o plano.
 - Trabalhe na sua cópia (`git worktree add ../w/bugs -b bugs`) e só mexa nos arquivos de que é dono. Precisou de outro? A menor mudança possível, em commit separado que começa com `[fora]`, e avise no relatório.
 - Tudo que a pessoa lê é em português do Brasil, frases curtas, sem jargão, sem emoji e sem travessão longo.
 - O app é um guia. Nunca substitui profissional de saúde. Emergência: 192. Sofrimento emocional: CVV 188.

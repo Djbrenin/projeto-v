@@ -1,80 +1,95 @@
+<p align="center">
+  <img src="documentos/fotos/capa.jpg" alt="Projeto V: guia de treino, água, alimentação e trabalho noturno, com avatar 3D. Feito com inteligência artificial, sem fins lucrativos." width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/Djbrenin/projeto-v/releases"><img alt="Versão mais nova" src="https://img.shields.io/github/v/release/Djbrenin/projeto-v?label=vers%C3%A3o&color=0b7285"></a>
+  <a href="https://github.com/Djbrenin/projeto-v/actions/workflows/testes.yml"><img alt="Resultado dos testes" src="https://github.com/Djbrenin/projeto-v/actions/workflows/testes.yml/badge.svg?branch=main"></a>
+  <img alt="Feito com inteligência artificial" src="https://img.shields.io/badge/feito_com-intelig%C3%AAncia_artificial-6741d9">
+  <img alt="Sem fins lucrativos" src="https://img.shields.io/badge/sem-fins_lucrativos-2b8a3e">
+  <img alt="Funciona sem internet" src="https://img.shields.io/badge/funciona-sem_internet-495057">
+</p>
+
 # Projeto V
 
-Um guia de treino, água, alimentação, alongamento e trabalho noturno, em português, com um boneco em 3D que mostra cada movimento. Feito para o iPhone e para funcionar sem internet. Sem fins lucrativos: sem anúncio, sem assinatura e sem conta.
+> [!IMPORTANT]
+> **Este projeto é feito com inteligência artificial e não tem fins lucrativos.**
+>
+> - **Feito com IA:** o código, os textos, as telas e a organização foram feitos com o Claude, da Anthropic, guiado por uma pessoa, [Djbrenin](https://github.com/Djbrenin). A IA erra: por isso há testes, fontes e um [histórico de erros](documentos/ERROS.md) aberto.
+> - **Sem fins lucrativos:** não tem anúncio, venda nem assinatura, e ninguém ganha dinheiro com ele.
+>
+> Este projeto não é da Anthropic, e ela não é responsável por ele.
 
-| Hoje | Treino | Nutrição | Conversa com o V |
-|---|---|---|---|
-| ![Tela Hoje, com o boneco em 3D e o próximo passo do dia](documentos/fotos/hoje.jpg) | ![Série de agachamento, com os músculos usados em vermelho](documentos/fotos/treino.jpg) | ![Água do dia e botões de copo, caneca e garrafa](documentos/fotos/comida.jpg) | ![Conversa com o assistente V](documentos/fotos/conversa.jpg) |
+**O que é:** um app para iPhone, em português, que guia treino, água, comida, alongamento e a rotina de quem trabalha à noite. Um avatar em 3D mostra cada movimento, e o assistente V conversa com você. Funciona sem internet, e seus dados ficam só no seu aparelho.
 
-As fotos usam uma pessoa inventada.
+<p align="center"><img src="documentos/fotos/movimentos.gif" alt="Avatar em 3D fazendo agachamento, supino e remada, com os músculos usados em vermelho" width="100%"></p>
 
 ## Aviso de saúde
 
-**O app é um guia. Ele não substitui médico, nutricionista, fisioterapeuta nem profissional de educação física.** Antes de começar a treinar ou mudar a alimentação, converse com um profissional, principalmente se você tem doença, lesão, está grávida, toma remédio ou tem menos de 18 anos.
+> [!WARNING]
+> O app é um **guia**. Ele **não substitui** médico, nutricionista, fisioterapeuta nem profissional de educação física. Converse com um deles antes de começar, principalmente se você tem doença, lesão, está grávida, toma remédio ou tem menos de 18 anos.
+>
+> Emergência: **192** (SAMU). Sofrimento emocional: **188** (CVV).
 
-Emergência: ligue **192** (SAMU). Sofrimento emocional: **CVV 188**.
+## Veja o app
 
-## Para quem é
+| Hoje | Treino | Nutrição | Conversa com o V |
+|---|---|---|---|
+| ![Tela Hoje, com o avatar em 3D e o próximo passo do dia](documentos/fotos/hoje.jpg) | ![Série de agachamento, com os músculos usados em vermelho](documentos/fotos/treino.jpg) | ![Água e refeições do dia](documentos/fotos/comida.jpg) | ![Conversa com o assistente V](documentos/fotos/conversa.jpg) |
 
-Para quem quer um roteiro simples do dia: quem está começando ou já treina musculação sem hormônios, e também quem trabalha à noite ou em escala (12x36, 6x1, 5x2, 24x48 e outras).
+As fotos usam uma pessoa inventada.
 
 ## O que ele faz
 
-- Mostra o próximo passo do dia.
-- Guia a musculação série por série, com descanso e sugestão de carga.
-- Mostra os exercícios e alongamentos no boneco em 3D.
-- Sugere metas de água, calorias e proteína, com alimentos da tabela brasileira TACO.
-- Reorganiza sono, comida, café e treino para quem trabalha à noite.
-- O V é um assistente que responde dentro do próprio aparelho, com regras escritas para este app.
-- Lista os estudos usados em Ajustes > Base científica, com o quanto de cada um foi lido.
+| | |
+|---|---|
+| **Hoje** | Mostra um passo de cada vez, do acordar ao dormir. |
+| **Treino** | Guia série por série, com descanso, carga sugerida e o avatar fazendo o exercício. |
+| **Nutrição** | Metas de água, calorias e proteína, com alimentos da tabela brasileira TACO. |
+| **Trabalho à noite** | Reorganiza sono, comida, café e treino para escalas como 12x36. |
+| **V, o assistente** | Responde, registra o que você conta e muda o plano. Roda dentro do aparelho. |
+| **Base científica** | Mostra os estudos por trás das contas e o quanto de cada um foi lido. |
 
-## Seus dados
+## Como instalar no iPhone
 
-Ficam só no seu aparelho. Não há servidor nem cadastro. Se você apagar o app, os registros vão junto: guarde uma cópia de segurança em Ajustes > Backup, de vez em quando. O arquivo de backup tem dados de saúde; não mande para ninguém.
-
-Dentro do Claude existe uma ajuda extra opcional. Ela não faz parte do app instalado no iPhone.
-
-## Como pôr no iPhone
-
-O app precisa estar em um endereço na internet (um endereço que começa com `https`). O passo a passo completo, com o que clicar, está em [documentos/GITHUB.md](documentos/GITHUB.md).
-
-Com o endereço em mãos:
-
-1. Abra o endereço no **Safari**.
+1. Abra o endereço do app no **Safari**.
 2. Toque em **Compartilhar** (o quadrado com a seta para cima).
-3. Toque em **Adicionar à Tela de Início** e depois em **Adicionar**.
-4. Abra uma vez pelo ícone, com internet. Depois disso funciona no modo avião.
+3. Toque em **Adicionar à Tela de Início** e em **Adicionar**.
+4. Abra pelo ícone uma vez com internet. Depois funciona no modo avião.
 
-Instale antes de preencher o perfil: o ícone da Tela de Início guarda os dados separado do Safari.
+Ainda não tem o endereço? O [passo a passo](documentos/GITHUB.md) mostra como colocar o app no ar, do zero.
 
-## Como abrir no computador
+## Onde está cada coisa
 
-Precisa do [Python](https://www.python.org/) 3.10 ou mais novo. Nesta pasta, digite (no Windows, `py` no lugar de `python3`):
+Cada pasta tem uma explicação dentro dela.
 
-```
-python3 ferramentas/build.py
-python3 -m http.server 8000 -d entrega/projeto-v
-```
+| Quero... | Onde |
+|---|---|
+| baixar o app ou uma versão antiga | [Releases](https://github.com/Djbrenin/projeto-v/releases) |
+| saber o que mudou em cada versão | [CHANGELOG.md](CHANGELOG.md) |
+| ver como o app era e como ficou | [documentos/EVOLUCAO.md](documentos/EVOLUCAO.md) |
+| ver os erros que já aconteceram | [documentos/ERROS.md](documentos/ERROS.md) |
+| saber o que vem depois | [ROADMAP.md](ROADMAP.md) |
+| entender como uma ideia vira versão | [documentos/EVOLUIR.md](documentos/EVOLUIR.md) |
+| ler os estudos usados | [pesquisa/](pesquisa) |
+| ver o código do app | [app/](app) |
+| programar | [documentos/PROGRAMAR.md](documentos/PROGRAMAR.md) |
+| conhecer os agentes de IA que trabalham aqui | [agentes/](agentes) |
 
-O primeiro comando monta o app. O segundo liga um pequeno servidor no seu computador. Depois abra `http://localhost:8000` no navegador.
+## O que ainda não foi testado
 
-## O que não foi testado ou tem limite
+- **iPhone de verdade.** Os testes usam um navegador no computador, que imita o tamanho da tela.
+- **Pulseira Huawei.** O caminho está pronto, mas ninguém conectou uma. No Safari, sites não podem usar Bluetooth: é preciso o navegador Bluefy.
+- **Aplicativo da App Store.** A base está em [ios-nativo/](ios-nativo), sem compilar.
 
-- **Não foi testado em um iPhone de verdade.** Os testes rodam em um navegador no computador, que imita o tamanho da tela. Velocidade, bateria e detalhes do Safari podem ser diferentes.
-- **Não foi testado com a pulseira Huawei.** O caminho descrito no app segue o que a pulseira anuncia, mas ninguém conectou uma.
-- O Safari não deixa sites usarem Bluetooth. Para ver os batimentos ao vivo é preciso outro navegador (o Bluefy).
-- Um app instalado pela internet não toca alarme sozinho. Os lembretes vão para o Calendário do iPhone.
-- A versão como aplicativo nativo (pasta `ios-nativo/`) nunca foi compilada.
-- Os números de saúde são estimativas. Eles não são medida do seu corpo.
+## Quer ajudar?
 
-## Créditos
+Avisar um erro já ajuda muito: [abra um aviso](https://github.com/Djbrenin/projeto-v/issues/new/choose). Não cole dados de saúde nem o backup do app. Para mudar o código, leia [CONTRIBUTING.md](CONTRIBUTING.md).
 
-- Alimentos: Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição, NEPA/UNICAMP, 2011. Planilhas organizadas a partir do projeto taco-api, de Raul de Melo.
-- Corpo do boneco: malha base do MakeHuman (domínio público, CC0).
-- Fontes: Barlow e Saira Condensed (licença aberta OFL).
+## Créditos e licença
 
-Detalhes em [LICENCAS.md](LICENCAS.md). O dono do projeto ainda não escolheu a licença do projeto em si.
+- Alimentos: Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição, NEPA/UNICAMP, 2011. Planilhas do projeto taco-api, de Raul de Melo (MIT).
+- Corpo do avatar: malha base do MakeHuman (domínio público, CC0).
+- Letras: Barlow e Saira Condensed (licença aberta OFL).
 
-## Quer ajudar ou avisar um problema?
-
-Leia [CONTRIBUINDO.md](CONTRIBUINDO.md). Quem programa começa pelo [LEIA-ME.md](LEIA-ME.md).
+Detalhes em [LICENCAS.md](LICENCAS.md). **O projeto em si ainda não tem licença:** dá para ver e estudar o código, mas peça antes de reaproveitar.

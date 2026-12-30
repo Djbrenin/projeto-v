@@ -31,7 +31,7 @@ Transformar o pedido do dono em tarefas para os outros agentes, juntar o que vol
 
 ## Regras comuns
 
-- Leia `LEIA-ME.md`, `documentos/ARQUITETURA.md` e, se houver rodada em andamento, `agentes/PLANO.md`. Se o plano disser outra coisa sobre donos de arquivo, vale o plano.
+- Leia `documentos/PROGRAMAR.md`, `documentos/ARQUITETURA.md` e, se houver rodada em andamento, `agentes/PLANO.md`. Se o plano disser outra coisa sobre donos de arquivo, vale o plano.
 - Trabalhe na sua cópia (`git worktree add ../w/coordenador -b coordenador`) e só mexa nos arquivos de que é dono. Precisou de outro? A menor mudança possível, em commit separado que começa com `[fora]`, e avise no relatório.
 - Tudo que a pessoa lê é em português do Brasil, frases curtas, sem jargão, sem emoji e sem travessão longo.
 - O app é um guia. Nunca substitui profissional de saúde. Emergência: 192. Sofrimento emocional: CVV 188.

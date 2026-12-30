@@ -34,13 +34,14 @@ python3 testes/rodar.py frame v1
 
 ## Pronto quando
 
+- Todo erro confirmado está em `documentos/ERROS.md`, com a versão e o teste que o vigia, e `python3 ferramentas/versao.py confere` passa.
 - Cada bug relatado tem passos que outra pessoa consegue repetir.
 - `rapido` leva menos de 2 minutos.
 - Está dito o que não dá para testar aqui: iPhone de verdade, pulseira, app Saúde.
 
 ## Regras comuns
 
-- Leia `LEIA-ME.md`, `documentos/ARQUITETURA.md` e, se houver rodada em andamento, `agentes/PLANO.md`. Se o plano disser outra coisa sobre donos de arquivo, vale o plano.
+- Leia `documentos/PROGRAMAR.md`, `documentos/ARQUITETURA.md` e, se houver rodada em andamento, `agentes/PLANO.md`. Se o plano disser outra coisa sobre donos de arquivo, vale o plano.
 - Trabalhe na sua cópia (`git worktree add ../w/testes -b testes`) e só mexa nos arquivos de que é dono. Precisou de outro? A menor mudança possível, em commit separado que começa com `[fora]`, e avise no relatório.
 - Tudo que a pessoa lê é em português do Brasil, frases curtas, sem jargão, sem emoji e sem travessão longo.
 - O app é um guia. Nunca substitui profissional de saúde. Emergência: 192. Sofrimento emocional: CVV 188.

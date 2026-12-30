@@ -2,6 +2,7 @@
 name: Erro de saúde
 about: Um número, conselho ou explicação que parece errado ou perigoso
 title: "Saúde: "
+labels: saúde
 ---
 
 > Não conte seus dados de saúde nem cole o backup. Use um exemplo inventado.

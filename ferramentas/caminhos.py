@@ -24,7 +24,7 @@ def avatar(nome):
     """Arquivo de dados do avatar para leitura. Os grandes não vão para o git: num worktree, lê os da cópia principal."""
     for d in(AVATAR,DADOS/'avatar',principal()/'dados'/'avatar'):
         if (d/nome).exists(): return d/nome
-    raise FileNotFoundError(f'{nome}: não está em dados/avatar. Veja dados/LEIA-ME.md para gerar de novo.')
+    raise FileNotFoundError(f'{nome}: não está em dados/avatar. Veja dados/README.md para gerar de novo.')
 def le(p): return Path(p).read_text(encoding='utf-8')
 def grava(p,s):
     """Texto sempre em UTF-8 e com fim de linha do Unix, também no Windows (a construção tem de sair igual em todo lugar)."""

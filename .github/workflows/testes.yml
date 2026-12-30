@@ -33,6 +33,7 @@ jobs:
           node-version: 22
           package-manager-cache: false
       - run: npm install --no-save --no-audit --no-fund esbuild@0.28.2
+      - run: python3 ferramentas/versao.py confere
       - run: python3 ferramentas/build.py
       - run: python3 testes/rodar.py rapido
       - run: python3 testes/git_confere.py

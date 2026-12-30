@@ -1,5 +1,6 @@
 # Publica entrega/projeto-v/ no GitHub Pages.
-# Só com etiqueta v* ou à mão, e só depois de todos os testes: o app se atualiza sozinho no aparelho das pessoas.
+# Só com etiqueta v* ou à mão, e só depois de todos os testes: o app se atualiza no aparelho das pessoas.
+# Enquanto o Pages não estiver ligado em Settings > Pages, a etiqueta não publica nada.
 # As ações estão presas pelo código exato da versão indicada ao lado.
 name: Publicar o app
 
@@ -17,6 +18,7 @@ concurrency:
 
 jobs:
   testes:
+    if: github.event.repository.has_pages || github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/testes.yml
     with:
       navegador: true

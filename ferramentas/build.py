@@ -13,7 +13,7 @@ O esbuild é opcional: sem ele a entrega sai igual, só que uns 35 KB maior. Par
 """
 import base64,shutil,os,re,sys,hashlib,zipfile,subprocess
 from caminhos import APP,FONTES,TACO,ICONES,ENTREGA,RAIZ,principal,le,grava
-import abertura
+import abertura,versao,json
 b=lambda p:base64.b64encode(p.read_bytes()).decode()
 ff=''.join(f"@font-face{{font-family:'{n}';font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{b(FONTES/(f+'.woff2'))}) format('woff2')}}\n" for n,w,f in(('V Texto',500,'b500'),('V Texto',600,'b600'),('V Titulo',500,'s500'),('V Titulo',600,'s600')))
 css=le(APP/'style.css').replace('/*FONTES*/',ff)
@@ -52,7 +52,7 @@ pwa='<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-i
 for d,is_pwa in(('artifact',0),('projeto-v',1)):
     o=ENTREGA/d; shutil.rmtree(o,ignore_errors=True); os.makedirs(o,exist_ok=True)
     for j in JS: shutil.copyfile(APP/j,o/j)
-    a=le(APP/'app.js'); assert a.count('/*TELAS*/')==1,'app.js precisa de um marcador /*TELAS*/'; grava(o/'app.js',a.replace('/*TELAS*/',''.join(le(APP/t) for t in TELAS)))
+    a=le(APP/'app.js'); assert a.count('/*TELAS*/')==1,'app.js precisa de um marcador /*TELAS*/'; assert a.count('/*NOVIDADES*/[]')==1,'app.js precisa do marcador /*NOVIDADES*/[]'; grava(o/'app.js',a.replace('/*NOVIDADES*/[]',json.dumps(versao.para_app(),ensure_ascii=False)).replace('/*TELAS*/',''.join(le(APP/t) for t in TELAS)))
     grava(o/'style.css',css); grava(o/'creditos.txt',creditos()); curto=reduz(o)
     h=html.replace('<!--PWA-->',pwa if is_pwa else '')
     if is_pwa: h=h.replace([l for l in h.splitlines() if 'claude:search' in l][0]+'\n','<meta name="description" content="Guia de treino, água, alimentação, alongamento e trabalho noturno, com avatar 3D. Funciona sem internet.">\n')

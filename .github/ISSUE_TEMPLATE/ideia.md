@@ -2,6 +2,7 @@
 name: Ideia
 about: Algo que você gostaria que existisse
 title: "Ideia: "
+labels: ideia
 ---
 
 > Não cole backup, dados de saúde nem dados pessoais.

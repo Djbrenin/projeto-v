@@ -1,4 +1,16 @@
-# Histórico
+# Diário
+
+Anotações de cada rodada de trabalho, da mais nova para a mais antiga. Para um resumo, veja o [CHANGELOG](../CHANGELOG.md).
+
+## 30/12/2026, versão 3.1.0
+
+Pedido do dono: enviar tudo ao GitHub, com histórico de erros e versões anteriores, com cara profissional, fácil de entender, dizendo com destaque que é feito com inteligência artificial e sem fins lucrativos.
+
+- **Histórico:** a Forja virou o primeiro ponto do git. Cada versão ganhou etiqueta. Antes do primeiro envio, o histórico foi limpo: um nome próprio que aparecia em dois testes antigos virou "Ana", e um caminho de pasta virou `/projeto`. O conteúdo dos arquivos atuais não mudou.
+- **Erros:** `ERROS.md` junta os 45 da rodada de testes e mais 10 achados antes e depois.
+- **Versão:** o número mora em `VERSAO`, o texto em `CHANGELOG.md`, e `ferramentas/versao.py confere` reprova se não baterem. O app mostra as duas coisas em Ajustes, O que mudou.
+- **Nomes trocados:** `LEIA-ME.md` virou `documentos/PROGRAMAR.md`, `CONTRIBUINDO.md` virou `CONTRIBUTING.md` (o nome que o GitHub reconhece), `HISTORICO.md` virou este diário, e as explicações das pastas viraram `README.md`, que o GitHub mostra sozinho.
+
 
 ## 30/12/2026, versão 3.0.0
 

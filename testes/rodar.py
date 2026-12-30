@@ -27,6 +27,7 @@ NODE={
  'bugs_estado':('dados com defeito, texto cortado e junção de duas abas',[],60),
 }
 WEB={   # os .py; git_confere não abre navegador
+ 'novidades':('versão e o que mudou no app; filtros arrastam com o mouse',[],200),
  'git_confere':('conferência antes de enviar, com casos falsos',[],120),
  'juncao3':('costura das telas novas com o V que faz',[],400),
  'juncao':('o que só aparece com todas as partes juntas',[],240),

@@ -28,7 +28,7 @@ Se você está passando mal agora, não escreva aqui: ligue 192. Sofrimento emoc
 Um **pedido de mudança** (em inglês, pull request) é uma proposta de alteração que o dono pode aceitar ou não.
 
 1. Faça uma cópia do projeto na sua conta (botão **Fork**) e crie um **ramo**, que é uma linha de trabalho separada, com nome curto.
-2. Mude o código em `app/`. O guia de quem programa é o [LEIA-ME.md](LEIA-ME.md).
+2. Mude o código em `app/`. O guia de quem programa é o [documentos/PROGRAMAR.md](documentos/PROGRAMAR.md).
 3. Construa e teste:
    ```
    python3 ferramentas/build.py
@@ -42,7 +42,7 @@ Regras:
 
 - Texto que a pessoa lê: português do Brasil, frases curtas, sem jargão.
 - O app funciona sem internet, guarda os dados só no aparelho e não tem chave de acesso no código.
-- Mudou um número de saúde? Precisa de fonte em `pesquisa/` (veja `pesquisa/LEIA-ME.md`).
+- Mudou um número de saúde? Precisa de fonte em `pesquisa/` (veja `pesquisa/README.md`).
 - Não afrouxe um teste para ele passar.
 - Não edite à mão os arquivos gerados: `app/body.js`, `app/malha.js`, `app/thumbs.js`, `app/ia_base.js`, `app/alim.js`.
 

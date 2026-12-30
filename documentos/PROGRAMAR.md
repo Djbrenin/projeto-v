@@ -21,7 +21,7 @@ No Windows, troque `python3` por `py`.
 - Construir: só Python 3.10 ou mais novo. Opcional: `npm install --no-save esbuild@0.28.2` deixa o app uns 40 KB menor.
 - Testes rápidos: também o Node 20 ou mais novo.
 - Testes de navegador, ícone, miniaturas e fotos do avatar: `pip install playwright pillow` e `playwright install chromium`.
-- Refazer o corpo do avatar: `numpy`, e `bpy` (o Blender como biblioteca) nos passos 2 e 3. Veja `dados/LEIA-ME.md`.
+- Refazer o corpo do avatar: `numpy`, e `bpy` (o Blender como biblioteca) nos passos 2 e 3. Veja `dados/README.md`.
 
 ## Onde fica cada coisa
 

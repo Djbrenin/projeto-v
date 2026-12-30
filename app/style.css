@@ -355,6 +355,7 @@ html.letra .top h2,html.letra .btn{overflow-wrap:anywhere;hyphens:auto}
 @media(orientation:landscape) and (max-height:500px) and (min-width:560px){.full .two,.cria .two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:16px;align-items:start}.full .two>.av,.full .two>.col>.av{position:sticky;top:0}}
 @media(prefers-contrast:more){:root{--mut:#b9d6df;--dim:#4a6d7a;--ivory:#fff}.pri,.sheet>.win,.avi{box-shadow:inset 0 0 0 1px #7fa9b7}.seg button,.tags button,.btn.sec{box-shadow:inset 0 0 0 1px #9cc6d3}::placeholder{color:#a9c6d0}}
 @media(prefers-reduced-transparency:reduce){.sheet>.win,.pe{background:#0a1a21}}
+.nov{padding:14px 0;border-top:1px solid var(--dim)}.nov h3{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--t4);color:#8fe9f8}.nov h3 small{font-size:var(--t1);color:var(--mut)}.nov ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;color:var(--mut)}
 .lic{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:500 var(--t1)/1.45 var(--b);color:var(--mut);user-select:text;-webkit-user-select:text}
 /* IA */
 .ias .pega{margin-bottom:0;height:44px}/* os botões 192 e 188 ficam logo abaixo: nada pode ficar por cima deles */
