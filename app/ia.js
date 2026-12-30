@@ -20,8 +20,8 @@ function raizes(t){let q=norm(t);for(const[a,b]of EXPR)q=q.replace(a,b);const o=
 
 /* ---------- busca na base ---------- */
 let B=null;const CFG={a:.45,b:.55,c:.4,d:.88,certo:.5};
-function base(){if(B)return B;const D=window.IAB;if(!D)return null;const rz=D.rz.split(' '),id=new Map(rz.map((r,i)=>[r,i])),n=D.trechos.length,df=rz.map(()=>[]);
-  /* índice: para cada raiz, em que trechos ela aparece e com que peso */D.trechos.forEach((t,i)=>{const w={};for(const v of t.v)for(const x of v)w[x]=(w[x]||0)+1;for(const x of t.b||[])w[x]=(w[x]||0)+.6;for(const x in w)df[x].push(i,cl(Math.round(w[x]*1.4),1,9))});
+function base(){if(B)return B;const D=window.IAB;if(!D)return null;let e=0;/* a base vem apertada (ferramentas/ia_base.py): fichas de estudo sem id, título e fonte, na ordem das fontes; doi sem o endereço */if(!D.pronta){D.pronta=1;for(const f of D.fontes)if(!/^http/.test(f.url))f.url='https://doi.org/'+f.url;for(const t of D.trechos)if(!t.id){const f=D.fontes[e];t.id='e-'+f.id;t.t='O estudo '+f.ref;t.f=[e++]}}const rz=D.rz.split(' '),id=new Map(rz.map((r,i)=>[r,i])),n=D.trechos.length,df=rz.map(()=>[]);
+  /* índice: para cada raiz, em que trechos ela aparece e com que peso */D.trechos.forEach((t,i)=>{if(typeof t.v==='string'){const[v,b]=t.v.split('#'),n=l=>l.split(' ').map(x=>parseInt(x,36));t.v=v?v.split('|').map(n):[];if(b)t.b=n(b)}const w={};for(const v of t.v)for(const x of v)w[x]=(w[x]||0)+1;for(const x of t.b||[])w[x]=(w[x]||0)+.6;for(const x in w)df[x].push(i,cl(Math.round(w[x]*1.4),1,9))});
   const idf=df.map(l=>Math.log(1+n/(l.length/2)));B={D,rz,df,id,idf,max:Math.log(1+n),por:new Map(D.trechos.map((t,i)=>[t.id,i])),corr:{}};return B}
 /* palavra que não está na base: procura a mais parecida (um erro; dois nas compridas) */
 function conserta(r){const b=base();if(b.id.has(r)||/\d/.test(r)||r.length<4)return r;if(b.corr[r])return b.corr[r];let m=r,md=9;const lim=r.length>7?2:1;for(const x of b.rz){if(x[0]!==r[0]||Math.abs(x.length-r.length)>lim||x.length<4)continue;const d=dist(r,x,lim);if(d<=lim&&d<md){md=d;m=x}}return b.corr[r]=m}
@@ -178,7 +178,7 @@ const FN={
    return{t:o.join(' '),acoes:[bAbre(aq&&!pq&&!kq?'agua-folha':'ir-nutri',aq&&!pq&&!kq?'Registrar água':'Abrir nutrição')]}},
  comi(X){const c=X.c(),l=[];for(const r of[...c.refs.map(r=>r[0]),'extra']){const x=N.refeicoes(c.d)[r];if(!x)continue;if(x.its&&x.its.length)l.push(`${G.nomeRef(r,c)}: ${lista(x.its.map(([i])=>N.item(i,X.S)).filter(Boolean).map(a=>min1(a.n.replace(/ \(.*/,''))))}`);else if(x.pr&&x.pr.length)l.push(`${G.nomeRef(r,c)}: ${lista(N.GRUPOS.filter(g=>x.pr.includes(g[0])).map(g=>g[1].toLowerCase()))}`)}
    return{t:l.length?l.join('. ')+'.'+(c.md.num?` No total, ${Math.round(c.tot.k)} kcal e ${Math.round(c.tot.p)} g de proteína, de ${c.co.kcal} kcal e ${c.co.prot} g.`:''):'Ainda não tenho nenhuma refeição de hoje. Pode me contar por aqui: "almocei arroz, feijão e frango".',acoes:[bAbre('ir-nutri','Abrir nutrição')]}},
- kcal(X){const c=X.c();if(c.md.falta)return{t:'Preciso da sua altura, objetivo e rotina para calcular.',acoes:[bAbre('completar','Completar perfil')]};if(!c.md.num)return{t:semTxt(X)+' '+G.PRATO('almoco'),acoes:[bAbre('ir-nutri','Ver o prato de hoje')]};const k=c.co;return{t:`Perto de ${k.kcal} kcal por dia: você gasta umas ${k.gasto} e ${k.delta>30?`eu somei ${Math.round(k.delta/10)*10} para construir músculo`:k.delta<-30?`eu tirei ${Math.round(-k.delta/10)*10} para perder gordura sem pressa`:'eu mantive perto disso'}. Em macros: ${k.prot} g de proteína, ${k.carb} g de carboidrato e ${k.gord} g de gordura. É estimativa: o peso das próximas semanas acerta a conta.`,acoes:[bAbre('ir-nutri','Ver como calculei')]}},
+ kcal(X){const{id,...r}=window.IAF.explica(X.S,'kcal',X.agora);return r},
  evolucao(X){const{S}=X,l=[];for(const e of EX){if(e.tipo==='tempo')continue;const h=L.hist(S,e.id);if(h.length<2)continue;const a=L.melhor(e,h[0].sets,X.p.peso),b=Math.max(...h.slice(-3).map(x=>L.melhor(e,x.sets,X.p.peso)));if(a>0)l.push([e,(b/a-1)*100])}l.sort((a,b)=>b[1]-a[1]);
    if(!l.length)return{t:`Ainda é cedo para comparar: você tem ${pl(S.treinos.length,'treino registrado','treinos registrados')}. Depois de repetir os exercícios eu mostro sua força subindo.`,acoes:[bAbre('ir-evolucao','Ver evolução')]};const u=l.filter(x=>x[1]>1).slice(0,3),med=l.reduce((a,x)=>a+x[1],0)/l.length;
    return{t:(u.length?`Está. Sua força estimada subiu ${lista(u.map(([e,g])=>`${Math.round(g)}% em ${min1(e.nome)}`))}. ${med>0?`Na média dos exercícios, ${Math.round(med)}%.`:''}`:'Suas cargas estão estáveis desde o começo. Vale olhar sono, comida e se as séries chegam perto do limite.')+` Foram ${pl(S.treinos.length,'treino','treinos')} até aqui.`,acoes:[bAbre('ir-evolucao','Ver evolução')]}},
@@ -188,7 +188,7 @@ const FN={
 };
 /* exercícios */
 function sobreEx(id,q,X){const e=EXI[id],{S}=X,ver={nome:'ex',args:{id},rot:'Ver '+min1(e.nome),conf:1};
-  if(/ (?:lugar|substitu\w+|trocar?|alternativa|em vez|no lugar|nao tem|nao tenho|sem|ocupad[oa]|nao gosto|detesto|quebrad[oa]|odeio) /.test(q)){const casa=X.p.local==='casa',l=[...new Set([...e.alt,...EX.filter(o=>o.id!==id&&o.prim.some(m=>e.prim.includes(m))).map(o=>o.id)])].filter(i=>!casa||!/Barra|Máquina|Cabo/.test(EXI[i].equip)||i==='panturrilha').slice(0,3);return{id:'ex-troca',t:l.length?`No lugar de ${min1(e.nome)}: ${lista(l.map(i=>min1(EXI[i].nome)))}. ${l.length>1?'Trabalham':'Trabalha'} ${lista(e.prim.map(m=>MUSCULOS[m].toLowerCase()))} também. No treino, toque em Trocar exercício e marque se quer usar sempre.`:`Não tenho outro para ${lista(e.prim.map(m=>MUSCULOS[m].toLowerCase()))} com o que você tem. Dá para pular hoje sem culpa.`,acoes:l.length?[{nome:'ex',args:{id:l[0]},rot:'Ver '+min1(EXI[l[0]].nome),conf:1}]:[ver]}}
+  if(/ (?:lugar|substitu\w+|trocar?|alternativa|em vez|no lugar|nao tem|nao tenho|sem|ocupad[oa]|nao gosto|detesto|quebrad[oa]|odeio) /.test(q))return window.IAF.trocaR(id,null,X);
   if(/ (?:quanto peguei|peguei|ultima vez|ultimo|carga|kg|quilos|quantos kg|peso|recorde|boto|coloco|ponho|usar|uso|quanto) /.test(q)&&!/ (?:descans\w+|series|repeticoes) /.test(q)){const h=L.hist(S,id),u=h[h.length-1];let y=null;for(let k=0;k<X.p.dias&&!y;k++){const s=L.sessao(S,k);y=s.ex.find(x=>x.id===id);if(y)y={...y,leveSem:s.leve}}y=y||{id,lo:e.r[0],hi:e.r[1],rir:2};const g=L.sugere(S,y);
     return{id:'ex-carga',t:u?`Em ${min1(e.nome)}, da última vez (${dataC(u.ts)}): ${u.sets.map(s=>(s.kg?fmt(s.kg)+' kg × ':'')+s.r+(e.tipo==='tempo'?' s':'')).join(', ')}. ${g.txt}`:`Ainda não tenho registro de ${min1(e.nome)}. ${g.txt}`,acoes:[ver],f:['plotkin-2022']}}
   if(/ (?:descans\w+|intervalo) /.test(q))return{id:'ex-desc',t:`Em ${min1(e.nome)}, descanse ${e.d>=120?fmt(e.d/60)+' minutos':e.d+' segundos'} entre as séries. ${e.tipo==='comp'?'É um exercício pesado: o tempo a mais segura a carga.':'É um exercício menor, então recupera mais rápido.'}`,acoes:[ver],f:['singer-2024']};
@@ -300,7 +300,7 @@ function responde(S,txt,agora,conv){
   if(conv.grave&&!conv.crise&&agora-conv.grave<72e5&&/ (?:ja passou|passou|melhorei|melhorou|estou melhor|estou bem|foi so isso|era brincadeira|nao era nada) /.test(q))return fim({id:'grave-passou',t:'Que bom que aliviou. Mesmo assim, procure um médico hoje e conte o que aconteceu, a que horas e o que você estava fazendo. Hoje não treine. Se voltar, ligue 192 na hora.'});
   /* 2. resposta que eu estava esperando */
   const ce=q.trim().split(' ').length<=7,ex=G.INT.find(i=>norm(i.q)===q);
-  const sd=saude(q),rk=G.risco(txt);
+  const sd=saude(q),rk=F&&F.gosto(q,X)?null:G.risco(txt);
   if(F&&!ex&&!sd&&!rk){const r=F.segue(q,X,txt);if(r)return fim(r)}
   if(!ex&&conv.espera&&ce){const w=conv.espera;
     if(w.tipo==='agua'){const ml=quantoBebeu(q)||(/^ \d+ $/.test(q)?+q:null);if(ml)return fim(acao(` bebi ${ml} ml de agua `,X))}
@@ -342,7 +342,7 @@ const SOCIAL=['oi','valeu','tchau'];
 /* escolhe entre exercício, alimento, dado pessoal e estudo; devolve [resposta, nota, candidatos] */
 function conhece(q,rs,X){
   const l=busca(rs,4,t=>t.g!=='s'||t.id==='s-exame'),t=l[0],nota=t?t[1]:0,e=exercicio(q),m=musculo(q),forte=t&&nota>=.72;
-  if(!base()){/* sem a base: as respostas prontas de guia.js */const s=norm(q);let b=null,n=0;for(const i of G.INT){const z=(s.match(new RegExp(i.k.source,'g'))||[]).join('').length;if(z>n){n=z;b=i}}return b?[pessoal(b.id,q,X),.6]:null}
+  if(!base())return null;
   if(m&&/ (?:series|serie|volume) /.test(q)&&/ (?:faco|estou fazendo|tenho feito|fiz|no meu plano) /.test(q))return[sobreMus(m,q,X),.9];
   if((e||m)&&!forte&&/ (?:todo dia|todos os dias|(?:\w+ )?(?:vez|vezes) (?:na|por) semana) /.test(q)&&trecho('frequencia'))return[deTrecho(trecho('frequencia'),X),.8];
   if(!forte){

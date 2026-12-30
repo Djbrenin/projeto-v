@@ -99,14 +99,21 @@ def monta():
     r=subprocess.run([shutil.which('node') or 'node','-e',JS,str(APP)],input=json.dumps(tr,ensure_ascii=False),capture_output=True,text=True,encoding='utf-8')
     if r.returncode: sys.exit('o Node falhou: '+r.stderr[-600:])
     d=json.loads(r.stdout); c=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
-    # raízes que são só número vêm primeiro: a ordem decide empate na correção de digitação
-    ch=d['rz']; ordem=sorted((k for k in ch if k.isdigit()),key=int)+[k for k in ch if not k.isdigit()]; pos={k:i for i,k in enumerate(ordem)}
+    # v e b viram texto curto: raiz mais usada, número menor, em base 36. "a b|c" são dois jeitos de perguntar; depois de # vem b
+    ch=d['rz']; uso={}
     for x in d['tr']:
-        x['v']=[sorted(pos[ch[y]] for y in v) for v in x['v']]; x.pop('l',None)   # os limites do estudo ficam na ficha; o app não mostra
-        if 'b' in x: x['b']=sorted(pos[ch[y]] for y in x['b'])
+        for l in [*x['v'],x.get('b',[])]:
+            for y in l: uso[y]=uso.get(y,0)+1
+    ordem=sorted(range(len(ch)),key=lambda y:(-uso.get(y,0),y)); pos={y:k for k,y in enumerate(ordem)}
+    def b36(n): return '0123456789abcdefghijklmnopqrstuvwxyz'[n] if n<36 else b36(n//36)+b36(n%36)
+    junta=lambda l:' '.join(b36(k) for k in sorted(pos[y] for y in l))
+    for x in d['tr']:
+        x['v']='|'.join(map(junta,x['v']))+('#'+junta(x.pop('b')) if 'b' in x else ''); x.pop('l',None)   # os limites do estudo ficam na ficha; o app não mostra
+        if x['id'].startswith('e-'): x.pop('t'); x.pop('id'); x.pop('f')   # ficha de estudo: base(), em ia.js, monta id, título e fonte pela ordem
         if not x.get('regra'): x.pop('regra',None)
-        if not x['f']: x.pop('f')
-    return '/* Base da IA: gerada por ferramentas/ia_base.py a partir de pesquisa/. Não editar à mão. */\nwindow.IAB={v:1,\nfontes:['+',\n'.join(map(c,fo))+'],\ntrechos:['+',\n'.join(map(c,d['tr']))+'],\nrz:'+c(' '.join(ordem))+'};\n',len(fo),len(tr)
+        if not x.get('f'): x.pop('f',None)
+    for x in fo: x.pop('ano',None); x.pop('g',None); x['url']=x['url'].replace('https://doi.org/','')
+    return '/* Base da IA: gerada por ferramentas/ia_base.py a partir de pesquisa/. Não editar à mão. */\nwindow.IAB={v:1,\nfontes:['+',\n'.join(map(c,fo))+'],\ntrechos:['+',\n'.join(map(c,d['tr']))+'],\nrz:'+c(' '.join(ch[y] for y in ordem))+'};\n',len(fo),len(tr)
 if __name__=='__main__':
     s,nf,nt=monta(); alvo=APP/'ia_base.js'; kb=len(s.encode())/1024; gz=len(gzip.compress(s.encode(),9))/1024
     if kb>250 or gz>80: er.append(f'a base passou do limite: {kb:.0f} KB ({gz:.0f} KB compactada)')
