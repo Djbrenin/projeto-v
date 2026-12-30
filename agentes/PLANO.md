@@ -4,7 +4,7 @@ Escrito pelo coordenador em 30/12/2026, sobre `29a2ee2`, com fotos em 390x844 e 
 
 Pedido do dono: "use o agente coordenador para deixar mais bonito e fluido e melhore a ia V para ser um assistente mais prestativo e crie um agente para o git e GitHub".
 
-Ordem: commit zero (feito) → `visual`, `ia` e `git` ao mesmo tempo → coordenador junta e confere. Cópias: `/projeto/w/visual`, `/projeto/w/ia3`, `/projeto/w/git`.
+Ordem: commit zero (feito) → `visual`, `ia` e `git` ao mesmo tempo → coordenador junta e confere. Cópias: `../w/visual`, `../w/ia3`, `../w/git`.
 
 ## R3.0 Commit zero (já está no main)
 - `app/toque.js` (vazio, colado em `app.js` antes de `telas.js`): do visual. `app/ia_faz.js` (`window.IAF`, contas puras, carrega depois de `ia.js`): da ia. As listas de `build.py`, `index.html` e `sw.js` já batem: **ninguém mexe nelas**.
@@ -89,7 +89,7 @@ Ordem: `git` → `visual` → `ia3`, com `--no-ff`. Depois de cada uma: `rodar.p
 
 # Plano de trabalho dos agentes do Projeto V
 
-Escrito pelo coordenador em 29/12/2026, lendo `/projeto/app` (só leitura).
+Escrito pelo coordenador em 29/12/2026, lendo a pasta antiga do app (só leitura).
 As linhas citadas são as de `app/` nesta data. **[C]** = confirmei rodando o código. **[L]** = só leitura do código, falta confirmar.
 
 Ordem: commit zero → ia, testes, desempenho e ios em paralelo → coordenador junta → bugs → coordenador fecha.
@@ -103,7 +103,7 @@ Quatro listas precisam bater (`index.html`, `sw.js` ARQ, `build.py` JS e TELAS) 
 1. Criar vazios: `app/ia_base.js` (`window.IAB=null;`), `app/ia.js` (`window.IA=null;`), `app/ios.js` (`window.IOS=null;`), `app/telas_ia.js` (só um comentário).
 2. `index.html`: depois de `guia.js` e antes de `app.js`, nesta ordem: `ia_base.js`, `ia.js`, `ios.js`.
 3. `sw.js` (ARQ) e `build.py` (JS): os mesmos três, na mesma ordem. `build.py` (TELAS): acrescentar `telas_ia.js` no fim.
-4. Rodar `build.py`, conferir que o app abre, commit no tronco. Só então criar as cópias em `/projeto/w/<nome>`.
+4. Rodar `build.py`, conferir que o app abre, commit no tronco. Só então criar as cópias em `../w/<nome>`.
 
 Depois do commit zero, **ninguém mexe nessas listas**, com uma exceção: desempenho, se dividir `body.js` ou `thumbs.js`.
 Se o commit zero não tiver sido feito, quem faz é a **ia**, igual ao texto acima, e os outros esperam a junção.
@@ -301,7 +301,7 @@ Ordem fixa: (1) `G.urgente`; (2) **saúde antes de treino**: dor localizada, les
 3. Dados de hoje, de `forja.v1` e backup antigo abrem sem perda.
 4. PWA: instalar, modo avião, recarregar, atualizar de uma versão para outra.
 5. Versão do Claude: sem service worker, sem erro no console, camada 2 desligada por padrão.
-6. Procurar em `entrega/`: chave de API, caminho `/projeto`, emoji, travessão longo.
+6. Procurar em `entrega/`: chave de API, caminho do computador, emoji, travessão longo.
 7. Tamanhos e tempos antes e depois, lado a lado.
 8. Olhar as telas principais em 390×844 e 360×640.
 9. Relatório: o que mudou, o que foi medido, o que **não** foi testado (iPhone de verdade, pulseira, app Saúde, Capacitor compilado, `sample` ao vivo).

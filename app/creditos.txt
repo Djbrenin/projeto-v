@@ -1,0 +1,25 @@
+PROJETO V: CRÉDITOS E LICENÇAS
+
+Projeto sem fins lucrativos. Estas partes vieram de outras pessoas. A todas, obrigado.
+
+LETRAS DO APP
+"V Texto" é a fonte Barlow, e "V Titulo" é a fonte Saira Condensed, as duas com menos letras e outro nome, para o app ficar leve. Elas continuam sob a licença SIL Open Font License 1.1, com o texto completo abaixo. Os autores originais não aprovaram nem patrocinam estas versões.
+
+CORPO DO AVATAR
+Malha base do MakeHuman, em domínio público (CC0 1.0). Músculos, texturas, animações e equipamentos foram feitos para o Projeto V.
+
+ALIMENTOS
+Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição revisada e ampliada, NEPA/UNICAMP, 2011. Planilhas organizadas pelo projeto taco-api, de Raul de Melo, sob a licença MIT, com o texto completo abaixo.
+
+ESTUDOS
+A lista, com o link de cada um, está em Ajustes, Base científica.
+
+
+==== SIL OPEN FONT LICENSE (fontes) ====
+
+[OFL]
+
+
+==== MIT (taco-api) ====
+
+[MIT]

@@ -568,5 +568,7 @@ function depois(S,a,agora){agora=agora||Date.now();const g=a.args||{},p=S.perfil
 const noTreino=S=>{const s=S.atual,x=s.ex[s.i];return{id:'abre-conversa',t:`Estou aqui. ${EXI[x.id].nome}, série ${Math.min(x.n,x.sets.length+1)} de ${x.n}. Me diga o que fez, ou o que precisa.`,acoes:[],fontes:[],ops:EXEMPLOS({S,p:S.perfil})}};
 /* "não suporto couve" é gosto, não sofrimento */
 const gosto=(q,X)=>DESG.test(q)&&!NAOGOSTO.test(q)&&q.trim().split(' ').length<8&&!/ (?:sofr\w+|vida|viver|morrer|mim|mais nada|ninguem|doi|dor) /.test(q)&&!!(mencoes(q,X).length||H().alimentos(q,X.S).its.length);
-window.IAF={entende,gosto,trocaR,noTreino,exemplos:S=>EXEMPLOS({S,p:S.perfil}),parte,segue,faz,depois,explica,sabe,retoma,FEITO,naoCome,tempo:tempoDe,mudaPerfil};
+/* a conversa aberta por cima do cardio: o tempo segue contando */
+const noCardio=S=>({id:'abre-conversa',t:'Estou aqui, e o tempo do cardio continua contando. O que você precisa?',acoes:[],fontes:[],ops:[...(N.modo(S.perfil).agua?['Bebi 300 ml']:[]),'O que é zona 2?','Quanto falta de cardio?','Estou passando mal']});
+window.IAF={entende,gosto,trocaR,noTreino,noCardio,exemplos:S=>EXEMPLOS({S,p:S.perfil}),parte,segue,faz,depois,explica,sabe,retoma,FEITO,naoCome,tempo:tempoDe,mudaPerfil};
 })();

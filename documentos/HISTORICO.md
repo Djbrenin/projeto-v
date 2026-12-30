@@ -19,7 +19,7 @@ O coordenador dividiu o trabalho (`agentes/PLANO.md`) e juntou os ramos nesta or
 
 ## 29/12/2026, organização
 
-Raiz nova criada a partir de `/projeto/app`, que ficou intacta.
+Raiz nova criada a partir da pasta antiga do app, que ficou intacta.
 
 **Para onde foi**
 
@@ -34,7 +34,7 @@ Raiz nova criada a partir de `/projeto/app`, que ficou intacta.
 | `build/test_*.js`, `movimento.js`, `mov_ex.js` e os testes `.py` | `testes/` |
 | `build/vol.js` | `testes/test_volume.js` |
 | `build/mh/` | `dados/avatar/` |
-| arquivos usados de `/projeto/mh/repo` | `dados/avatar/makehuman/` |
+| arquivos usados do repositório do MakeHuman | `dados/avatar/makehuman/` |
 | `/tmp/taco/references/csv` e a planilha original | `dados/taco/` |
 | `dist/` | `entrega/` |
 

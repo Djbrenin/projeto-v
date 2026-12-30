@@ -266,7 +266,7 @@ function continua(q,rs,X){
     if(c.rs){const j=[...rs,...c.rs.filter(r=>!rs.includes(r))],g0=(trecho(c.ult)||{}).g,l=busca(j,3,t=>t.id!==c.tema&&t.id!==c.ult&&(t.g===g0||!/^[pxis]$/.test(t.g))),so=busca(rs,1,t=>!t.id.startsWith('e-'))[0];const m=so&&so[1]>.62?so:l.find(x=>!x[0].id.startsWith('e-')&&x[1]>.3)||l[0];if(m&&m[1]>.3)return m[0].fn?pessoal(m[0].id,q,X):deTrecho(m[0],X)}}
   return null}
 /* respostas que dependem dos dados: as novas (FN), a conversa (SOL) e as que já existiam (INT) */
-function pessoal(id,q,X){const r=FN[id]?FN[id](X,q):SOL[id]?SOL[id](X,q):G.INT.some(i=>i.id===id)?inv(id,X):null;if(!r)return null;
+function pessoal(id,q,X){if(id==='cardio'&&/ (?:falta|faltam|faltou|quantos? minutos?) /.test(q)&&window.IAF)return{...window.IAF.explica(X.S,'cardio',X.agora),id};/* quanto falta não é a mesma pergunta que "atrapalha?" */const r=FN[id]?FN[id](X,q):SOL[id]?SOL[id](X,q):G.INT.some(i=>i.id===id)?inv(id,X):null;if(!r)return null;
   if(id==='agora'){const a=G.proximo(X.S,X.agora)[0];r.t=a.f;r.pq=a.pq;r.acoes=[deV(a)]}
   return{id,f:FI[id],regra:FN[id]||SOL[id]?0:1,...r}}
 

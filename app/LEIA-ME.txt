@@ -8,15 +8,10 @@ COMO INSTALAR NO IPHONE (funciona sem internet depois)
 O iPhone só instala um app da web que esteja em um endereço https. Esta pasta
 é o app pronto: basta colocar os arquivos em uma hospedagem gratuita.
 
-Opção A, GitHub Pages
- 1. Crie um repositório público no GitHub.
- 2. Envie todos os arquivos desta pasta, soltos na raiz do repositório.
- 3. Em Settings > Pages, escolha a branch main e salve.
- 4. Em alguns minutos o endereço aparece nessa mesma página.
-
-Opção B, Netlify
- 1. Entre em app.netlify.com/drop e arraste esta pasta.
- 2. Crie a conta gratuita quando pedirem, para o endereço não expirar.
+Pelo GitHub Pages: siga o guia documentos/GITHUB.md, na pasta do projeto. Ele vai do
+zero ao app instalado, e o GitHub publica sozinho cada versão. Se você só tem esta
+pasta, sem o projeto, use qualquer hospedagem de site com https: envie todos os
+arquivos, sem mudar nenhum.
 
 No iPhone
  1. Abra o endereço no Safari. Se possível, instale antes de preencher o perfil: o app da
@@ -72,7 +67,7 @@ Início apaga os registros: copie um backup antes.
 
 ATUALIZAR O APP
 
-Publique todos os arquivos da pasta nova no lugar dos antigos, inclusive o sw.js. Não
+No GitHub, siga a parte "Depois" de documentos/GITHUB.md. Em outra hospedagem, publique todos os arquivos da pasta nova no lugar dos antigos, inclusive o sw.js. Não
 edite nada: a versão muda sozinha na construção. O app baixa a versão nova, confere
 arquivo por arquivo e mostra "Nova versão pronta". Só troca quando a pessoa toca em
 Atualizar, e nunca no meio de um treino. Os dados continuam.
@@ -91,5 +86,6 @@ Alimentos: Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição r
 e ampliada, NEPA/UNICAMP, 2011.
 Malha base do avatar: MakeHuman (domínio público, CC0). Músculos, texturas,
 animações e interface feitos para o Projeto V, com apoio do Blender.
-Fontes Barlow e Saira Condensed: licença aberta OFL.
+Fontes: Barlow e Saira Condensed, reduzidas e com outro nome, licença aberta OFL.
+O texto das licenças está em creditos.txt e em Ajustes > Créditos e licenças.
 Os estudos usados estão em Ajustes > Base científica, com o link de cada um.

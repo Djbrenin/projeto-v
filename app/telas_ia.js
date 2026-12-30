@@ -25,7 +25,7 @@ function iaGrava(a){const at=JSON.stringify(S.atual),u=IAF.faz(S,a,Date.now());i
 const PROIBE=['zera','restaura','liberado','liberar','copia','copia-velha','baixa'];
 function abreIA(a,v){if(PROIBE.includes(a))return;fecha();if(a==='ir-exercicios')return vai('exercicios');if(DESTINO[a])return DESTINO[a](v);if(A[a])A[a]({dataset:{v:v||''}})}
 /* com treino ou cardio na tela, nada que troque de tela: só folhas */
-const IAFOLHA=/^(?:agua-folha|sono|checkin|ciencia|revisao|pulseira|ajustes|peso|semnum|lembretes)$/,iaPreso=a=>!!($('#pn')||CD)&&(/^(?:refeicao|alonga|cardio|ex)$/.test(a.nome)||a.nome==='abre'&&!IAFOLHA.test((a.args||{}).a));
+const IAFOLHA=/^(?:agua-folha|sono|checkin|ciencia|revisao|pulseira|ajustes|peso|semnum|lembretes)$/,iaPreso=a=>!!($('#pn')||CD)&&((/^(?:refeicao|alonga|cardio|ex)$/.test(a.nome)||a.nome==='comeca'&&!$('#pn')||a.nome==='abre'&&!IAFOLHA.test((a.args||{}).a)));
 function fazIA(a){const g=a.args||{};if(a.nome==='desfaz')return desfazIA()?'feito':'nada';if(iaPreso(a)){toast('Isso eu abro depois do treino.');return'nada'}
   if(IAFZ.has(a.nome))return iaGrava(a);if(a.nome==='termina'){fecha();if(S.atual)termina();return'foi'}if(a.nome==='memoria'){memV();return'foi'}if(a.nome==='copia'){leva(g.t,'Lista copiada.');return'foi'}
   if(a.nome==='check'&&(g.dor==null||g.energia==null)){fecha();checkin();for(const k of['sono','dor','energia'])if(g[k]!=null){const b=$(`.sheet:not(.vai) [data-seg=${k}] [data-v="${g[k]}"]`);if(b)b.click()}return'foi'}
@@ -74,7 +74,7 @@ function painelV(txt,pronta){
       if(vai_)setTimeout(()=>{if(b.isConnected)fazIA(vai_)},parado?200:650);else if(!r.grave&&!s)nuvem(q,r,b,fim)},parado?0:260+Math.min(260,q.length*5))};
   /* abertura: histórico, ou o orbe grande com o que mais importa agora */
   if(C.m.length){g.insertAdjacentHTML('beforeend','<button class="lk iali" data-limpa>Limpar conversa</button>');for(const x of C.m){g.insertAdjacentHTML('beforeend',htmlEu(x.q));const b=balao({t:x.t,fontes:x.f,regra:x.g},1);if(x.c)balaoNuvem(b).textContent=x.c}g.insertAdjacentHTML('beforeend','<p class="iad">agora</p>')}else g.insertAdjacentHTML('beforeend',`<div class="iao">${orbe('g',84)}</div>`);
-  let a0=null;if(pronta){balao(pronta);C.cv.ult=pronta.id;C.cv.tema=null;C.cv.fontes=pronta.fontes}else if(!txt){a0=$('#pn')&&S.atual?IAF.noTreino(S):IA.abertura(S,Date.now());balao(a0);C.cv.pq=a0.pq;C.cv.ult='agora';C.cv.fontes=[]}
+  let a0=null;if(pronta){balao(pronta);C.cv.ult=pronta.id;C.cv.tema=null;C.cv.fontes=pronta.fontes}else if(!txt){a0=$('#pn')&&S.atual?IAF.noTreino(S):CD?IAF.noCardio(S):IA.abertura(S,Date.now());balao(a0);C.cv.pq=a0.pq;C.cv.ult='agora';C.cv.fontes=[]}
   sugere(a0&&a0.ops.length?a0.ops:0);status();setTimeout(()=>IA.busca('oi',1),400);/* monta o índice da base antes da primeira pergunta */requestAnimationFrame(()=>{g.scrollTop=g.scrollHeight});
   w.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)return pergunta(b.dataset.q);if(e.target.closest('[data-limpa]')){esqueceIA();conversa();Object.assign(C,CV);CV=C;g.innerHTML='';balao({t:'Conversa apagada. Seus registros de treino, água e comida continuam guardados.',acoes:[],fontes:[]});sugere();status()}});
   $('#vf',w).onsubmit=e=>{e.preventDefault();const i=$('#vt',w),q=i.value.trim();if(!q)return;i.value='';if(toque)i.blur();pergunta(q)};
