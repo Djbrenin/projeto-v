@@ -21,7 +21,7 @@ with segura(errs),servidor() as sv,sync_playwright() as p:
     pg.click('[data-a=refeicao][data-v=almoco]'); grab(pg,'ref',w=2500); pg.click('.sugs [data-s="0"]'); pg.fill('#aq','laran'); pg.click('#al [data-p=laranja]'); grab(pg,'ref2',True,600); pg.click('#pe [data-salva]'); grab(pg,'nutri2',True,1500)
     pg.click('[data-aba=treino]'); grab(pg,'treino',w=900); pg.click('.sub [data-aba=alongar]'); grab(pg,'along',True,1200)
     pg.click('.rts [data-a=along-flex]'); grab(pg,'al1',w=1500); pg.wait_for_timeout(5200); grab(pg,'al2'); pg.click('[data-a=al-prox]'); grab(pg,'al3',w=1500); pg.click('.full [data-a=para-along]'); pg.wait_for_timeout(300)
-    pg.click('.exs [data-id=gluteo4]'); grab(pg,'fal',True,1500); pg.click('.full [data-a=volta]')
+    pg.click('main .win:not(.pri) [data-a=al][data-id=gluteo4]'); grab(pg,'fal',True,1500); pg.click('.full [data-a=volta]')
     pg.click('[data-aba=evolucao]'); grab(pg,'evo',True,900); pg.click('main [data-a=revisao]'); grab(pg,'rev',w=2500); pg.click('.pega'); pg.wait_for_timeout(300)
     pg.click('[data-a=ajustes]'); grab(pg,'aju',w=600); pg.click('.sheet [data-a=ciencia]'); pg.click('[data-cg=n]'); grab(pg,'cie',w=600)
     sem_sobra(pg); b.close()
