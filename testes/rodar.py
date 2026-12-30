@@ -26,6 +26,7 @@ NODE={
  'bugs_estado':('dados com defeito, texto cortado e junção de duas abas',[],60),
 }
 WEB={
+ 'juncao':('o que só aparece com todas as partes juntas',[],240),
  'bugs_web':('bugs conhecidos na tela',[],600),
  'telas':('todas as telas em três tamanhos',[],600),
  'caos':('toques ao acaso, com semente fixa',[],600),
