@@ -188,7 +188,7 @@ const FN={
  'sono-meu'(X){const l=Object.keys(X.S.diario).sort().slice(-14).map(k=>X.S.diario[k].check).filter(Boolean).slice(-7);if(l.length<3)return{t:'Ainda tenho poucos registros de sono. Faça o check-in ao acordar por alguns dias e eu te mostro o padrão.',acoes:[bAbre('checkin','Fazer check-in')]};const m=l.reduce((a,x)=>a+x.sono,0)/l.length,ru=l.filter(x=>x.sono<=5).length;return{t:`Sua média está em ${r1(m)} h nos últimos ${l.length} registros. ${m>=7?'Está bom, siga assim.':'O alvo é 7 horas ou mais. Comece adiantando a cama em 20 minutos.'}${ru>=3?` Em ${ru} deles foram 5 horas ou menos: se isso vira regra, procure um médico.`:''}`,acoes:[bAbre('sono','Ver como desacelerar')],f:['shriane-2023']}},
 };
 /* os números que ia_faz.js explica: a mesma resposta na conversa e no toque */
-for(const[id,k]of[['kcal','kcal'],['nivel','nivel'],['fcr','fcrep'],['semana','semana']])FN[id]=X=>{if(!window.IAF)return null;const{id:_,...r}=IAF.explica(X.S,k,X.agora);return r};
+for(const[id,k]of[['kcal','kcal'],['nivel','nivel'],['fcr','fcrep'],['semana','semana']])FN[id]=X=>{if(!window.IAF)return{t:'Esse número está na aba Hoje.',acoes:[]};const{id:_,...r}=IAF.explica(X.S,k,X.agora);return r};
 /* exercícios */
 function sobreEx(id,q,X){const e=EXI[id],{S}=X,ver=bt('ex',{id},'Ver '+min1(e.nome));
   if(/ (?:lugar|substitu\w+|trocar?|alternativa|em vez|no lugar|nao tem|nao tenho|sem|ocupad[oa]|nao gosto|detesto|quebrad[oa]|odeio|nao consigo) /.test(q)&&window.IAF)return window.IAF.trocaR(id,null,X);

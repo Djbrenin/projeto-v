@@ -3,7 +3,7 @@
    node testes/test_bugs.js 1 21     só esses números */
 global.window=global;const APP=require('path').join(__dirname,'..','app')+'/';for(const f of['alim','data','logic','nutri','escala','along','guia'])require(APP+f+'.js');
 /* a IA do V, quando existir, responde no lugar do guia */
-for(const f of['ia_base','ia'])try{require(APP+f+'.js')}catch(e){}
+for(const f of['ia_base','ia','ia_faz'])try{require(APP+f+'.js')}catch(e){}
 const{bug,fim}=require('./_bugs.js');
 const B={nome:'Ana',idade:30,altura:170,peso:70,sexo:'f',objetivo:'massa',nivel:'int',dias:3,local:'academia',treinoH:'18:00',acorda:'07:00',dorme:'23:00',rotina:'pe',clima:'quente',dieta:'tudo',evita:[],turno:'dia'};
 const T=+new Date(2026,11,29,15,20),DIA=864e5,novo=(x,e)=>{const S=L.novo();S.perfil={...B,...x};S.diario[L.dkey(T)]={check:{sono:8,dor:0,energia:5}};return Object.assign(S,e)},diz=(q,x)=>G.pergunta(novo(x),q,T);
