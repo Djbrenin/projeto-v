@@ -19,6 +19,6 @@ python3 testes/rodar.py flow      um só, pelo nome
 | Dados que não podem se perder | `bugs_estado.js`, `bugs_dados.py` |
 | iPhone, modo avião e atualização | `ios_*.py`, `noite2.py` |
 | Rapidez e tamanho | `desempenho_*` |
-| Versão e GitHub | `novidades.py`, `git_confere.py`, `git_subpasta.py` |
+| Versão e GitHub | `novidades.py`, `git_confere.py`, `git_lanca.py`, `git_subpasta.py` |
 
 Os arquivos `ia_*.json` são as frases usadas para dar nota ao V. As fotos e os registros vão para `testes/saida/`, que não entra no GitHub.

@@ -27,9 +27,10 @@ NODE={
  'ia_faz_teste':('o V que faz: 200 pedidos, gravar e desfazer, o que ele lembra',[],180),
  'bugs_estado':('dados com defeito, texto cortado e junção de duas abas',[],60),
 }
-WEB={   # os .py; git_confere não abre navegador
+WEB={   # os .py; git_confere e git_lanca não abrem navegador
  'novidades':('versão e o que mudou no app; filtros arrastam com o mouse',[],200),
  'git_confere':('conferência antes de enviar, com casos falsos',[],120),
+ 'git_lanca':('ensaio do botão de lançar, com um GitHub de mentira',[],120),
  'juncao3':('costura das telas novas com o V que faz',[],400),
  'juncao':('o que só aparece com todas as partes juntas',[],240),
  'bugs_web':('bugs conhecidos na tela',[],600),

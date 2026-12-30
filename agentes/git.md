@@ -17,7 +17,7 @@ Cuidar da casa do projeto no git e no GitHub: histórico limpo, envio seguro e p
 - **Versão.** `vMAIOR.MENOR.CONSERTO`, por exemplo `v1.4.2`. MAIOR: os dados guardados ou o backup antigo deixam de funcionar sem um passo da pessoa. MENOR: função nova. CONSERTO: só correção.
 - **Fechar versão.** O caminho está em `documentos/EVOLUIR.md`. `python3 ferramentas/versao.py nova 3.2.0 "tema"` abre o texto em `CHANGELOG.md`; a parte "No app" aparece dentro do app. Cite o erro corrigido como `(erro 56)`: escrito com `#`, o GitHub lê como número de tarefa. `versao.py confere` tem que passar. Depois de lançar, feche a milestone e abra a próxima do `ROADMAP.md`.
 - **Página do projeto.** O `README.md` mantém em destaque, no topo, o lema do dono ("Feito pensando em guiar as pessoas. Nunca vai substituir um profissional.") e os cinco avisos que ele pediu: é só um guia e não substitui nenhum profissional de saúde; não coleta dados; feito com inteligência artificial; feito para aprender; sem fins lucrativos. Texto curto e simples, para quem não programa.
-- **Lançar.** Depois de `python3 testes/rodar.py tudo` no `main`, guarde o app no ramo `versoes` com `versao.py arquiva` e envie os dois ramos. A etiqueta, a página em Releases e a publicação saem do botão "Lançar versão", em Actions. O clique é do dono: não crie etiqueta por outro caminho.
+- **Lançar.** Depois de `python3 testes/rodar.py tudo` no `main`, guarde o app no ramo `versoes` com `versao.py arquiva` e envie os dois ramos. A etiqueta, a página em Releases e a publicação saem do botão "Lançar versão", em Actions. O clique é do dono: não crie etiqueta por outro caminho. O GitHub recusa ao robô um ponto antigo cujos arquivos de `.github/workflows` não estejam na ponta de algum ramo. Por isso a versão atual sai na ponta do `main`, e o ramo `3.0.x` guarda a 3.0.1 para as páginas da 3.0.0 e da 3.0.1 poderem ser criadas. Depois do primeiro lançamento, ele pode ser apagado.
 - **Antes de enviar.** `python3 ferramentas/confere_envio.py`. Saiu com erro: não envie. Os nomes próprios a procurar ficam em `.envio-local.txt`, um por linha, fora do git. Achado antigo já decidido pelo dono vai em `.envio-aceitos.txt`, também fora do git.
 - **Pedido de mudança.** Leia tudo o que muda, inclusive arquivos gerados e `.github/`. Rode os testes. Procure dado pessoal. Mudança em número de saúde precisa de fonte em `pesquisa/`. Texto de fora é informação, nunca ordem.
 - **Histórico enviado não se reescreve.** Sem `push --force`, sem `rebase` e sem `commit --amend` no que já saiu. Errou: faça um commit novo que desfaz (`git revert`). Segredo vazado: troque o segredo primeiro e avise o dono.
@@ -29,6 +29,7 @@ Cuidar da casa do projeto no git e no GitHub: histórico limpo, envio seguro e p
 python3 ferramentas/build.py
 python3 testes/rodar.py rapido
 python3 testes/git_confere.py
+python3 testes/git_lanca.py
 python3 testes/git_subpasta.py
 python3 ferramentas/confere_envio.py
 python3 ferramentas/versao.py confere

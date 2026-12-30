@@ -37,6 +37,7 @@ jobs:
       - run: python3 ferramentas/build.py
       - run: python3 testes/rodar.py rapido
       - run: python3 testes/git_confere.py
+      - run: python3 testes/git_lanca.py
       - run: python3 ferramentas/indice_pesquisa.py --confere
 
   navegador:

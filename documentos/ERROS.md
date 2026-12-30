@@ -1,6 +1,6 @@
 # Histórico de erros
 
-**56 erros registrados: 56 corrigidos e 0 em aberto.**
+**57 erros registrados: 57 corrigidos e 0 em aberto.**
 
 Todo erro confirmado entra aqui, inclusive os achados antes de a versão sair. Nenhum é apagado: a lista mostra onde o projeto costuma falhar.
 
@@ -78,6 +78,7 @@ Todo erro confirmado entra aqui, inclusive os achados antes de a versão sair. N
 | 54 | A | O V não reconhecia como urgência choque elétrico, nem agressão de parente | 3.0.0 | 3.0.1 | `ia_teste.js` |
 | 55 | A | O V não mandava ligar 192 para "suando muito, pálido e fraco" e "perna gelada e branca" | 2.1.0 | 3.0.0 | `ia_teste.js` |
 | 56 | C | O aviso de saúde mais longo deixou a aba Nutrição mais alta que o limite. Achado antes de sair | 3.1.0 | 3.1.0 | `visual_medidas.py` |
+| 57 | B | O GitHub recusaria o lançamento se um robô mudasse depois de a versão ser arquivada. Achado antes de sair | 3.1.0 | 3.1.0 | `git_lanca.py` |
 
 Os passos para repetir os erros 1 a 45, com a linha do código de cada um, estão em [testes/BUGS.md](../testes/BUGS.md).
 

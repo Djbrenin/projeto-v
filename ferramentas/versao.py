@@ -74,14 +74,21 @@ def pagina(p,l):
 def notas(t):
     """texto da versão para a página dela no GitHub: links completos, e cada erro citado leva ao histórico"""
     t=re.sub(r'\]\((?!https?:)([^)]+)\)',rf']({CASA}/blob/main/\1)',t); return re.sub(r'\berros? \d+(?: a \d+)?',lambda m:f'[{m[0]}]({CASA}/blob/main/documentos/ERROS.md)',t)+RODAPE+'\n'
+def mudou(c):
+    """o que mudou no app depois do ponto arquivado; textos e robôs podem mudar"""
+    if subprocess.run(['git','cat-file','-e',c+'^{commit}'],cwd=RAIZ,capture_output=True).returncode: git('fetch','-q','--depth=1','origin',c)
+    return [x for x in git('diff','--name-only',c,'HEAD','--','app','ferramentas/build.py').splitlines() if not x.endswith('.md')]
 def lanca(pasta):
+    """a atual sai no ponto de agora, porque o GitHub recusa ao robô um ponto antigo com arquivos de .github/workflows diferentes dos da ponta de um ramo; as antigas saem no ponto delas"""
     p=Path(pasta); vs={x['v']:x for x in versoes()}; l=json.loads(le(p/'lista.json')); tem=lambda v:subprocess.run(['gh','release','view','v'+v],cwd=RAIZ,capture_output=True).returncode==0; ruim=[]
     if atual() not in [x['v'] for x in l]: sys.exit(f'A {atual()} ainda não foi arquivada no ramo versoes. Rode "versao.py arquiva" antes de lançar.')
+    m=mudou(next(x['commit'] for x in l if x['v']==atual())); agora=git('rev-parse','HEAD')
+    if m: sys.exit(f'O app mudou depois de a {atual()} ser arquivada ({", ".join(m[:5])}). Abra uma versão nova, arquive e lance.')
     for x in l:
         v=x['v']
         if tem(v): print(f'{v}: já existe'); continue
         n=RAIZ/'notas.md'; grava(n,notas(vs[v]['texto']))
-        r=subprocess.run(['gh','release','create','v'+v,str(p/v/x['zip']),'--target',x['commit'],'--title',f"Projeto V {v}: {vs[v]['t']}",'--notes-file',str(n),*(['--latest'] if v==atual() else ['--latest=false'])],cwd=RAIZ,capture_output=True,text=True)
+        r=subprocess.run(['gh','release','create','v'+v,str(p/v/x['zip']),'--target',agora if v==atual() else x['commit'],'--title',f"Projeto V {v}: {vs[v]['t']}",'--notes-file',str(n),*(['--latest'] if v==atual() else ['--latest=false'])],cwd=RAIZ,capture_output=True,text=True)
         print(f'{v}: '+('criada' if not r.returncode else 'NÃO criada. '+r.stderr.strip()[:300]))
         if r.returncode: ruim.append(v); print(f'::warning::A página da versão {v} não foi criada: {r.stderr.strip()[:200]}')
     if atual() in ruim: sys.exit('A versão atual não foi lançada.')
@@ -96,7 +103,7 @@ if __name__=='__main__':
     if not a: print(atual())
     elif a[0]=='nova' and len(a)==3: nova(a[1],a[2])
     elif a[0]=='notas':
-        x=next((x for x in versoes() if x['v']==(a[1].lstrip('v') if len(a)>1 else atual())),None); print(x['texto'] if x else sys.exit('versão não encontrada'))
+        x=next((x for x in versoes() if x['v']==(a[1].lstrip('v') if len(a)>1 else atual())),None); print(notas(x['texto']) if x else sys.exit('versão não encontrada'))
     elif a[0]=='arquiva' and len(a)==2: arquiva(a[1])
     elif a[0]=='lanca' and len(a)==2: lanca(a[1])
     elif a[0]=='confere':
