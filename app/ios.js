@@ -81,7 +81,7 @@ function tira(id){delete fila[id];if(barra&&barra.dataset.id===id)some()}
 function some(){const l=barra.parentElement;barra.remove();barra=null;if(l)l.hidden=true}
 function arruma(){if(barra&&!barra.isConnected)barra=null;const id=['versao','backup','inst'].find(k=>fila[k]),lugar=$('#avi');
   if(barra&&(barra.dataset.id!==id||A.ocupado()))some();
-  if(barra||!id||!lugar||!livre()||scrollY>120)return;/* quem já rolou não vê a página pular: fica para a próxima vez */const o=fila[id];barra=doc.createElement('aside');barra.className='avi';barra.dataset.id=id;barra.setAttribute('aria-label','Aviso do app');
+  if(barra||!id||!lugar||!livre()||lugar.parentElement.getBoundingClientRect().top<0)return;/* quem já passou daqui não vê a página pular: fica para a próxima vez */const o=fila[id];barra=doc.createElement('aside');barra.className='avi';barra.dataset.id=id;barra.setAttribute('aria-label','Aviso do app');
   const p=doc.createElement('p');p.textContent=o.t;const c=doc.createElement('div');for(const[r,f,s]of o.b){const b=doc.createElement('button');b.type='button';b.className=s?'lk':'btn sec sml';b.textContent=r;b.onclick=()=>{tira(id);f()};c.append(b)}
   barra.append(p,c);lugar.append(barra);lugar.hidden=false;if(!passou){passou=true;anuncia(o.t)}}
 

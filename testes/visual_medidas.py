@@ -47,5 +47,13 @@ with servidor() as sv,sync_playwright() as pw:
     with app(b,sv,rico,W=1366,H=768) as p:
         n=p.evaluate(R,'nav')
         for aba in('hoje','nutri','treino'): p.evaluate('a=>PV.vai(a)',aba); p.clock.run_for(900); m=p.evaluate(R,'#m'); confere(n[3]<=m[2] and n[3]<130,f'1366x768, {aba}: a barra ({n}) cobre o conteúdo ({m})')
+    # 7. avatar: na ficha, corpo inteiro no quadro em todos os exercícios e alongamentos, em palco alto, baixo e largo, e o equipamento já no primeiro desenho
+    with app(b,sv,rico,tresd=True,calmo=False) as p:
+        p.clock.resume(); p.wait_for_function('PV.av&&PV.av.ok&&PV.av.pronto',timeout=90000); p.evaluate(ACAO,['along-flex',None]); p.evaluate("document.querySelector('.full').style.pointerEvents='none'")
+        r=p.evaluate("""()=>{const a=PV.av,c=a.c,box=c.parentElement,ruim=[];let n=0,menor=9,qual='';a.stop();a.start=()=>{};box.style.cssText='position:fixed;left:0;top:0;height:auto;min-height:0';
+         for(const[w,h]of[[358,420],[330,176],[362,300]]){box.style.width=w+'px';box.style.height=h+'px';for(const id of[...EX.map(e=>e.id),...ALO.map(x=>'al_'+x.id)]){const P=POSES[id];if(!P)continue;a.enq=true;a.setExercise(P,true);let alt=[9,-9],lar=[9,-9];
+          for(const f of[0,.25,.45,.7]){a.phase=f;a.draw();if(!f&&P.eq&&!a.np)ruim.push(id+': corpo sem equipamento');const M=a.VPm;for(let i=0;i<a.pn.length;i+=3){const[x,y,z]=[a.pn[i],a.pn[i+1],a.pn[i+2]],W=M[3]*x+M[7]*y+M[11]*z+M[15],X=(M[0]*x+M[4]*y+M[8]*z+M[12])/W,Y=(M[1]*x+M[5]*y+M[9]*z+M[13])/W;alt=[Math.min(alt[0],Y),Math.max(alt[1],Y)];lar=[Math.min(lar[0],X),Math.max(lar[1],X)]}}
+          n++;if(alt[0]<-.97||alt[1]>.93||lar[0]<-.97||lar[1]>.97)ruim.push(id+' '+w+'x'+h+': '+[...alt,...lar].map(v=>v.toFixed(2)));const M=a.VPm,vx=[9,-9],vy=[9,-9];for(const[x,y,z]of a.vol){const W=M[3]*x+M[7]*y+M[11]*z+M[15],X=(M[0]*x+M[4]*y+M[8]*z+M[12])/W,Y=(M[1]*x+M[5]*y+M[9]*z+M[13])/W;vx[0]=Math.min(vx[0],X);vx[1]=Math.max(vx[1],X);vy[0]=Math.min(vy[0],Y);vy[1]=Math.max(vy[1],Y)}/* juntas e equipamento por perto; a carne em volta das juntas soma uns 10% que esta conta não vê */const oc=Math.max((vy[1]-vy[0])/2,(vx[1]-vx[0])/2);if(oc<menor){menor=oc;qual=id+' '+w+'x'+h}}}return[n,menor,ruim,qual]}""")
+        print('avatar:',r[0],'enquadramentos; o conjunto com mais sobra,',r[3]+', ocupa',round(r[1]*100),'% do palco'); confere(not r[2],f'fora do quadro ou sem equipamento: {r[2][:8]}'); confere(r[1]>=.55,f'sobra vazio: {r[3]} ocupa só {r[1]*100:.0f}% do palco')
     b.close()
 fim()

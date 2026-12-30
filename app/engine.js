@@ -470,8 +470,8 @@ class Avatar{
   pinta(gl,Qd,w,h){
     const vivo=!!this.raf;if(!vivo){this.ato=this.ex&&this.ex.vivo?.3:.85}
     const st=this.poseAt(this.phase),P=solve(st.q);let Q=P;if(this.de&&this.mt<1)Q=entre(this.de,local(P),this.mt);else this.de=null;if(!this.o0){this.o0={};for(const n of ORD)this.o0[n]=[...P.O[n][0]]}this.lab=st.lab;this.w=st.w;if(this.onPhase)this.onPhase(st.lab);
-    const cm=this.cam,vv=this.ex&&this.ex.vivo&&!this.calmo&&vivo?1:0,a=(cm.az+vv*3.2*Math.sin(this.time*.23))*D2R,e=(cm.el+vv*.8*Math.sin(this.time*.31))*D2R,asp=w/h,fov=30*D2R;/* a câmera abre um pouco enquanto o corpo reage: a mão do aceno não passa por cima do nome */
-    if(this.enq&&!this.vol)this.vol=this.mede();const qd=this.enq?this.enquadra(a,e,asp):null,cc=qd?this.cq=this.dd==null||!vivo||!this.cq?semTanque(()=>[...qd.c]):semTanque(()=>v3.lerp(this.cq,qd.c,this.kd==null?1:this.kd)):cm.c;if(!qd)this.cq=null;
+    const cm=this.cam,vv=this.ex&&this.ex.vivo&&!this.calmo&&vivo?1:0,a=(cm.az+vv*3.2*Math.sin(this.time*.23))*D2R,e=(cm.el+vv*.8*Math.sin(this.time*.31))*D2R,asp=w/h,fov=30*D2R;/* a câmera abre e vai 10 cm para o lado enquanto o corpo reage: a mão do aceno não passa por cima do nome */
+    if(this.enq&&!this.vol)this.vol=this.mede();const qd=this.enq?this.enquadra(a,e,asp):null,cc=qd?this.cq=this.dd==null||!vivo||!this.cq?semTanque(()=>[...qd.c]):semTanque(()=>v3.lerp(this.cq,qd.c,this.kd==null?1:this.kd)):(this.ab=vivo?(this.ab||0)+((this.volta?.1:0)-(this.ab||0))*(this.kd||1):0)>.001?v3.add(cm.c,V(-Math.cos(a)*this.ab,0,Math.sin(a)*this.ab)):cm.c;if(!qd)this.cq=null;
     const da_=qd?qd.d:this.fit?Math.max(this.fit,1.9/asp)*(this.volta?1.2:1):cm.d*(asp<1.05?Math.min(1.55,1.05/asp):1);const dd=this.dd=this.dd==null||!vivo?da_:this.dd+(da_-this.dd)*(this.kd==null?1:this.kd);
     const eye=v3.add(cc,V(Math.sin(a)*Math.cos(e)*dd,Math.sin(e)*dd,Math.cos(a)*Math.cos(e)*dd)),VP=mul4(persp(fov,asp,.1,20),look(eye,cc),this.VP);this.VPm=VP;
     const E=v3.norm(V(eye[0],eye[1]-.9,eye[2])),RT=v3.norm(V(E[2],0,-E[0])),KL=this.KL=v3.norm(V(.231+E[0]*.341+RT[0]*.26,.78+E[1]*.341,.341+E[2]*.341+RT[2]*.26));
