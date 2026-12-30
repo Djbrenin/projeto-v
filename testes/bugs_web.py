@@ -119,6 +119,7 @@ def _(b,sv):
 def _(b,sv):
     with app(b,sv,st(dict(alerta=True,s3=True),diario=CK)) as p:
         p.click('#fala .btn')   # "Já fui liberado" da lesão
+        if p.query_selector('.sheet [data-x]'): p.click('.sheet [data-x]')   # o app pede confirmação
         p.click('[data-a=ajustes]'); p.click('.sheet [data-a=perfil]')
         for _ in range(12):
             if p.query_selector('.full [name=s1]'): p.check('.full [name=s1]')

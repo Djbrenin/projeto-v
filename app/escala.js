@@ -16,7 +16,7 @@ function turno(p){const e=p.escala;let i=hm(e.ini),f=hm(e.fim);if(i<300)i+=1440;
 /* turno que cruza a madrugada; fora disso o caminho comum já serve */
 const valido=p=>{const T=turno(p);return T.dur>=240&&T.dur<=1440&&T.fim>=1440+180};
 const estr=(p,T)=>p.escala.folga==='meio'&&T.ini>=840&&T.dur<1200?'meio':'dia';
-const usual=p=>{const a=hm(p.acorda)==null?420:hm(p.acorda);let b=hm(p.dorme)==null?1380:hm(p.dorme);if(b<=a)b+=1440;return[a,b]};
+const usual=p=>{const a=hm(p.acorda)==null?420:hm(p.acorda);let b=hm(p.dorme)==null?1380:hm(p.dorme);if(b<=a)b+=1440;if(b-a<480||b-a>1320)b=a+960;return[a,b]};
 /* a que horas começa o sono principal que fecha o dia k */
 function deita(p,k,T,f){const[,D]=usual(p);if(noite(p,k))return T.cama;const s=noite(p,mais(k,-1));return f==='meio'?1620:s?Math.max(D-60,1230):D}
 /* o retrato do dia k: que tipo de dia é, quando acorda, quando dorme */
@@ -25,7 +25,9 @@ function plano(p,k){
   if(ant&&hj){tipo='N';const lim=T.sai-75,q=T.sai-(s0+450)>=240?450:420;a=s0+cl(lim-s0,180,q)}
   else if(ant){tipo='S';a=s0+(f==='meio'?300:270)}
   else{tipo=hj?'N1':'F';a=f==='meio'?720:A;if(hj)a=Math.min(Math.max(a,T.cama-1560),T.sai-75)}/* antes do plantão, vale dormir até mais tarde */
-  const b=deita(p,k,T,f);return{k,tipo,a,b,T,f,ant,hj,s0,sono:a-s0,vira:Math.max(0,s0+cl(.4*(a-s0),60,150))};
+  const b=deita(p,k,T,f);
+  /* plantão de 24 h com trajeto: não há encaixe que evite passar de 27 h acordado, então avisa (regra prática) */
+  const aviso=hj&&b-a>1620?`Neste plantão você fica umas ${Math.round((b-a)/60)} horas acordado. Combine um horário para dormir no plantão e não volte dirigindo.`:'';return{k,tipo,a,b,aviso,T,f,ant,hj,s0,sono:a-s0,vira:Math.max(0,s0+cl(.4*(a-s0),60,150))};
 }
 function diaDe(p,t){const k=L.dkey(t),m=(t-d0(k))/6e4;return m<plano(p,k).vira?mais(k,-1):k}
 const minuto=(p,t)=>Math.floor((t-d0(diaDe(p,t)))/6e4);

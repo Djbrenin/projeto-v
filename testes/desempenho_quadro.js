@@ -31,7 +31,7 @@ const DES=/^draw(Arrays|Elements)/;
     let ms=1e9;for(let k=0;k<5;k++){nd=0;const t=process.hrtime.bigint();roda(seg);const d=Number(process.hrtime.bigint()-t)/1e6;ms=Math.min(ms,d/Math.max(1,nd))}
     /* memória criada: trechos de meio segundo, curtos demais para o coletor passar; vale a mediana */
     const mem=()=>{const m=process.memoryUsage();return m.heapUsed+m.external},kbs=[];for(let k=0;k<9;k++){global.gc();nd=0;const h=mem();roda(.5);kbs.push((mem()-h)/1024/Math.max(1,nd))}
-    const kb=kbs.sort((x,y)=>x-y)[4];zera();roda(seg);const q=nd||1;
+    /* o motor do node soma memória dele (código compilado) em algumas medidas; isso só aumenta, então vale a menor */const kb=Math.min(...kbs);zera();roda(seg);const q=nd||1;
     let ch=0,ds=0,un=0;for(const k in cont){ch+=cont[k];if(DES.test(k))ds+=cont[k];if(/^uniform/.test(k))un+=cont[k]}
     return{caso:nome,quadros_por_s:+(nd/seg).toFixed(1),ms_js:+ms.toFixed(3),desenhos:+(ds/q).toFixed(1),chamadas:+(ch/q).toFixed(1),uniformes:+(un/q).toFixed(1),kb:+kb.toFixed(1),desenhos_por_s:Math.round(ds/seg),chamadas_por_s:Math.round(ch/seg),kb_por_s:Math.round(kb*nd/seg),ms_por_s:+(ms*nd/seg).toFixed(1)}}
   const ex=(id,modo,emb)=>()=>{a.setExercise(POSES[id],true);a.playing=true;ap({modo,embers:emb,calmo:false,fit:modo===2?0:5.3});modo===2?a.setMuscles(['peitoral'],['triceps']):a.setMuscles([],[])};

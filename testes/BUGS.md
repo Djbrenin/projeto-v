@@ -18,48 +18,48 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 | 1 | A | Urgência sem resposta de urgência, e alarme falso (corrigido no ramo ia) | ia |
 | 2 | A | "Posso treinar?" responde "Pode" quando não devia (corrigido no ramo ia) | ia |
 | 3 | A | Orienta emagrecer quem está abaixo do peso (corrigido no ramo ia) | ia |
-| 4 | A | Sinal de alerta não trava treino nem cardio forte | bugs, ios (cardio), ia (resposta) |
+| 4 | A | Sinal de alerta não trava treino nem cardio forte (corrigido em parte) | bugs, ios (cardio), ia (resposta) |
 | 5 | A | Urina com sangue ou escura recebe a meta de água (corrigido no ramo ia) | ia |
 | 6 | A | Caloria para quem não deve ver número (corrigido no ramo ia) | ia |
-| 7 | A | Dados ilegíveis são cobertos sem cópia | bugs |
-| 8 | A | Um campo nulo impede abrir as telas | bugs |
-| 9 | A | Backup colado roda código na página | bugs |
-| 10 | A | Trocar exercício apaga as séries feitas | bugs |
-| 11 | B | Cronômetro da prancha escreve em outro exercício | bugs |
-| 12 | B | Peso e gráfico de água trocam de dia depois da meia-noite | bugs |
+| 7 | A | Dados ilegíveis são cobertos sem cópia (corrigido) | bugs |
+| 8 | A | Um campo nulo impede abrir as telas (corrigido) | bugs |
+| 9 | A | Backup colado roda código na página (corrigido) | bugs |
+| 10 | A | Trocar exercício apaga as séries feitas (corrigido) | bugs |
+| 11 | B | Cronômetro da prancha escreve em outro exercício (corrigido) | bugs |
+| 12 | B | Peso e gráfico de água trocam de dia depois da meia-noite (corrigido) | bugs |
 | 13 | B | Atualização troca os arquivos com o app aberto | ios |
 | 14 | B | Som agendado com o áudio parado toca atrasado | ios |
 | 15 | B | Pulseira soma ouvintes e conta leitura repetida | ios |
-| 16 | B | Plantão de 24 h com 90 min de trajeto: 29,3 h acordado, sem aviso | bugs |
-| 17 | A | Depois de "Já fui liberado", sintoma novo não acende o alerta | bugs |
-| 18 | A | Navegador que bloqueia gravação: perde tudo sem aviso | bugs |
-| 19 | A | Memória cheia: o aviso some no mesmo instante | bugs |
-| 20 | A | Duas abas: a última a gravar apaga a outra | bugs |
-| 21 | B | Barra fixa sem carga: manda pôr 2,5 kg quem não faz 5 | bugs |
-| 22 | B | "Volte para 50 kg" para quem já usa 50 kg | bugs |
-| 23 | B | "Usar sempre" não pega em exercício já trocado | bugs |
-| 24 | B | Toque duplo em Concluir série pula o descanso | bugs |
-| 25 | B | Prancha pausada e retomada grava minutos | bugs |
+| 16 | B | Plantão de 24 h com 90 min de trajeto: 29,3 h acordado, sem aviso (corrigido) | bugs |
+| 17 | A | Depois de "Já fui liberado", sintoma novo não acende o alerta (corrigido) | bugs |
+| 18 | A | Navegador que bloqueia gravação: perde tudo sem aviso (corrigido) | bugs |
+| 19 | A | Memória cheia: o aviso some no mesmo instante (corrigido) | bugs |
+| 20 | A | Duas abas: a última a gravar apaga a outra (corrigido) | bugs |
+| 21 | B | Barra fixa sem carga: manda pôr 2,5 kg quem não faz 5 (corrigido) | bugs |
+| 22 | B | "Volte para 50 kg" para quem já usa 50 kg (corrigido) | bugs |
+| 23 | B | "Usar sempre" não pega em exercício já trocado (corrigido) | bugs |
+| 24 | B | Toque duplo em Concluir série pula o descanso (corrigido) | bugs |
+| 25 | B | Prancha pausada e retomada grava minutos (corrigido) | bugs |
 | 26 | B | Pulseira desligada durante a reconexão liga sozinha | ios |
-| 27 | B | Mudar a idade para menos de 18 mantém o caminho da noite | bugs |
-| 28 | B | "1,5" ou "1.500" na água registra 2 ml | bugs |
-| 29 | C | Backup torto: Restaurar não faz nada e não diz nada | bugs |
-| 30 | C | Backup aceita idade 5, peso 0 ou negativo e semana 9 | bugs |
+| 27 | B | Mudar a idade para menos de 18 mantém o caminho da noite (corrigido) | bugs |
+| 28 | B | "1,5" ou "1.500" na água registra 2 ml (corrigido) | bugs |
+| 29 | C | Backup torto: Restaurar não faz nada e não diz nada (corrigido) | bugs |
+| 30 | C | Backup aceita idade 5, peso 0 ou negativo e semana 9 (corrigido) | bugs |
 | 31 | C | Nome com sinais de HTML vira HTML no painel do V | ia (`telas_ia.js`) |
-| 32 | C | Repetições em branco gravam a sugestão | bugs |
-| 33 | C | FC de repouso fora da faixa some sem aviso | bugs |
-| 34 | C | Dia vazio criado ao abrir o check-in conta para a revisão | bugs |
-| 35 | C | Sem 3D, o aviso se repete no alongamento | bugs |
+| 32 | C | Repetições em branco gravam a sugestão (corrigido) | bugs |
+| 33 | C | FC de repouso fora da faixa some sem aviso (corrigido) | bugs |
+| 34 | C | Dia vazio criado ao abrir o check-in conta para a revisão (corrigido) | bugs |
+| 35 | C | Sem 3D, o aviso se repete no alongamento (corrigido) | bugs |
 | 36 | C | Cardio pausado: "Continuar" com o tempo correndo | ios |
 | 37 | C | A qualidade do 3D cai e nunca volta | desempenho |
-| 38 | C | Um exercício desconhecido faz o backup inteiro ser recusado | bugs |
+| 38 | C | Um exercício desconhecido faz o backup inteiro ser recusado (corrigido) | bugs |
 | 39 | D | O arquivo de backup salvo fica na memória | ios |
-| 40 | C | Horário de verão: 0h a 1h vai para dois dias antes | bugs |
-| 41 | C | Treino terminado no dia seguinte mostra 1440 min | bugs |
-| 42 | A | Pão de queijo sem aviso para quem tem alergia a ovo | bugs |
-| 43 | C | Antes do meio-dia, hoje fica fora da "semana até agora" | bugs |
-| 44 | C | Perfil aceita acordar e dormir no mesmo horário | bugs |
-| 45 | C | Botões menores que 44 px | bugs, desempenho |
+| 40 | C | Horário de verão: 0h a 1h vai para dois dias antes (corrigido) | bugs |
+| 41 | C | Treino terminado no dia seguinte mostra 1440 min (corrigido) | bugs |
+| 42 | A | Pão de queijo sem aviso para quem tem alergia a ovo (corrigido) | bugs |
+| 43 | C | Antes do meio-dia, hoje fica fora da "semana até agora" (corrigido) | bugs |
+| 44 | C | Perfil aceita acordar e dormir no mesmo horário (corrigido) | bugs |
+| 45 | C | Botões menores que 44 px (corrigido em parte) | bugs, desempenho |
 
 ---
 
@@ -85,6 +85,8 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 - **Onde:** `guia.js:175`. **Teste:** `test_bugs.js 3`.
 
 ### 4. Sinal de alerta de saúde não trava treino nem cardio forte
+**Situação: parte do treino corrigida em f8abbcd; o cardio está no ramo ios e a resposta no ramo ia.**
+
 - **Passos:** no perfil, marque "Sinto dor no peito, tontura ou falta de ar com esforço". Vá em Treino e toque em Começar treino. Depois, Cardio e Intervalado 4 × 4.
 - **Esperado:** uma parada antes, com o aviso de procurar um médico.
 - **Obtido:** os dois começam na hora, sem nenhuma pergunta. A resposta de cardio do V ainda oferece o botão "Ir para o cardio".
@@ -103,48 +105,64 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 - **Onde:** `guia.js:168`. **Teste:** `test_bugs.js 6`.
 
 ### 7. Dados ilegíveis são cobertos sem cópia
+**Situação: corrigido em 5369032.**
+
 - **Passos:** `localStorage['projetov.v1']` com texto cortado no fim (gravação interrompida). Abra o app e registre qualquer coisa.
 - **Esperado:** guardar o texto original em outra chave, avisar e oferecer recuperação.
 - **Obtido:** abre como se fosse a primeira vez; a primeira gravação cobre o original.
 - **Onde:** `app.js:11–13`. **Teste:** `bugs_web.py 7`.
 
 ### 8. Um campo nulo nos dados impede abrir as telas
+**Situação: corrigido em 0c34a3e.**
+
 - **Passos:** dados com `"plano": null`. Também com `treinos`, `cardio`, `diario`, `corpo`, `fcr` ou `trocas` nulos.
 - **Esperado:** campo nulo vira o valor padrão e o resto aparece.
 - **Obtido:** a tela Hoje fica vazia, com erro no console, nos sete casos. Várias outras abas também. `perfil`, `prefs`, `along`, `meus`, `guia` e `atual` nulos não quebram.
 - **Onde:** `app.js:12` (`junta` é rasa: `Object.assign` copia o nulo por cima do padrão). **Teste:** `bugs_web.py 8`.
 
 ### 9. Backup colado roda código na página
+**Situação: corrigido em 0c34a3e.**
+
 - **Passos:** em Ajustes, Backup, cole um backup válido com `<img src=x onerror=...>` em um destes campos: `plano.semana`, `plano.ciclo`, `treinos[].fc.med`, `cardio[].fc`, `atual.ex[].n`, `atual.ex[].lo`, `atual.ex[].rir`. Restaure e passe pelas abas.
 - **Esperado:** `limpa()` barra ou converte cada campo.
 - **Obtido:** o código roda. `atual.nome`, `dica`, `trocas`, `nome` e `along.rot` não rodaram: já são escapados ou não vão para a tela.
 - **Onde:** `app.js:283–288` (`limpa` não confere `plano`, `atual`, `fc`); saídas em `app.js:107`, `140`, `188`, `211`. **Teste:** `bugs_web.py 9`.
 
 ### 10. Trocar de exercício apaga as séries já feitas, sem aviso
+**Situação: corrigido em 10bb7e2.**
+
 - **Passos:** comece o treino, faça 2 séries de agachamento, toque em Trocar exercício e escolha o leg press.
 - **Esperado:** guardar as 2 séries (fechar o exercício com o que foi feito e somar o novo), ou perguntar antes.
 - **Obtido:** o treino fica com 0 séries. Não há desfazer.
 - **Onde:** `app.js:163` (`sets:[]` na entrada nova, que ocupa o lugar da antiga). **Teste:** `bugs_web.py 10`.
 
 ### 17. Depois de "Já fui liberado", um sintoma novo não acende mais o alerta
+**Situação: corrigido em f8abbcd.**
+
 - **Passos:** marque uma lesão no perfil. O V diz "Fale com um médico antes": toque em "Já fui liberado". Meses depois, edite o perfil e marque "Sinto dor no peito, tontura ou falta de ar com esforço". Salve.
 - **Esperado:** sintoma novo pede liberação nova.
 - **Obtido:** `alerta` continua falso e o V segue sugerindo treino. A liberação vale para sempre e para qualquer sintoma, e basta um toque, sem confirmar. Desmarcar tudo e marcar de novo também não religa.
 - **Onde:** `telas.js:188` (`if(a&&!p.alertaVisto)p.alerta=true`) e `app.js:249`. **Teste:** `bugs_web.py 17`.
 
 ### 18. Navegador que bloqueia gravação: a pessoa usa o app e perde tudo, sem aviso
+**Situação: corrigido em 7279da2.**
+
 - **Passos:** `localStorage` bloqueado (Safari com "Bloquear todos os cookies"). Faça o cadastro e registre água.
 - **Esperado:** aviso claro, na hora, de que nada está sendo guardado.
 - **Obtido:** tudo parece funcionar. A leitura falha na abertura e põe `podeSalvar=false`; dali em diante `salva()` acha que já avisou.
 - **Onde:** `app.js:11` e `13`. **Teste:** `bugs_web.py 18`.
 
 ### 19. Memória cheia: o aviso de que nada está sendo guardado some no mesmo instante
+**Situação: corrigido em 7279da2.**
+
 - **Passos:** `setItem` lançando `QuotaExceededError`. Toque em um copo de água.
 - **Esperado:** aviso que fica na tela e volta enquanto não guardar.
 - **Obtido:** só aparece "+200 ml registrados". O aviso é criado e logo trocado por esse, porque `toast()` apaga o anterior. E só sai uma vez por abertura.
 - **Onde:** `app.js:13` e `38`; `telas.js:44`. **Teste:** `bugs_web.py 19`.
 
 ### 20. Duas abas abertas: a última a gravar apaga o que a outra registrou
+**Situação: corrigido em 0c978c5.**
+
 - **Passos:** abra o app em duas abas. Na primeira, registre 500 ml. Na segunda, registre o peso.
 - **Esperado:** os dois registros.
 - **Obtido:** a água sumiu. Cada aba grava a sua cópia inteira por cima.
@@ -152,6 +170,8 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 - **Onde:** `app.js:11–13` (não há ouvinte de `storage` nem releitura ao voltar para a aba). **Teste:** `bugs_web.py 20`.
 
 ### 42. Pão de queijo sem aviso para quem tem alergia a ovo
+**Situação: corrigido em e6bbfa3.**
+
 - **Passos:** no perfil, marque Ovo em "Evito ou tenho alergia". Em Nutrição, abra o café da manhã e busque "pão de queijo".
 - **Esperado:** "Fora das suas escolhas", como em Ovo cozido.
 - **Obtido:** aparece como liberado. A receita comum leva ovo; o alimento só está marcado com leite.
@@ -161,12 +181,16 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 ## B: função quebrada
 
 ### 11. Cronômetro da prancha escreve nas repetições de outro exercício
+**Situação: corrigido em a221a4c.**
+
 - **Passos:** no treino, vá à prancha e toque em Iniciar cronômetro. Toque no traço do agachamento, no alto. Espere 30 s.
 - **Esperado:** o cronômetro para ao sair da prancha.
 - **Obtido:** as repetições do agachamento sobem de 6 para 32 sozinhas, e Concluir série grava 32.
 - **Onde:** `app.js:158` (o intervalo procura `#rp` na tela) e `261` (`pip` não limpa `cT` nem `cr`). **Teste:** `bugs_web.py 11`.
 
 ### 12. Peso e gráfico de água trocam de dia para quem dorme depois da meia-noite
+**Situação: corrigido em 40d7af0.**
+
 - **Passos:** perfil que dorme às 2h e acorda às 10h. Pese-se à 0h30 e de novo às 10h30.
 - **Esperado:** dois pesos: à 0h30 ainda é o dia anterior do diário.
 - **Obtido:** o segundo apaga o primeiro. E à 0h30 a aba Nutrição mostra 2,5 L hoje, enquanto o gráfico de água da Evolução mostra 0 L em "hoje".
@@ -196,6 +220,8 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 - **Onde:** `app.js:51`, `54–56`. **Teste:** `bugs_web.py 15`.
 
 ### 16. Plantão de 24 h com 90 min de trajeto: 29,3 h acordado, sem aviso
+**Situação: corrigido em a29e6da.**
+
 - **Passos:** escala 24 × 48 (ou 24 × 72), das 7h às 7h, 90 min de casa ao trabalho.
 - **Esperado:** o plano pode ser inevitável, mas precisa de um aviso (dormir no trabalho, não dirigir).
 - **Obtido:** acorda 4h15, cama às 9h30 do dia seguinte, sem aviso.
@@ -203,30 +229,40 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 - **Onde:** `escala.js:23–28`. **Teste:** `test_bugs.js 16`.
 
 ### 21. Barra fixa sem carga: quem não faz 5 repetições é mandado pôr 2,5 kg
+**Situação: corrigido em 6cb36f1.**
+
 - **Passos:** duas sessões de barra fixa sem carga extra, com 3 repetições.
 - **Esperado:** continuar sem carga; sugerir elástico, graviton ou negativa.
 - **Obtido:** "Duas sessões abaixo de 5 repetições. Volte para 2,5 kg e reconstrua.", com 2,5 kg já no campo. Na semana leve, quem faz sem carga também recebe 2,5 kg a mais.
 - **Onde:** `logic.js:43` e `48`: `arred(0, 2.5)` devolve no mínimo 2,5 (`logic.js:33`). **Teste:** `test_bugs.js 21`.
 
 ### 22. "Volte para 50 kg" para quem já usa 50 kg: a carga não desce, nem na semana leve
+**Situação: corrigido em 6cb36f1.**
+
 - **Passos:** duas sessões de leg press com 50 kg abaixo de 8 repetições. Ou semana leve com 50 kg.
 - **Esperado:** carga menor (40 kg). `ajuste()`, durante o treino, já trata esse caso.
 - **Obtido:** "Volte para 50 kg e reconstrua." Na semana leve, "cerca de 10% a menos de carga" com os mesmos 50 kg. Acontece sempre que 10% da carga é menos que meio passo: até 50 kg no leg press, 25 kg no agachamento, terra romeno e elevação pélvica, 12,5 kg no supino, na remada e nas máquinas, 10 kg no goblet e 5 kg nos halteres. É a faixa de quem está começando.
 - **Onde:** `logic.js:43` e `48`. **Teste:** `test_bugs.js 22`.
 
 ### 23. "Usar sempre" não pega quando o exercício já era uma troca
+**Situação: corrigido em 8050e94.**
+
 - **Passos:** troque supino por flexão, com "Usar sempre". Em outro treino, troque flexão por supino com halteres, também com "Usar sempre".
 - **Esperado:** o próximo treino vem com supino com halteres.
 - **Obtido:** vem flexão. A tela grava `flexao → supino_halteres`, mas `idsDaSessao` só segue um passo a partir do exercício do plano.
 - **Onde:** `app.js:163` e `logic.js:21`. **Teste:** `test_bugs.js 23`.
 
 ### 24. Toque duplo em Concluir série pula o descanso
+**Situação: corrigido em c366d6a.**
+
 - **Passos:** em 390 × 844, preencha a carga e toque duas vezes rápido (0,2 s) no meio ou à direita de Concluir série.
 - **Esperado:** o segundo toque não faz nada.
 - **Obtido:** ele cai em "Fazer a série", que ocupou o mesmo lugar, e o descanso some.
 - **Onde:** `app.js:154–157` e `134`. **Teste:** `bugs_web.py 24`.
 
 ### 25. Prancha pausada e retomada grava minutos de prancha
+**Situação: corrigido em a221a4c.**
+
 - **Passos:** ligue o cronômetro da prancha, feche com o X, "Pausar e voltar depois". Volte 10 min depois. O botão diz "Parar cronômetro", mas o número está parado. Toque nele.
 - **Esperado:** pausar o treino para o cronômetro.
 - **Obtido:** o app marca 620 segundos. Se a pessoa concluir, isso entra no histórico, no recorde e na conta de Força.
@@ -240,12 +276,16 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 - **Onde:** `app.js:56`. **Teste:** `bugs_web.py 26`.
 
 ### 27. Mudar a idade para menos de 18 mantém o caminho da noite
+**Situação: corrigido em 6ff279e.**
+
 - **Passos:** perfil com escala de plantão. Edite a idade para 16 e salve.
 - **Esperado:** o caminho da noite desliga. `cfgEscala` e `limpa()` já fazem isso.
 - **Obtido:** a tela Hoje segue com plantão, cochilo e "Café leve antes de dormir".
 - **Onde:** `telas.js:185` (o passo é pulado, mas `turno` e `escala` ficam) e `200`. **Teste:** `bugs_web.py 27`.
 
 ### 28. "1,5" ou "1.500" na água registra 2 ml
+**Situação: corrigido em 617d87a.**
+
 - **Passos:** em Nutrição, Outro, digite "1.500" (ponto de milhar), "1,5" ou "2 litros".
 - **Esperado:** entender 1.500 ml e 2 litros, ou perguntar.
 - **Obtido:** "+2 ml registrados". O V continua dizendo que falta água.
@@ -254,12 +294,16 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 ## C: visual ou texto
 
 ### 29. Backup torto: o botão Restaurar não faz nada e não diz nada
+**Situação: corrigido em 327a81a.**
+
 - **Passos:** cole um backup com `"treinos":[null]` ou com um exercício sem `sets`. Toque em Restaurar.
 - **Esperado:** "Esse texto não é um backup do Projeto V."
 - **Obtido:** nada na tela; erro no console. `valida()` quebra antes de responder.
 - **Onde:** `app.js:278` e `281`. **Teste:** `bugs_web.py 29`.
 
 ### 30. Backup aceita idade 5, peso 0 ou negativo e semana 9
+**Situação: corrigido em 327a81a.**
+
 - **Passos:** restaure um backup com um desses valores.
 - **Obtido:** aceita. Com semana 9, a tela Treino diz "sentindo que ainda faria undefined repetição".
 - **Esperado:** os mesmos limites do cadastro (13 a 95 anos, 30 a 300 kg) e semana de 1 a 6.
@@ -271,21 +315,29 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 - **Onde:** `telas.js:144` (`${o.f}` sem `esc`). A ia está refazendo esse painel: não copiar a falha. **Teste:** `bugs_web.py 31`.
 
 ### 32. Repetições em branco gravam a sugestão
+**Situação: corrigido em 327a81a.**
+
 - **Passos:** no treino, apague o campo Repetições e toque em Concluir série.
 - **Esperado:** "Diga quantas repetições você fez." **Obtido:** grava 6, que era a sugestão.
 - **Onde:** `app.js:153` (`leCampos` ignora o vazio). **Teste:** `bugs_web.py 32`.
 
 ### 33. FC de repouso fora da faixa some sem aviso
+**Situação: corrigido em 327a81a.**
+
 - **Passos:** no check-in, escreva 150 em FC de repouso e salve.
 - **Obtido:** o check-in salva e o número é jogado fora, sem dizer nada. Apagar o campo também não apaga o valor de hoje [só leitura do código].
 - **Onde:** `app.js:100`. **Teste:** `bugs_web.py 33`.
 
 ### 34. Dia vazio criado ao abrir o check-in conta para a revisão da semana
+**Situação: corrigido em 327a81a.**
+
 - **Passos:** abra e feche o check-in em três dias, sem salvar.
 - **Obtido:** cria `{}` no diário, e com 3 dias vazios o V anuncia "Fechei a conta da sua semana".
 - **Onde:** `app.js:14` (`dia()` cria ao ler) e `guia.js:145` (conta qualquer chave). **Teste:** `bugs_web.py 34`.
 
 ### 35. Sem 3D, o aviso se repete no alongamento
+**Situação: corrigido em d3ad797.**
+
 - **Passos:** aparelho sem WebGL2. Comece a flexibilidade e avance 4 vezes.
 - **Obtido:** "Seu navegador não conseguiu abrir o avatar 3D" aparece 5 vezes, por cima do cronômetro e dos botões.
 - **Onde:** `app.js:30` (`palco` acrescenta o texto a cada chamada). **Teste:** `bugs_web.py 35`.
@@ -300,31 +352,43 @@ Os números 1 a 16 são os da seção 5 de `agentes/PLANO.md`.
 - **Onde:** `engine.js:342`. **Teste:** `bugs_web.py 37`.
 
 ### 38. Um exercício desconhecido faz o backup inteiro ser recusado
+**Situação: corrigido em 327a81a.**
+
 - **Passos:** backup com um treino que tem um `id` que não existe mais.
 - **Esperado:** restaurar o resto e dizer o que ficou de fora. **Obtido:** "Esse texto não é um backup do Projeto V."
 - **Onde:** `app.js:281`. Hoje nenhum `id` mudou, então ninguém é afetado ainda. **Teste:** `bugs_web.py 38`.
 
 ### 40. Horário de verão: 0h a 1h vai para dois dias antes
+**Situação: corrigido em 327a81a.**
+
 - **Passos:** fuso com horário de verão (Nova York, Lisboa), pessoa que dorme à 1h30. Registre algo à 0h30 no dia seguinte à mudança de março.
 - **Obtido:** o registro vai para o dia 7, e não para o dia 8. Uma hora por ano, para quem dorme depois da meia-noite. O Brasil não tem horário de verão hoje.
 - **Onde:** `nutri.js:59` (tira 24 h em vez de um dia). **Teste:** `test_bugs.js 40`.
 
 ### 41. Treino terminado no dia seguinte mostra 1440 min
+**Situação: corrigido em 327a81a.**
+
 - **Passos:** faça uma série, pause e termine no dia seguinte.
 - **Obtido:** "1440 min, 1 de 18 séries". O tempo de pausa entra na conta.
 - **Onde:** `app.js:170` (`t.ts-t.ini`). **Teste:** `bugs_web.py 41`.
 
 ### 43. Antes do meio-dia, hoje fica fora da "semana até agora"
+**Situação: corrigido em 327a81a.**
+
 - **Passos:** terça às 10h, com check-in e a água de hoje feitos. Abra a revisão da semana.
 - **Obtido:** 0 dias com água e sono em branco. Na segunda de manhã, tudo aparece vazio.
 - **Onde:** `guia.js:127` (o laço anda de meio-dia em meio-dia e para antes de hoje). **Teste:** `test_bugs.js 43`.
 
 ### 44. Perfil aceita acordar e dormir no mesmo horário
+**Situação: corrigido em 327a81a.**
+
 - **Passos:** acorda 7h, dorme 7h (ou 8h da manhã, engano comum de 20h).
 - **Obtido:** salva sem estranhar. Com 8h, o dia tem 1 h, o almoço fica às 12h e o jantar às 6h30.
 - **Onde:** `telas.js:186`. **Teste:** `test_bugs.js 44`.
 
 ### 45. Botões menores que 44 px
+**Situação: parte corrigida em 327a81a; faltam o Desfazer do aviso e a alça das folhas, do ios.**
+
 - **Medido em 390 × 844:** traços dos exercícios 57 × 32; Desfazer do aviso 62 × 30; puxador da folha 34 de altura; Desfazer da água 67 × 36; Raio X, Músculos e Semana 38 de altura; Pausar, Frente, Lado, Costas, "Por quê?" e as caixas de som e voz 40; Força, Cardio, Alongar e Exercícios 42.
 - **Os que mais pesam:** os traços, porque se usa com a mão suada e trocam de exercício, e o Desfazer.
 - **Onde:** `style.css` (`.pips`, `.toast button`, `.pega`, `.mapa`, `.vw`, `.sub`, `.chk`). **Teste:** `bugs_web.py 45`.

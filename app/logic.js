@@ -16,9 +16,13 @@ function nSeries(nivel,semana,e){
   if(leve(semana))n=2;return n;
 }
 const rirAlvo=(nivel,semana)=>NIVEL[nivel].rir[semana-1];
+/* trocas "usar sempre". Um exercício trocado pode ser trocado de novo: segue até o último. Para em exercício que já é do plano, porque a troca dele é de outro lugar */
+const doPlano=(p,x)=>p.nivel==='ini'&&p.local==='academia'?(TROCA_INI[x]||x):x,nativos=p=>new Set(ROTINAS[p.local][p.dias].flatMap(r=>r[1]).map(x=>doPlano(p,x)));
+function trocado(S,y,nat){const t=S.trocas,v=new Set([y]);nat=nat||nativos(S.perfil);let k=y;while(t[k]&&EXI[t[k]]&&!v.has(t[k])&&(k===y||!nat.has(k))){k=t[k];v.add(k)}return k}
+function trocaSempre(S,de,para){const t=S.trocas,nat=nativos(S.perfil),l=Object.keys(t).filter(k=>trocado(S,k,nat)===de);if(!l.length||nat.has(de))l.push(de);for(const k of l)if(k===para)delete t[k];else t[k]=para}
 function idsDaSessao(S,k){
-  const p=S.perfil,[nome,xs]=ROTINAS[p.local][p.dias][k%p.dias];
-  return{nome,ids:xs.map(x=>{let y=p.nivel==='ini'&&p.local==='academia'?(TROCA_INI[x]||x):x;return S.trocas[y]&&EXI[S.trocas[y]]?S.trocas[y]:y}).filter((x,i,a)=>a.indexOf(x)===i)};
+  const p=S.perfil,[nome,xs]=ROTINAS[p.local][p.dias][k%p.dias],nat=nativos(p);
+  return{nome,ids:xs.map(x=>trocado(S,doPlano(p,x),nat)).filter((x,i,a)=>a.indexOf(x)===i)};
 }
 function sessao(S,k,opt){
   const p=S.perfil,sem=S.plano.semana,{nome,ids}=idsDaSessao(S,k),rec=opt&&opt.recupera;
@@ -32,6 +36,8 @@ const e1rm=(e,s,peso)=>{ if(e.tipo==='tempo')return s.r;const c=e.tipo==='corpo'
 const melhor=(e,sets,peso)=>sets.reduce((m,s)=>Math.max(m,e1rm(e,s,peso)),0);
 const arred=(x,inc)=>inc?Math.max(inc,Math.round(x/inc)*inc):0;
 const incDe=(e,kg)=>e.inc===1&&kg>=10?2:e.inc; /* halteres: de 1 em 1 até 10 kg, depois de 2 em 2 */
+/* carga menor de verdade: se o arredondamento devolve o mesmo número, desce um passo. Peso do corpo pode chegar a zero de carga extra */
+const menos=(kg,e,f)=>{if(!e.inc||!(kg>0))return 0;const i=incDe(e,kg-.01),v=arred(kg*(f||.9),i);return v<kg?v:Math.max(e.tipo==='corpo'?0:e.inc,kg-i)};
 /* ---- sugestão de carga (dupla progressão) ---- */
 function sugere(S,x){
   const e=EXI[x.id],h=hist(S,x.id,true),u=h[h.length-1];
@@ -40,18 +46,19 @@ function sugere(S,x){
     :{kg:null,r:x.lo,tipo:'novo',txt:`Primeira vez. Comece com uma carga que você conseguiria levantar ${x.hi+3} vezes e ajuste na segunda série.`};
   const kg=Math.max(...u.sets.map(s=>s.kg||0)),top=u.sets.filter(s=>(s.kg||0)>=kg-.01),minR=Math.min(...top.map(s=>s.r)),maxR=Math.max(...top.map(s=>s.r));
   const alvo=u.rir==null?2:u.rir,medRir=top.reduce((a,s)=>a+(s.rir==null?alvo:s.rir),0)/top.length;
-  if(x.leveSem)return{kg:e.inc?arred(kg*.9,e.inc):0,r:x.lo,tipo:'leve',txt:'Semana leve: cerca de 10% a menos de carga e metade das séries.'};
+  const mk=menos(kg,e);if(x.leveSem)return{kg:mk,r:x.lo,tipo:'leve',txt:`Semana leve: metade das séries${mk<kg?', com um pouco menos de carga':''}.`};
   if(minR>=x.hi&&medRir>=alvo-1){
     if(e.inc){const nk=arred(kg+Math.max(incDe(e,kg),kg*.025),incDe(e,kg));return{kg:nk,r:x.lo,tipo:'sobe',txt:`Você fechou ${x.hi} em todas as séries. Suba para ${fmt(nk)} kg e volte para ${x.lo} repetições.`}}
     return{kg,r:x.hi,tipo:'sobe',txt:e.tipo==='tempo'?`Você segurou ${x.hi} s. Agora some 5 a 10 s por série.`:`Você fechou ${x.hi} em todas as séries. Passe para a versão mais difícil ou some repetições.`}}
   const p=h[h.length-2];
-  if(maxR<x.lo&&p&&Math.max(...p.sets.map(s=>s.r))<x.lo&&e.inc)return{kg:arred(kg*.9,e.inc),r:x.lo,tipo:'desce',txt:`Duas sessões abaixo de ${x.lo} repetições. Volte para ${fmt(arred(kg*.9,e.inc))} kg e reconstrua.`};
-  return{kg,r:Math.min(x.hi,minR+1),tipo:'mantem',txt:e.tipo==='tempo'?`Tente alguns segundos a mais que ${minR} s.`:`Mantenha ${kg?fmt(kg)+' kg':'a carga'} e tente 1 repetição a mais que da última vez.`};
+  if(maxR<x.lo&&p&&Math.max(...p.sets.map(s=>s.r))<x.lo&&e.inc){if(mk<kg)return{kg:mk,r:x.lo,tipo:'desce',txt:`Duas sessões abaixo de ${x.lo} repetições. ${mk?`Volte para ${fmt(mk)} kg`:'Volte a fazer sem carga extra'} e reconstrua.`};
+    return{kg,r:Math.min(x.hi,minR+1),tipo:'mantem',txt:`Ainda abaixo de ${x.lo} repetições. ${e.tipo==='corpo'?'Continue sem carga extra e use elástico, graviton ou só a descida, bem lenta.':'Essa já é a menor carga: use uma versão mais fácil em Trocar exercício.'}`}}
+  return{kg,r:Math.min(x.hi,minR+1),tipo:'mantem',txt:e.tipo==='tempo'?`Tente alguns segundos a mais que ${minR} s.`:`${kg?`Mantenha ${fmt(kg)} kg e tente`:'Tente'} 1 repetição a mais que da última vez.`};
 }
 /* ajuste dentro da própria sessão */
 function ajuste(x,s){const e=EXI[x.id];if(e.tipo==='tempo'||!e.inc||x.leveSem||!s.kg)return null;
   if(s.r>=x.hi&&s.rir>=Math.min(4,x.rir+2)||s.r>x.hi+2)return{kg:arred(s.kg+Math.max(incDe(e,s.kg),s.kg*.05),incDe(e,s.kg)),txt:'Ficou leve: suba na próxima série.'};
-  if(s.r<x.lo&&s.rir<=x.rir)return{kg:arred(s.kg*.92,e.inc)>=s.kg?Math.max(e.inc,s.kg-e.inc):arred(s.kg*.92,e.inc),txt:'Ficou pesado: reduza na próxima série.'};return null}
+  if(s.r<x.lo&&s.rir<=x.rir){const m=menos(s.kg,e,.92);if(m<s.kg)return{kg:m,txt:m?'Ficou pesado: reduza na próxima série.':'Ficou pesado: faça a próxima sem carga extra.'}}return null}
 const aquece=(kg,e)=>!kg||e.tipo!=='comp'?[]:[[.5,8],[.7,4]].map(([f,r])=>[arred(kg*f,e.inc||1),r]).filter(a=>a[0]<kg);
 /* ---- volume ---- */
 function volume(S,de,ate){const v={};for(const t of S.treinos)if(t.ts>=de&&t.ts<ate)for(const x of t.ex){const e=EXI[x.id];if(!e)continue;const n=x.sets.length;e.prim.forEach(m=>v[m]=(v[m]||0)+n);e.sec.forEach(m=>v[m]=(v[m]||0)+n*.5)}return v}
@@ -95,5 +102,5 @@ function leFC(txt){const o=[];for(const l of String(txt).split(/[\n;]+/)){const 
     const br=l.match(/(\d{1,2})\/(\d{1,2})\/(\d{4}),?\s+(\d{1,2}):(\d{2})\D+?(\d{2,3})(?:[.,]\d+)?\s*(?:bpm|\S*\/min)?\s*$/i);if(br){const t=+new Date(+br[3],br[2]-1,+br[1],+br[4],+br[5]);const b=+br[6];if(b>=30&&b<=230)o.push({ts:t,bpm:b});continue}
     const n=l.trim().match(/^(\d{2,3})(?:[.,]\d+)?\s*(?:bpm)?$/i);if(n&&+n[1]>=30&&+n[1]<=230)o.push({ts:null,bpm:+n[1]})}return o}
 const fmt=n=>n==null?'–':(Math.round(n*100)/100).toString().replace('.',',');
-window.L={DIA,dkey,novo,NIVEL,SEMANAS,leve,nSeries,rirAlvo,idsDaSessao,sessao,hist,e1rm,melhor,sugere,ajuste,aquece,volume,volumePlano,xpDia,xpTreino,xpCardio,xpAlong,xpTotal,nivelDe,titulo,proxTit,recordes,atributos,vida,fcrBase,descansar,fcmax,ZONAS,zona,intens,cardioSemana,leFC,fmt,arred,incDe,semanasCheias};
+window.L={trocado,trocaSempre,DIA,dkey,novo,NIVEL,SEMANAS,leve,nSeries,rirAlvo,idsDaSessao,sessao,hist,e1rm,melhor,sugere,ajuste,aquece,volume,volumePlano,xpDia,xpTreino,xpCardio,xpAlong,xpTotal,nivelDe,titulo,proxTit,recordes,atributos,vida,fcrBase,descansar,fcmax,ZONAS,zona,intens,cardioSemana,leFC,fmt,arred,incDe,semanasCheias};
 })();

@@ -66,6 +66,6 @@ for d,is_pwa in(('artifact',0),('projeto-v',1)):
         # telas de abertura: o iPhone baixa só a do tamanho dele, ao instalar. Ficam fora do modo avião
         for f in abertura.arquivos(): os.makedirs(o/'abertura',exist_ok=True); shutil.copyfile(f,o/'abertura'/f.name)
 P=ENTREGA/'projeto-v'; shutil.copyfile(APP/'LEIA-ME.txt',P/'LEIA-ME.txt')
-with zipfile.ZipFile(ENTREGA/'projeto-v-app.zip','w',zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(ENTREGA/'projeto-v-app.zip','w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
     for f in sorted(x for x in P.rglob('*') if x.is_file()): z.write(f,'projeto-v/'+f.relative_to(P).as_posix())
 print('reduzido com esbuild' if curto else 'sem reduzir',{d:sum(f.stat().st_size for f in (ENTREGA/d).rglob('*') if f.is_file())//1024 for d in('artifact','projeto-v')},'KB em',ENTREGA)

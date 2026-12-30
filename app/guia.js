@@ -88,7 +88,7 @@ function proximo(S,agora){
   const c=ctx(S,agora),{p,d,min,ag,md}=c,x=c.esc,nt=d.nt||{},hc=((min%1440)+1440)%1440,oi=hc<300?'Olá':hc<720?'Bom dia':hc<1080?'Boa tarde':'Boa noite',o=[],P=(pri,id,t,f,pq,bt,act,v)=>o.push({pri,id,t,f,pq,bt,act,v}),n1=p.nome.split(' ')[0];
   if(S.atual)P(100,'retoma','Treino em andamento','Seu treino está pausado. Vamos terminar o que você começou?','As séries que você já fez estão guardadas.','Voltar ao treino','retoma');
   if(md.falta)P(98,'perfil','Completar seu perfil',`${n1}, agora eu também cuido da sua água, comida e alongamento. Preciso de altura, objetivo e rotina para calcular.`,'As contas usam altura, peso, idade e sexo. Leva um minuto e seus treinos continuam guardados.','Completar perfil','completar');
-  if(p.alerta)P(96,'alerta','Fale com um médico antes','Você marcou um sinal de alerta. Antes de treinar, converse com um médico. Enquanto isso eu te ajudo com água, comida e sono.','Sou um guia, não faço avaliação de saúde.','Já fui liberado','liberado');
+  if(p.alerta)P(96,'alerta','Fale com um médico antes','Você marcou um sinal de alerta. Antes de treinar, converse com um médico. Enquanto isso eu te ajudo com água, comida e sono.','Sou um guia, não faço avaliação de saúde.','Já fui liberado','liberar');
   if(p.turno==null&&!md.falta&&p.idade>=18)P(79,'turno','Você trabalha à noite?',`${n1}, agora eu tenho um caminho para quem vira a noite no trabalho. É o seu caso?`,'Plantão muda a hora de dormir, comer, treinar e tomar café. Se não for o seu caso, eu não pergunto de novo.','Responder','escala');
   if(x)noiteAgora(c,P,n1);
   const rv=revisaoPendente(S,agora);if(rv&&!md.falta)P(80,'semana','Revisão da semana','Fechei a conta da sua semana. Quer ver o que funcionou e o que vamos ajustar?','Olhar a semana inteira vale mais do que um dia bom ou ruim.','Ver revisão','revisao');
@@ -127,7 +127,7 @@ function proximo(S,agora){
 function tendencia(S,agora,dias){const w=S.corpo.filter(x=>x.ts>agora-dias*DIA&&x.ts<=agora).map(x=>[(x.ts-agora)/DIA/7,x.kg]);if(w.length<3||(w[w.length-1][0]-w[0][0])*7<10)return null;const mx=w.reduce((a,q)=>a+q[0],0)/w.length,my=w.reduce((a,q)=>a+q[1],0)/w.length;let n=0,q=0;for(const[x,y]of w){n+=(x-mx)*(y-my);q+=(x-mx)**2}return q?n/q:null}
 function semana(S,de,ate){
   const p=S.perfil,md=N.modo(p),aj=(S.guia&&S.guia.kcalAj)||0,aM=md.agua?N.agua(p).meta:0,cM=md.num?N.comida(p,aj):null,tr=S.treinos.filter(t=>t.ts>=de&&t.ts<ate),r={de,ate,treinos:tr.length,plano:p.dias,series:tr.reduce((a,t)=>a+t.ex.reduce((b,x)=>b+x.sets.length,0),0),agua:0,prot:0,comeu:0,fv:0,sono:null,cardio:0,along:Math.round(Z.total(S,de,ate)),rec:0,dias:0,plantoes:0};let so=[],fvs=[];
-  for(let t=de+DIA/2;t<ate;t+=DIA){const d=S.diario[dkey(t)];r.dias++;if(noturno(p)&&TN.noite(p,dkey(t)))r.plantoes++;if(!d)continue;if(N.ml(d))r.regAgua=1;if(aM&&N.ml(d)>=aM*.85)r.agua++;const x=N.totalDia(S,d);if(x.n)r.comeu++;if(d.prot||(cM&&x.p>=cM.prot*.9))r.prot++;if(x.n>=2)fvs.push(x.fv);if(d.check)so.push(d.check.sono)}
+  for(let t=de+DIA/2;dkey(t)<=dkey(ate-1);t+=DIA){/* o dia de hoje entra mesmo antes do meio-dia */const d=S.diario[dkey(t)];r.dias++;if(noturno(p)&&TN.noite(p,dkey(t)))r.plantoes++;if(!d)continue;if(N.ml(d))r.regAgua=1;if(aM&&N.ml(d)>=aM*.85)r.agua++;const x=N.totalDia(S,d);if(x.n)r.comeu++;if(d.prot||(cM&&x.p>=cM.prot*.9))r.prot++;if(x.n>=2)fvs.push(x.fv);if(d.check)so.push(d.check.sono)}
   if(so.length)r.sono=so.reduce((a,b)=>a+b,0)/so.length;if(fvs.length)r.fv=fvs.reduce((a,b)=>a+b,0)/fvs.length;
   r.cardio=Math.round(S.cardio.filter(c=>c.ts>=de&&c.ts<ate).reduce((a,c)=>a+(c.mod||0)+(c.vig||0)*2,0));r.md=md;r.tend=tendencia(S,ate,24);
   /* foco: o pilar mais atrasado */
@@ -145,7 +145,7 @@ const FOCO={treino:['Aparecer','Marque os treinos em horário fixo. Se faltar te
 const FOCON={sono:['Proteger o sono','Combine em casa um horário em que ninguém te chama, e deixe o quarto escuro. Some cochilos até chegar em 7 horas.'],treino:['Treinar ao acordar','Coloque o treino logo depois de acordar, antes do plantão. Se o tempo for curto, faça só os dois primeiros exercícios.'],agua:['Água no começo do plantão','Leve uma garrafa e beba mais na primeira metade da noite. Perto da cama, só goles.']};
 const foco=(k,p)=>noturno(p)&&FOCON[k]||FOCO[k];
 const passada=agora=>{const s=segunda(agora);return[segunda(s-3*DIA),s]};
-function revisaoPendente(S,agora){const[de,ate]=passada(agora);if((S.guia&&S.guia.rev)===dkey(ate))return false;const n=S.treinos.filter(t=>t.ts>=de&&t.ts<ate).length+Object.keys(S.diario).filter(k=>{const t=+new Date(k+'T12:00');return t>=de&&t<ate}).length;return n>=3}
+function revisaoPendente(S,agora){const[de,ate]=passada(agora);if((S.guia&&S.guia.rev)===dkey(ate))return false;const n=S.treinos.filter(t=>t.ts>=de&&t.ts<ate).length+Object.keys(S.diario).filter(k=>{const d=S.diario[k];if(!(d.check||d.descanso||(d.agua||[]).length||Object.keys(d.com||{}).length||Object.keys(d.nt||{}).length))return false;/* dia só aberto, sem registro, não conta */const t=+new Date(k+'T12:00');return t>=de&&t<ate}).length;return n>=3}
 
 /* ---- perguntas ---- */
 const sa=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();

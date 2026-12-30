@@ -23,6 +23,7 @@ NODE={
  'desempenho_quadro':('custo de cada quadro do avatar',[],180),
  'desempenho_contas':('contas com 3 anos de dados',[],180),
  'ia_teste':('IA do V: frases, segurança, perfis e tempo',[],180),
+ 'bugs_estado':('dados com defeito, texto cortado e junção de duas abas',[],60),
 }
 WEB={
  'bugs_web':('bugs conhecidos na tela',[],600),
@@ -42,6 +43,8 @@ WEB={
  'ios_app':('iPhone: cardio, som, teclado, instalação e ponte nativa',[],300),
  'ios_tela':('iPhone e iPad: áreas seguras, deitado e letra grande',[],400),
  'ia_tela':('conversa com o V e ajuda extra do Claude',[],600),
+ 'bugs_dados':('cópia, recuperação, aviso de gravação e duas abas',[],240),
+ 'bugs_saude':('sinal de alerta trava o treino',[],120),
 }
 def roda(nome,rapido=False):
     web=nome in WEB; q,arg,lim=(WEB if web else NODE)[nome]; cmd=[sys.executable,str(T/f'{nome}.py')] if web else [shutil.which('node') or 'node',str(T/f'{nome}.js')]

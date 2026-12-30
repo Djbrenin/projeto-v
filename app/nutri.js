@@ -53,10 +53,12 @@ const hm=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||'');return m?+m[1]*60+ +m[2]:n
 /* quem trabalha à noite tem um dia diferente do outro: TN (escala.js) resolve pela data do diário */
 const esc=p=>!!(window.TN&&TN.ativa(p));
 function janela(p,k){if(esc(p)){const x=TN.plano(p,k||TN.diaDe(p,Date.now()));return[x.a,x.b]}return usual(p)}
-function usual(p){const a=hm(p.acorda)==null?420:hm(p.acorda);let b=hm(p.dorme)==null?1380:hm(p.dorme);if(b<=a)b+=1440;return[a,b]}
+function usual(p){const a=hm(p.acorda)==null?420:hm(p.acorda);let b=hm(p.dorme)==null?1380:hm(p.dorme);if(b<=a)b+=1440;if(!vigilia(b-a))b=a+960;return[a,b]}
+/* de 8 a 22 horas acordado; fora disso é erro de digitação, e usual() supõe 16 */
+const vigilia=m=>m>=480&&m<=1320,horarioOk=(ac,dr)=>{const a=hm(ac),b=hm(dr);return a!=null&&b!=null&&vigilia((b-a+1440)%1440||1440)};
 const minuto=(p,t)=>{if(esc(p))return TN.minuto(p,t);const d=new Date(t),[a]=janela(p);let m=d.getHours()*60+d.getMinutes();if(m<a-180)m+=1440;return m};
 /* quem dorme depois da meia-noite continua no mesmo dia até a hora de dormir */
-function diaDe(p,t){if(esc(p))return TN.diaDe(p,t);const d=new Date(t);if(p&&p.acorda&&p.dorme){const[a,b]=janela(p),m=d.getHours()*60+d.getMinutes();if(b>1440&&m<a-180)return L.dkey(t-L.DIA)}return L.dkey(t)}
+function diaDe(p,t){if(esc(p))return TN.diaDe(p,t);const d=new Date(t);if(p&&p.acorda&&p.dorme){const[a,b]=janela(p),m=d.getHours()*60+d.getMinutes();if(b>1440&&m<a-180){d.setDate(d.getDate()-1);return L.dkey(d)}/* pelo calendário: no horário de verão um dia não tem 24 h */}return L.dkey(t)}
 function ritmo(p,t,meta){const[a,b]=janela(p,diaDe(p,t)),m=minuto(p,t),fim=esc(p)?150:90;/* com sono de dia, menos líquido perto da cama */return cl((m-a)/Math.max(60,b-fim-a),0,1)*meta}
 const refs=(p,k)=>esc(p)?TN.refs(p,k||diaDe(p,Date.now())):REF;
 /* ---- sugestões de prato ---- */
@@ -111,5 +113,5 @@ const pal=/^(\S+)(?: ((?:médi|gross|grande|pequen|chei|escorrid|ras)\S*))?/;
 const plural=t=>t.replace(pal,(m,a,b)=>(/r$/.test(a)?a+'es':a+'s')+(b?' '+b+'s':'')),singular=t=>t.replace(pal,(m,a,b)=>(a==='colheres'?'colher':a.replace(/s$/,''))+(b?' '+b.replace(/s$/,''):''));
 const porcao=(id,q,S)=>{const a=item(id,S);if(!a)return'';const m=/^(\d+) (.+)$/.exec(a.m||'');if(!m)return(q===1?'':String(q).replace('.',',')+' × ')+(a.m||'porção');const n=+m[1]*q,i=Math.floor(n),h=n-i>=.25;return(i||'')+(h?'½':'')+' '+(+m[1]===1?(n>1?plural(m[2]):m[2]):n<=1?singular(m[2]):m[2])};
 const gramas=(id,q,S)=>{const a=item(id,S);return a&&a.g?Math.round(a.g*q)+(['leite','leite_soja','refri','cerveja'].includes(id)?' ml':' g'):''};
-window.N={refs,usual,diaDe,ROT,CLIMA,OBJ,DIETA,EVITA,REF,GRUPOS,T,completo,imc,modo,fator,giro,agua,tmb,comida,ml,umaHora,item,soma,refeicoes,totalDia,hm,janela,minuto,ritmo,pode,sugere,metaRef,porcao,gramas};
+window.N={horarioOk,refs,usual,diaDe,ROT,CLIMA,OBJ,DIETA,EVITA,REF,GRUPOS,T,completo,imc,modo,fator,giro,agua,tmb,comida,ml,umaHora,item,soma,refeicoes,totalDia,hm,janela,minuto,ritmo,pode,sugere,metaRef,porcao,gramas};
 })();
