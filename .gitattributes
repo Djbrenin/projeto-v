@@ -6,3 +6,9 @@ dados/** -text
 *.png binary
 *.npz binary
 *.xls binary
+# gerados por script: não se editam à mão e ficam recolhidos nas comparações do GitHub
+app/body.js linguist-generated
+app/malha.js linguist-generated -diff
+app/thumbs.js linguist-generated -diff
+app/ia_base.js linguist-generated
+app/alim.js linguist-generated
