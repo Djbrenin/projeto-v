@@ -10,13 +10,14 @@ python3 testes/rodar.py rapido          testes sem navegador, menos de 2 min
 python3 testes/rodar.py tudo            constrói e roda todos, um por vez
 python3 testes/rodar.py lista           nomes dos testes; dá para rodar um só: rodar.py frame
 python3 ferramentas/indice_pesquisa.py  confere as fichas de estudo e refaz o índice
+python3 ferramentas/ia_base.py          refaz a base da IA do V a partir de pesquisa/
 ```
 
 No Windows, troque `python3` por `py`.
 
 ## Do que precisa
 
-- Construir: só Python 3.10 ou mais novo.
+- Construir: só Python 3.10 ou mais novo. Opcional: `npm install --no-save esbuild@0.28.2` deixa o app uns 40 KB menor.
 - Testes rápidos: também o Node 20 ou mais novo.
 - Testes de navegador, ícone, miniaturas e fotos do avatar: `pip install playwright pillow` e `playwright install chromium`.
 - Refazer o corpo do avatar: `numpy`, e `bpy` (o Blender como biblioteca) nos passos 2 e 3. Veja `dados/LEIA-ME.md`.
@@ -32,6 +33,7 @@ No Windows, troque `python3` por `py`.
 | `pesquisa/` | uma ficha por estudo, índice e a origem de cada regra |
 | `documentos/` | arquitetura, decisões e histórico |
 | `agentes/` | o que cada agente faz; as mesmas definições estão em `.claude/agents/` para o Claude Code |
+| `ios-nativo/` | projeto Capacitor para virar aplicativo de verdade no iPhone; precisa de um Mac com Xcode e nunca foi compilado |
 | `entrega/` | resultado da construção, fora do git |
 
 Para pôr no iPhone, siga `app/LEIA-ME.txt`, que também vai dentro do zip.

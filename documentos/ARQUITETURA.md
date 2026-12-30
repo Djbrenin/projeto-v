@@ -16,7 +16,8 @@ O app é uma página só, sem framework. Os arquivos carregam nesta ordem e cada
 | `escala.js` | `TN` | trabalho noturno: plano do dia, agenda e diário que atravessa a madrugada |
 | `along.js` | `Z`, `ALO`, `AL` | rotinas de alongamento |
 | `guia.js` | `G` | o V: `ctx`, `rota`, `proximo`, `semana`, `pergunta` |
-| `ia_base.js`, `ia.js`, `ios.js` | `IAB`, `IA`, `IOS` | reservados para a IA e o iPhone |
+| `ia_base.js`, `ia.js` | `IAB`, `IA` | base de estudos da conversa (gerada por `ferramentas/ia_base.py`) e a IA do V, que roda no aparelho |
+| `ios.js` | `IOS` | atualização, instalação, som, teclado, gesto de voltar, lembrete de cópia e ponte com o aplicativo nativo |
 | `app.js` | `PV` (depuração) | estado, telas, avatar, pulseira, cardio, backup |
 
 `telas.js`, `telas_noite.js` e `telas_ia.js` não carregam sozinhos: a construção cola os três dentro de `app.js`, no marcador `/*TELAS*/`. Por isso enxergam as funções internas dele.

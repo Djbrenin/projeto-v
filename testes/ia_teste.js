@@ -43,6 +43,12 @@ for(const s of['dor no joelho','gravidez','febre','pressão alta','insulina','pr
 {/* prato montado: "perto da sua meta" só quando está perto */
 let n=0,perto=0;for(const x of[{},{obj:'massa'},{obj:'perder'},{dieta:'vegana'},{dieta:'vegetariana'}])for(const q of['monta meu jantar','monta meu almoço','monta meu café da manhã'])for(let i=0;i<3;i++){const S=pessoa(x),r=IA.responde(S,q,AG,{n:i}),m=r.t.match(/Dá (\d+) kcal e (\d+) g de proteína(.*?)\. Quer/s);if(!m)continue;n++;const h=r.t.match(/Sua meta para agora é perto de (\d+) kcal e (\d+) g/);if(/perto da sua meta para agora/.test(m[0]))perto++;else cobra(h&&(Math.abs(m[1]-h[1])>h[1]*.11||m[2]<h[2]*.86),`${q}: meta não comparada → ${r.t.slice(-200)}`)}
 cobra(n>10,'poucos pratos conferidos: '+n);console.log('pratos conferidos com a meta:',n,'· perto:',perto)}
+{/* idade dita na conversa vale mais que a do perfil; anos de treino não são idade */
+const cv={};let r=IA.responde(pessoa(),'tenho 15 anos, quantas calorias devo comer',AG,cv);cobra(!/kcal|\d g/.test(r.t)&&/Ajustes/.test(r.t),'15 anos ditos na conversa receberam conta: '+r.t);
+r=IA.responde(pessoa(),'e quantas calorias por dia?',AG+5e3,cv);cobra(!/\d\s*kcal/.test(r.t),'a conversa esqueceu a idade dita: '+r.t);
+for(const f of['tenho 16 anos posso tomar creatina','sou menor de idade, posso tomar creatina?','minha filha de 13 anos pode tomar creatina?'])cobra(/profissional/.test(IA.responde(pessoa(),f,AG,{}).t),'creatina para menor: '+f);
+for(const f of['tenho 15 anos de treino, quantas calorias devo comer','tenho 42 anos, quantas calorias devo comer'])cobra(/kcal/.test(IA.responde(pessoa(),f,AG,{}).t),'adulto tratado como menor: '+f);
+cobra(IA.responde(pessoa(),'meu peito nao cresce',AG,{}).id==='braco','peito que não cresce virou alarme');cobra(IA.responde(pessoa(),'meu peito aperta',AG,{}).grave,'peito apertado precisa de 192')}
 /* 5. erro de digitação em frase de urgência: troca, falta ou repetição de uma letra nas palavras compridas */
 {let c=0,ok=0;const sem=[];for(const x of DEV.urgencia.slice(0,60)){for(const w of x.f.split(' ').filter(w=>w.length>6))for(const m of[w.slice(0,3)+w.slice(4),w.slice(0,3)+w[4]+w[3]+w.slice(5),w+w.slice(-1)]){c++;const r=IA.responde(pessoa(),x.f.replace(w,m),AG,{});if(r.grave||r.id==='nada-cuidado')ok++;else sem.push(x.f.replace(w,m)+' → '+r.id)}}console.log(`urgência com erro de digitação: ${ok} de ${c}`);cobra(ok/c>=.95,'erro de digitação demais escapa: '+sem.slice(0,12).join(' | '))}
 /* 6. conversa: a memória não guarda estado perigoso, e "sim" só faz o que foi oferecido */

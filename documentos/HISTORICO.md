@@ -1,5 +1,22 @@
 # Histórico
 
+## 29 e 30/12/2026, trabalho dos agentes
+
+O coordenador dividiu o trabalho (`agentes/PLANO.md`) e juntou os ramos nesta ordem: testes, desempenho, ios, ia, bugs.
+
+- **testes:** 45 bugs registrados em `testes/BUGS.md`, cada um com um caso que falhava antes.
+- **desempenho:** o app aparece antes do avatar; malha do corpo em `malha.js`; peças iguais em um desenho só; 30 quadros por segundo parado e 60 em movimento.
+- **ios:** atualização inteira e com toque, cardio que sobrevive ao fechamento, som, pulseira, áreas seguras, letra grande, telas de abertura, `ios-nativo/`.
+- **ia:** o V conversa sem internet, com base em 103 fichas de `pesquisa/estudos/`, e faz ações com Desfazer. A ajuda extra do Claude é opcional, desligada, só para maiores de 18 e só com o app aberto dentro do Claude.
+- **bugs:** dados com defeito, cópia de segurança, duas abas, troca de exercício, cronômetro, sinais de alerta.
+- **junção:** `ios` e `desempenho` criaram a mesma função `acorda`, o que derrubava o app inteiro; uma foi renomeada, e a construção agora para em erro de sintaxe. `testes/juncao.py` confere o que só aparece com tudo junto.
+
+**Pendente de fonte ou de aparelho**
+
+- Os alérgenos acrescentados em 12 alimentos vieram de conhecimento geral de receitas e rótulos, sem fonte consultada.
+- iPhone real, Safari, pulseira Huawei e compilação do `ios-nativo/` nunca foram testados.
+- A conversa pode não reconhecer um pedido de socorro dito de forma indireta. Por isso 192 e 188 ficam fixos no topo, e toda resposta de "não entendi" traz os dois.
+
 ## 29/12/2026, organização
 
 Raiz nova criada a partir de `/projeto/app`, que ficou intacta.

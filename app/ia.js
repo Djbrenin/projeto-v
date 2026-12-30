@@ -273,10 +273,20 @@ const LINHA=' Se for algo sério com você, ligue 192. Se quiser conversar com a
 const cuidado=k=>({id:'nada-cuidado',sub:k,t:k==='sofre'?'Parece que tem algo pesando em você, e isso importa mais do que treino. Você está em segurança agora? Se há risco, ligue 192. O CVV ouve no 188, de graça, a qualquer hora. Se eu entendi errado, me conte de outro jeito.':'Não sei se entendi direito, e isso pode ser importante. Se você está passando mal agora, com dor no peito, falta de ar, desmaio, fraqueza de um lado ou algo que assusta, ligue 192. Se o que pesa é por dentro, o CVV ouve no 188, de graça, a qualquer hora. Quer me contar de outro jeito?',lig:k==='sofre'?['188','192']:['192','188'],ops:[]});
 const semExplicar=(q,mv)=>{const b=base(),ks=new Set((mv||[]).map(i=>b.rz[i]));return(q.match(FORTE)||[]).some(w=>!ks.has(raiz(w.trim())))};
 const NADA=['Essa eu não sei responder.','Isso está fora do que eu estudei.','Sobre isso eu não tenho nada confiável para te dizer.'];
+/* idade dita na conversa: menor de 18 recebe as respostas de menor, mesmo que o perfil diga outra coisa */
+function idadeDita(q){if(/ (?:sou|eu sou|ainda sou) (?:de )?menor(?: de idade)? /.test(q))return{n:16,eu:1};
+  const m=/ (?:tenho|estou com|fiz|faco|completei) (?:so |apenas |quase )?(\d{1,2}) an(?:os|inhos)(?! (?:de|que) )/.exec(q);if(m)return{n:+m[1],eu:1};
+  const o=/ (?:filh\w+|irma\w*|irmao\w*|sobrinh\w+|prim[oa]\w*|net[oa]|enteada?o?|alun[oa]|amig[oa]|menin[oa]) .{0,24}?(\d{1,2}) anos /.exec(q);return o&&+o[1]<18?{n:+o[1],eu:0}:null}
 function responde(S,txt,agora,conv){
-  agora=agora||Date.now();conv=conv||{};const p=S.perfil,md=N.modo(p);let cx=null;
+  agora=agora||Date.now();conv=conv||{};let avisaIdade='';const dita=S.perfil.idade>=18?idadeDita(norm(String(txt||'').slice(0,400))):null;
+  if(dita&&dita.eu){if(dita.n<18&&!conv.menor)avisaIdade=` Seu perfil diz ${S.perfil.idade} anos. Corrija em Ajustes, para o app inteiro acertar com você.`;conv.menor=dita.n<18?dita.n:0}
+  const menor=dita&&dita.n<18?dita.n:S.perfil.idade>=18&&conv.menor||0;if(menor)S={...S,perfil:{...S.perfil,idade:menor,turno:'dia'}};
+  /* "meu peito não cresce" é músculo, não sintoma */
+  if(!G.urgente(txt))txt=String(txt||'').replace(/\bpeito(?=\s+(?:n[aã]o\s+|n\s+|parou de\s+|demora (?:a|pra)\s+)?(?:cresc|desenvolv))/i,'peitoral');
+  const p=S.perfil,md=N.modo(p);let cx=null;
   const X={S,p,md,agora,conv,nome:String(p.nome||'').split(' ')[0]||'você',c:()=>cx||(cx=G.ctx(S,agora))};
   const fim=(r,cert)=>{const fs=r.fontes||(r.f||[]).map(i=>trecho('e-'+i)).filter(Boolean).flatMap(fontesDe),ac=(r.acoes||[]).filter(a=>a&&a.rot),o={id:r.id,t:(r.grave?r.t:semNumeros(r.t,md)).replace(/(\d)\s?\u2013\s?(\d)/g,'$1 a $2'),fontes:fs,acoes:ac,grave:r.grave||0,certeza:cert==null?1:Math.round(cert*100)/100,origem:'local',regra:r.regra?1:0,ops:r.ops||[],lig:r.lig,tipo:r.tipo,sub:r.sub,reage:r.reage,perg:/\?/.test(txt)||PEDE.test(norm(txt))};
+    if(avisaIdade&&!r.grave)o.t+=avisaIdade;
     /* act, v e bt: o formato antigo, usado pelas telas e pelos testes de guia.js */
     const a=ac.find(x=>x.conf);if(r.act){if(!(r.act==='semnum'&&!md.num)){o.act=r.act;o.bt=r.bt}}else if(a){o.act=a.nome==='abre'?a.args.a:a.nome==='alonga'?a.args.r:a.nome;o.v=a.nome==='refeicao'?a.args.r:a.nome==='agua'?a.args.ml:a.args.v;o.bt=a.rot}
     conv.n=(conv.n||0)+1;conv.espera=r.espera||null;if(r.grave){conv.grave=agora;conv.ult=conv.tema=null;conv.rs=null}else{conv.ult=r.id;conv.tema=trecho(r.id)&&!trecho(r.id).fn?r.id:null;conv.rs=r.rs||X.rs||null;conv.pq=r.pq||null;conv.fontes=fs;conv.oferta=/\?\s*(?:$|[A-ZÉ])/.test(o.t)&&a&&ac.length?a:null;conv.vistos=[...(conv.vistos||[]),r.id].slice(-12)}

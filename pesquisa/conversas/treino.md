@@ -228,9 +228,18 @@ X: regra
 A: ir-treino = Ver o treino
 V: volume, frequencia
 
+## ganhar-massa
+T: Como ganhar massa
+P: quero ganhar massa | como ganhar massa muscular | me ajuda a ganhar massa | quero crescer | como ficar forte | o que faço pra hipertrofiar | como ganhar musculo | quero ficar grande | dicas pra ganhar massa | ganhar corpo
+R: Quatro coisas, nesta ordem: treinar cada músculo toda semana, com séries que terminam perto do limite; subir carga ou repetições aos poucos; comer proteína em todas as refeições; e dormir. Coma um pouco acima do que gasta, sem exagero. O seu plano já segue isso: basta aparecer e registrar.
+F: pelland-2025, robinson-2024, morton-2018, slater-2019
+X: regra
+A: ir-treino = Ver o treino
+V: volume, proteina-dividir
+
 ## braco
-T: Braço que não cresce
-P: braço nao cresce | como crescer o braço | biceps nao cresce | treino pra braço | aumentar o biceps | triceps ou biceps | panturrilha nao cresce | musculo atrasado | ponto fraco | um braço maior que o outro | quero braço grande | meu braço é fino
+T: Músculo que não cresce
+P: braço nao cresce | meu peitoral nao cresce | minhas costas nao crescem | minha perna nao cresce | como crescer o braço | biceps nao cresce | treino pra braço | aumentar o biceps | triceps ou biceps | panturrilha nao cresce | musculo atrasado | ponto fraco | um braço maior que o outro | quero braço grande | meu braço é fino
 R: Confira três coisas: se o músculo recebe pelo menos umas 10 séries na semana, se elas terminam perto do limite e se a carga ou as repetições sobem com os meses. Diferença pequena entre os lados é comum: comece pelo lado mais fraco e repita o mesmo no outro.
 F: pelland-2025, robinson-2024
 X: regra
