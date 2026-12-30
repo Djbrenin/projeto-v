@@ -149,12 +149,13 @@ const onda=()=>{const h=HR.h;if(h.length<4)return'';const lo=Math.min(...h)-6,hi
 function medidor(){const v=HR.vivo();if(!v)return'';const m=max_(),z=L.zona(HR.bpm,m),p=Math.max(0,Math.min(1,(HR.bpm/m-.5)/.5));return`<div class="gauge" aria-label="Zona ${z} de 5"><s style="--x:${p*100}%"></s>${[1,2,3,4,5].map(i=>`<div class="${i===z?'a':''}">${i}</div>`).join('')}</div>`}
 /* ---------- camadas ---------- */
 let folha=null,volta0=null;
-function abre(html,cls){fecha();if(av)av.pausa('folha');if(!volta0)volta0=document.activeElement;folha=document.createElement('div');folha.className='sheet';folha.innerHTML=`<div class="win ${cls||''}" role="dialog" aria-modal="true"><button class="pega" data-fecha aria-label="Fechar"></button><div class="dentro">${html}</div></div>`;const f=folha;f.addEventListener('click',e=>{if(e.target===f||e.target.closest('[data-fecha]'))fecha()});document.body.append(f);const w=$('.win',f),g=$('.pega',f),d=$('.dentro',f);w.tabIndex=-1;w.focus({preventScroll:true});
-  let y0=null,dy=0;g.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;g.setPointerCapture(e.pointerId);w.style.transition='none'});g.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);w.style.transform=`translateY(${dy}px)`});const solta=()=>{if(y0==null)return;y0=null;w.style.transition='';if(dy>90)fecha();else w.style.transform=''};g.addEventListener('pointerup',solta);g.addEventListener('pointercancel',solta);return d}
+function abre(html,cls){fecha();if(av)av.pausa('folha');if(!volta0)volta0=document.activeElement;folha=document.createElement('div');folha.className='sheet';folha.innerHTML=`<i class="veu"></i><div class="win ${cls||''}" role="dialog" aria-modal="true"><button class="pega" data-fecha aria-label="Fechar"></button><div class="dentro">${html}</div></div>`;const f=folha;f.addEventListener('click',e=>{if(e.target===f||e.target.closest('[data-fecha]'))fecha()});document.body.append(f);const w=$('.win',f);w.tabIndex=-1;w.focus({preventScroll:true});
+  tqFolha(f);requestAnimationFrame(()=>{if(folha===f)tqOrbeEntra(f)});return $('.dentro',f)}
 /* a camada antiga perde os ids na hora, para não atrapalhar a próxima enquanto some */
-function fecha(){if(folha){const f=folha;folha=null;if(av)av.retoma('folha');HR.ouv.forEach(x=>x.sheet&&HR.ouv.delete(x));$$('[id]',f).forEach(x=>x.removeAttribute('id'));f.inert=true;f.classList.add('vai');setTimeout(()=>f.remove(),parado?0:240);if(volta0&&volta0.isConnected&&!cheia)try{volta0.focus({preventScroll:true})}catch(e){}volta0=null}}
-let cheia=null;function tela(html,wide){sai();if(av)av.pausa('tela');cheia=document.createElement('div');cheia.className='full';cheia.innerHTML=`<div class="in ${wide?'wide':''}">${html}</div>`;document.body.append(cheia);document.documentElement.style.overflow='hidden';return cheia}
-function sai(){if(cheia){if(SA){clearInterval(SA.iv);SA=null;acesa(false);try{speechSynthesis.cancel()}catch(e){}}cheia.remove();cheia=null;if(av)av.retoma('tela');document.documentElement.style.overflow=''}}
+function fecha(){if(folha){const f=folha;folha=null;tqOrbeSai(f);if(av)av.retoma('folha');HR.ouv.forEach(x=>x.sheet&&HR.ouv.delete(x));$$('[id]',f).forEach(x=>x.removeAttribute('id'));f.inert=true;f.classList.add('vai');setTimeout(()=>f.remove(),tqSai(f));if(volta0&&volta0.isConnected&&!cheia)try{volta0.focus({preventScroll:true})}catch(e){}volta0=null}}
+/* q: 'ja' troca de tela sem entrada nem saída (um exercício para o outro) */
+let cheia=null;function tela(html,wide,q){sai(q||'fica');if(av)av.pausa('tela');cheia=document.createElement('div');cheia.className='full'+(q?' ja':'');cheia.innerHTML=`<div class="in ${wide?'wide':''}">${html}</div>`;document.body.append(cheia);document.documentElement.style.overflow='hidden';return cheia}
+function sai(q){if(cheia){const c=cheia;if(SA){clearInterval(SA.iv);SA=null;acesa(false);try{speechSynthesis.cancel()}catch(e){}}cheia=null;tqRetrato(c,q);if(av)av.retoma('tela');document.documentElement.style.overflow=''}}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&folha)fecha()});
 /* fileiras que passam da largura: arrastar com o mouse (no toque o navegador já rola) */
 {let f=null,x0=0,s0=0,mexeu=false;
@@ -172,7 +173,7 @@ const TELAS={hoje:(m,k)=>tHoje(m,k),treino:m=>tTreino(m),exercicios:m=>tExs(m),c
 const ordem=a=>ABAS.findIndex(x=>x[0]===(MAE[a]||a))*10+Math.max(0,SUB.findIndex(x=>x[0]===a));
 function vai(a,manter){const ant=aba;aba=a;const mae=MAE[a]||a;$$('nav [data-aba]').forEach(b=>b.dataset.aba===mae?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));const nv=$('nav .ind');if(nv){const i=ABAS.findIndex(x=>x[0]===mae);nv.style.transform=`translateX(calc(${i>2?i-1:i}*100% + ${i>2?78:0}px))`}
   const sb=$('#sub');if(sb){const on=mae==='treino';if(on&&!sb.firstChild)sb.innerHTML=`<div class="sub" role="group" aria-label="Partes do treino"><i aria-hidden="true"></i>${SUB.map(x=>`<button data-aba="${x[0]}">${x[1]}</button>`).join('')}</div>`;if(!on)sb.innerHTML='';else{$('.sub',sb).style.setProperty('--i',SUB.findIndex(x=>x[0]===a));$$('button',sb).forEach(b=>b.setAttribute('aria-pressed',b.dataset.aba===a))}}
-  const m=$('#m');m.className='';m.innerHTML='';TELAS[a](m,manter);if(!manter){scrollTo(0,0);if(!parado){void m.offsetWidth;m.className='entra '+(ordem(a)<ordem(ant)?'esq':'dir');conta(m);setTimeout(()=>{if($('#m')===m)m.className=''},900)}}}
+  const m=$('#m'),g=manter&&a===ant?tqGuarda(m):null;m.className='';m.innerHTML='';TELAS[a](m,manter);if(g)tqRepoe(m,g);if(!manter){scrollTo(0,0);if(!parado){void m.offsetWidth;m.className='entra '+(ordem(a)<ordem(ant)?'esq':'dir');conta(m);setTimeout(()=>{if($('#m')===m)m.className=''},900)}}}
 const redesenha=()=>{if(!cheia)vai(aba,true)};
 const opc=(nome,at,l)=>`<div class="seg" data-seg="${nome}">${l.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${String(v)===String(at)}">${t}</button>`).join('')}</div><input type="hidden" name="${nome}" value="${esc(at)}">`;
 const segs=r=>r.addEventListener('click',e=>{const b=e.target.closest('[data-seg] button');if(!b)return;const g=b.parentElement;$$('button',g).forEach(x=>x.setAttribute('aria-pressed',x===b));g.nextElementSibling.value=b.dataset.v;g.dispatchEvent(new CustomEvent('muda',{bubbles:true}))});
@@ -224,10 +225,10 @@ function comeca(){
   diaLe().check?ini():checkin(ini);
 }
 const recusa=()=>{clearInterval(rT);rT=null;acesa(false);if(S.atual){paraCrono();salva()}sai();vai(aba,true)};
-function corre(){if(!$('#pn')&&!podeEsforco('treino',corre))return;acesa(true);const s=S.atual;if(!s)return;const x=s.ex[s.i],e=EXI[x.id];
+function corre(){if(!$('#pn')&&!podeEsforco('treino',corre))return;acesa(true);const s=S.atual;if(!s)return;const x=s.ex[s.i],e=EXI[x.id],troca=!!(cheia&&cheia.classList.contains('serie'));
   const t=tela(`${cab(`${e.nome}<small>${esc(s.nome)}, ${s.i+1} de ${s.ex.length}</small>`,'pausa-treino',1)}
    <div class="pips">${s.ex.map((y,i)=>{const f=y.sets.length/y.n;return`<button data-a="pip" data-i="${i}" aria-label="${EXI[y.id].nome}" class="${i===s.i?'a':f>=1?'f':f?'p':''}" style="--w:${f*100}%"><i></i></button>`}).join('')}</div>
-   <div class="av tr">${ARO}</div>${vistas('<button class="tx_" data-a="troca">Trocar</button>')}<div id="pn"></div>`,true);t.classList.add('serie');
+   <div class="av tr">${ARO}</div>${vistas('<button class="tx_" data-a="troca">Trocar</button>')}<div id="pn" class="pn"></div>`,true,troca&&'ja');t.classList.add('serie');
   pintaFC();palco($('.av',t),x.id);acende(x,1);painel()}
 /* moldura do palco: é o anel do descanso. O traço claro encolhe com o tempo */
 const ARO='<svg class="aro" aria-hidden="true" fill="none"><rect width="100%" height="100%" rx="22"/><rect id="rb" width="100%" height="100%" rx="22" pathLength="100" stroke-dasharray="0 100"/></svg>';
@@ -239,7 +240,7 @@ function painel(){
   const s=S.atual,p=$('#pn');if(!s||!p)return;const x=s.ex[s.i],e=EXI[x.id],n=x.sets.length,fim=n>=x.n,ult=s.ex.every(y=>y.sets.length>=y.n),h=L.hist(S,x.id).pop(),tempo=e.tipo==='tempo',un=tempo?' s':'';
   /* uma casa por série: feita mostra o que foi feito (toque corrige), a de agora fica acesa */
   const casas=`<div class="done">${Array.from({length:Math.max(x.n,n)},(_,i)=>{const q=x.sets[i];return q?`<button data-a="refaz" data-i="${i}" aria-label="Corrigir série ${i+1}: ${q.kg?fmt(q.kg)+' kg × ':''}${q.r}${un}">${q.kg?fmt(q.kg)+' × ':''}${q.r}${un}</button>`:`<span class="${i===n?'at':''}">${i===n?'Série ':''}${i+1}</span>`}).join('')}</div>`;
-  const poe=(c,html)=>{p.className=c;p.innerHTML=casas+html;p.style.minHeight=p._i===s.i&&innerWidth<820?Math.max(p._h||0,p.offsetHeight)+'px':'';p._h=p.offsetHeight;p._i=s.i};if(p._i!==s.i){p._h=0;p.style.minHeight=''}
+  const poe=(c,html)=>{p.className='pn '+c;p.innerHTML=casas+html;p.style.minHeight=p._i===s.i&&innerWidth<820?Math.max(p._h||0,p.offsetHeight)+'px':'';p._h=p.offsetHeight;p._i=s.i};if(p._i!==s.i){p._h=0;p.style.minHeight=''}
   if(s.rest&&s.rest.ate>Date.now()-6e4*4&&!fim||s.rest&&s.rest.ate>Date.now()&&fim){
     const px=s.ex[s.i+1]||s.ex.find(y=>y.sets.length<y.n)||x;
     poe('rest',`<div class="n" id="rt" role="timer"></div><p class="mut">${fim?(ult?'Treino completo depois desta pausa.':'A seguir: '+EXI[px.id].nome):`A seguir: série ${n+1} de ${x.n}${x.kg?', '+fmt(x.kg)+' kg':''}`}</p>${x.aj?`<p class="dica">${esc(x.aj)}</p>`:''}<div id="rfc"></div><div class="pf duo"><button class="btn sec" data-a="mais30">Mais 30 s</button><button class="btn" data-a="pula-desc">${fim?(ult?'Terminar':'Próximo exercício'):'Fazer a série'}</button></div>`);tique();clearInterval(rT);rT=setInterval(tique,250);return}
@@ -379,10 +380,10 @@ function folhaCopia(){const k=copias().pop(),t=k?localStorage.getItem(k):semCopi
 /* ---------- ações ---------- */
 const A={
   explica:b=>explicaV(b.dataset.k),/* número da tela: o V explica de onde ele saiu */
-  pulseira,ajustes,'ler-saude':()=>IOS.saude(),volta(){sai();vai(aba,true)},ex:b=>{if(folha)return;ficha(b.dataset.id)},'ir-treino':()=>vai('treino'),'ir-cardio':()=>vai('cardio'),checkin:()=>checkin(),comeca,retoma:corre,
+  pulseira,ajustes,'ler-saude':()=>IOS.saude(),volta:()=>tqVolta(),volta_(){sai();vai(aba,true)},ex:b=>{if(folha)return;tqPega(b);ficha(b.dataset.id);tqCresce($('.full .av'))},'ir-treino':()=>vai('treino'),'ir-cardio':()=>vai('cardio'),checkin:()=>checkin(),comeca,retoma:corre,
   liberado(){S.perfil.alerta=false;S.perfil.alertaVisto=true;salva();redesenha()},v:()=>painelV(),'v-acao'(b){const a=b.dataset.act,v=b.dataset.v;fecha();if(DESTINO[a])DESTINO[a](v);else if(A[a])A[a](b)},porque(b){const p=$('#fala .pqt'),s=$('.topo .salao');if(s)s.style.minHeight=s.offsetHeight+'px';/* a janela não encolhe para dar lugar ao texto */p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)},
   'agua-folha':aguaFolha,escala:()=>{fecha();telaEscala()},'cfg-escala':()=>cfgEscala(),'bebi-cafe':()=>bebeCafe(),'agua-desfaz':desfazAgua,'agua-outro'(){if($('#fag')){$('#fag').hidden=false;$('#mlx').focus()}else{aguaFolha();$('#fag').hidden=false;$('#mlx').focus()}},bebi(b){fecha();bebe(+b.dataset.v);redesenha()},refeicao:b=>refeicao(b.dataset.v),completar:()=>completar(),perfil(){fecha();criar(true)},ciencia:b=>ciencia(b.dataset&&b.dataset.v),lembretes,revisao:()=>revisao(),'ir-alongar':()=>vai('alongar'),'ir-nutri':()=>vai('nutri'),'ir-evolucao':()=>vai('evolucao'),
-  al:b=>fichaAl(b.dataset.id),'along-antes':()=>alonga(rotAntes(),{depois:'treino'}),'along-depois':()=>alonga(rotDepois()),'along-flex':()=>alonga(Z.flex()),'along-pausa':()=>alonga(Z.pausa()),'along-um':b=>alonga(Z.foco(b.dataset.id)),
+  al(b){tqPega(b);fichaAl(b.dataset.id);tqCresce($('.full .av'))},'along-antes':()=>alonga(rotAntes(),{depois:'treino'}),'along-depois':()=>alonga(rotDepois()),'along-flex':()=>alonga(Z.flex()),'along-pausa':()=>alonga(Z.pausa()),'along-um':b=>alonga(Z.foco(b.dataset.id)),
   'al-prox'(){if(SA)proxAl()},'al-ant'(){if(SA){SA.i=Math.max(0,SA.i-1);passoAl()}},'al-pausa'(b){const s=SA;if(!s)return;if(s.p0){s.fim+=Date.now()-s.p0;s.p0=0;b.textContent='Pausar';if(av)av.playing=true}else{s.p0=Date.now();b.textContent='Continuar';if(av)av.playing=false}},
   'para-along'(){if(!SA)return A.volta();if(SA.feito.length){SA.parou=1;fimAl()}else{sai();vai(aba,true)}},
   todos(b){b.previousElementSibling.hidden=false;b.remove()},
