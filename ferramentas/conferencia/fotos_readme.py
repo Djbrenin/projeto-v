@@ -27,6 +27,6 @@ with segura(erros),servidor() as sv,sync_playwright() as p:
         toca(pg,'main [data-a=comeca]'); foto(pg,'treino'); erros+=pg.er
     with app(b,sv,EXEMPLO,quando=em(29,12,10),tresd=True) as pg:
         toca(pg,'nav [data-aba=nutri]'); foto(pg,'comida')
-        toca(pg,'nav [data-a=v], nav [data-aba=v]'); foto(pg,'conversa'); erros+=pg.er
+        toca(pg,'nav [data-a=v], nav [data-aba=v]'); pg.fill('#vt','almocei arroz, feijão, frango e salada'); pg.press('#vt','Enter'); foto(pg,'conversa'); erros+=pg.er
     b.close()
 fim()

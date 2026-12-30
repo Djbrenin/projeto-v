@@ -1,5 +1,16 @@
 # Histórico
 
+## 30/12/2026, versão 3.0.0
+
+Pedido: mais bonito e fluido, um V que ajuda de verdade e um agente para git e GitHub. Plano em `agentes/PLANO.md`, rodada 3. Ordem da junção: git, visual, ia3.
+
+- **visual:** uma moldura por tela. A série inteira cabe sem rolar, com o botão no pé. Hoje mostra a janela de status, a fala do V e os quatro medidores na primeira tela. Folhas seguem o dedo, telas entram e saem, números contam do valor antigo, o músculo acende a cada série, o orbe do V é um só. No computador, a barra fica na lateral.
+- **ia:** o V registra treino, cardio, refeição e peso por conversa, com o cartão "Entendi isto" e Desfazer. Corrige, apaga, troca exercício, muda dias e horários, lembra gostos, monta o dia, a semana e a lista de compras, explica os números e ajuda no meio do treino.
+- **git:** agente novo, README com fotos, guia do zero ao iPhone (`documentos/GITHUB.md`), licenças, testes no GitHub, publicação no Pages e conferência antes de enviar.
+- **junção:** a conversa aberta durante o cardio falava da revisão da semana, e "começa o treino" derrubaria o cardio; "quanto falta de cardio?" respondia outra pergunta. As fontes ganharam nome próprio e o app leva o texto das licenças. `testes/juncao3.py` confere a costura.
+
+**Continua sem teste:** iPhone real, Safari, pulseira, `ios-nativo/` e os fluxos do GitHub, que só rodam lá.
+
 ## 29 e 30/12/2026, trabalho dos agentes
 
 O coordenador dividiu o trabalho (`agentes/PLANO.md`) e juntou os ramos nesta ordem: testes, desempenho, ios, ia, bugs.

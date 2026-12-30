@@ -25,15 +25,16 @@ Dois cuidados:
 | O que | Uso | Licença | Situação |
 |---|---|---|---|
 | MakeHuman, malha base e formas do corpo | o boneco em 3D | CC0 1.0 (domínio público) | Confirmado, em `dados/avatar/makehuman/LICENSE.ASSETS.md` e na página do projeto. O programa MakeHuman é AGPL, mas o código dele não está aqui. |
-| Fonte Barlow | letras do app | SIL Open Font License 1.1 (OFL) | Confirmado, em `ferramentas/fontes/LICENCA-Barlow.txt` |
-| Fonte Saira Condensed | títulos e números | OFL 1.1 | Licença confirmada. **Uso do nome não confirmado**, veja abaixo. |
+| Fonte Barlow, no app com o nome V Texto | letras do app | SIL Open Font License 1.1 (OFL) | Confirmado, em `ferramentas/fontes/LICENCA-Barlow.txt` |
+| Fonte Saira Condensed, no app com o nome V Titulo | títulos e números | OFL 1.1, com o nome "Saira" reservado | Confirmado, em `ferramentas/fontes/LICENCA-Saira-Condensed.txt`. O nome reservado não é usado, veja abaixo. |
 | TACO, a tabela de alimentos (NEPA/UNICAMP, 4ª edição, 2011) | calorias e nutrientes | A publicação permite reprodução total ou parcial com a fonte citada | Confirmado no [PDF da NEPA](https://nepa.unicamp.br/wp-content/uploads/sites/27/2023/10/taco_4_edicao_ampliada_e_revisada.pdf). O texto não fala em mudança nem em venda: para uso comercial, pergunte à NEPA. |
 | taco-api (Raul de Melo), as planilhas organizadas da TACO | origem dos `.csv` em `dados/taco/` | MIT, para o trabalho dele | Confirmado, em `dados/taco/LICENCA-taco-api.md`. A MIT não muda as condições da tabela original. |
 
-### Dois pontos das fontes para resolver
+### Como as fontes entram no app
 
-1. A Saira reserva o nome "Saira". A OFL diz que uma versão modificada não pode usar o nome reservado, e a [pergunta 2.6 do guia oficial](https://openfontlicense.org/ofl-faq/) conta a retirada de letras como modificação. As fontes daqui são versões com menos letras e continuam chamadas "Saira Condensed". Saídas: usar o arquivo completo sem mudar (o app fica maior), trocar o nome da versão reduzida ou pedir autorização aos autores.
-2. A OFL pede que o aviso de autoria e a licença acompanhem cada cópia. O app pronto cita a OFL, mas não leva o texto dela. Falta incluir os dois arquivos `LICENCA-*.txt` em `entrega/projeto-v/`.
+- As duas fontes são versões com menos letras. A Saira reserva o nome "Saira", e a OFL não deixa uma versão modificada usar o nome reservado. Por isso, desde a versão 3.0.0, elas se chamam **V Titulo** (de Saira Condensed) e **V Texto** (de Barlow), dentro do arquivo e no CSS. O aviso de autoria original continua dentro de cada arquivo.
+- O texto da OFL, os avisos de autoria e a licença MIT do taco-api vão no app, em `creditos.txt`, e aparecem em **Ajustes > Créditos e licenças**, também sem internet. A construção monta esse arquivo a partir de `app/creditos.txt` e das licenças originais.
+- Trocou ou reduziu uma fonte de novo? Mude também os nomes dentro dela (campos 1, 3, 4 e 6 da tabela `name`). `testes/juncao3.py` confere as famílias que o app carrega.
 
 ## O que só vai na versão nativa (`ios-nativo/`, nunca compilada)
 

@@ -29,4 +29,4 @@ Só o que dá para comprovar no código, nos comentários ou nos testes.
 - **Teto do movimento do avatar.** `movimento.js` aceita sete movimentos rápidos de propósito até o valor medido, com folga. Piorou, reprova.
 - **`mh_pack.py` não lê mais `hi.npz`.** A lista de vértices que ele usava sai de `low.npz`. Assim o corpo é refeito só com o que está no git, e o resultado não mudou.
 - **Comentários antigos.** Os arquivos gerados `alim.js`, `thumbs.js` e `body.js` ainda dizem "gerado por build/...". `build/` é hoje `ferramentas/`. Ficou assim para a construção sair igual à anterior.
-- **Fontes reduzidas.** As de `ferramentas/fontes/` são versões com menos letras das do pacote `@fontsource` (Barlow e Saira Condensed, licença OFL). O comando que as reduziu não foi guardado.
+- **Fontes reduzidas.** As de `ferramentas/fontes/` são versões com menos letras das do pacote `@fontsource` (Barlow e Saira Condensed, licença OFL). O comando que as reduziu não foi guardado. Desde a 3.0.0 elas se chamam V Texto e V Titulo por dentro e no CSS, porque a OFL reserva o nome Saira (veja `LICENCAS.md`).

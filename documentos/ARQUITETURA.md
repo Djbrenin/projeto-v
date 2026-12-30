@@ -29,11 +29,20 @@ De `alim.js` a `guia.js` são contas puras, sem tela, e por isso rodam no Node n
 
 ## Estado
 
-Um objeto `S`, guardado em `localStorage['projetov.v1']`. O formato nasce em `L.novo()`. Dados antigos em `forja.v1` são lidos na primeira vez. Campo novo precisa de padrão em `L.novo()` e de passar pela `limpa()` do backup.
+Um objeto `S`, guardado em `localStorage['projetov.v1']`. O formato nasce em `L.novo()`. Dados antigos em `forja.v1` são lidos na primeira vez. Campo novo precisa de padrão em `L.novo()` e de passar por `junta()`, que confere todo estado lido, e pela `limpa()` do backup.
+
+`S.mem` guarda o que a pessoa contou ao V (gostos, limites, combinados): até 40 frases curtas, nada de saúde. Quem escreve é `ia_faz.js`; `N.fora()` leva os "não gosto" para os pratos.
+
+## Tela e movimento
+
+- Letra, canto, espaço e tempo saem das variáveis de `:root`, em `style.css`. `testes/visual_medidas.py` reprova valor solto.
+- `toque.js` move folhas, telas e números só com `transform` e `opacity`. Funções dele começam com `tq`.
+- Número com `data-a="explica" data-k="chave"` abre a conversa com `IA.explica(S,chave,agora)`. As chaves estão em `testes/juncao3.py`.
+- Com treino ou cardio aberto, a conversa vem por cima e não troca de tela (`iaPreso`, em `telas_ia.js`).
 
 ## Construção (`ferramentas/build.py`)
 
-Coloca as fontes e as molduras (`arte.py`) dentro do CSS, junta as telas e gera duas versões:
+Coloca as fontes e a arte (`arte.py`) dentro do CSS, junta as telas, monta `creditos.txt` com o texto das licenças e gera duas versões:
 
 - `entrega/projeto-v/`: o app, com manifesto, ícones e `sw.js`. A versão do cache é calculada do conteúdo, então muda sozinha.
 - `entrega/artifact/`: a mesma coisa para abrir dentro do Claude, sem service worker.

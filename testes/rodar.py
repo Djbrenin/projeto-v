@@ -23,9 +23,12 @@ NODE={
  'desempenho_quadro':('custo de cada quadro do avatar',[],180),
  'desempenho_contas':('contas com 3 anos de dados',[],180),
  'ia_teste':('IA do V: frases, segurança, perfis e tempo',[],180),
+ 'ia_faz_teste':('o V que faz: 200 pedidos, gravar e desfazer, o que ele lembra',[],180),
  'bugs_estado':('dados com defeito, texto cortado e junção de duas abas',[],60),
 }
-WEB={
+WEB={   # os .py; git_confere não abre navegador
+ 'git_confere':('conferência antes de enviar, com casos falsos',[],120),
+ 'juncao3':('costura das telas novas com o V que faz',[],400),
  'juncao':('o que só aparece com todas as partes juntas',[],240),
  'bugs_web':('bugs conhecidos na tela',[],600),
  'telas':('todas as telas em três tamanhos',[],600),
@@ -44,6 +47,10 @@ WEB={
  'ios_app':('iPhone: cardio, som, teclado, instalação e ponte nativa',[],300),
  'ios_tela':('iPhone e iPad: áreas seguras, deitado e letra grande',[],400),
  'ia_tela':('conversa com o V e ajuda extra do Claude',[],600),
+ 'ia_faz':('o V grava, desfaz, lembra e planeja na tela',[],600),
+ 'visual_toque':('folha, telas e números seguem o dedo',[],600),
+ 'visual_medidas':('botões à vista, alturas, letras e cantos',[],900),
+ 'git_subpasta':('app em subpasta, com e sem internet, como no Pages',[],240),
  'bugs_dados':('cópia, recuperação, aviso de gravação e duas abas',[],240),
  'bugs_saude':('sinal de alerta trava o treino',[],120),
 }
