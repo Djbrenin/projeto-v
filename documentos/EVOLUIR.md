@@ -4,14 +4,11 @@ O caminho de uma ideia até virar versão. Vale para pessoas e para os agentes d
 
 ```mermaid
 flowchart LR
-  A[Ideia ou erro] --> B[Tarefa nas Issues]
-  B --> C[Ramo de trabalho]
-  C --> D[Teste que falha]
-  D --> E[Mudança]
-  E --> F[Pedido de mudança]
-  F --> G[Testes automáticos]
-  G --> H[Versão nova]
-  H --> I[App para baixar]
+  A[Ideia ou erro] --> B[Tarefa]
+  B --> C[Teste que falha]
+  C --> D[Mudança]
+  D --> E[Testes passam]
+  E --> F[Versão nova]
 ```
 
 ## Palavras do GitHub, em português

@@ -6,6 +6,9 @@ dados/** -text
 *.png binary
 *.npz binary
 *.xls binary
+# o código do app tem linhas longas, e o GitHub o confundiria com arquivo gerado
+app/*.js linguist-generated=false linguist-detectable
+testes/*.js linguist-generated=false
 # gerados por script: não se editam à mão e ficam recolhidos nas comparações do GitHub
 app/body.js linguist-generated
 app/malha.js linguist-generated -diff
